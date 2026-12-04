@@ -61,7 +61,7 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 Short contract alongside primary employment, focused on performance.
 
-Profiled the application on AWS, fixed performance bottlenecks and improved the React interface for managing ad campaigns and bids. The interface became more responsive for Amazon sellers.
+Profiled the application on AWS and improved the responsiveness of its React interface for Amazon sellers.
 
 **Stack:** React, Node.js, PostgreSQL, AWS
 
@@ -119,7 +119,7 @@ Designed the workflows and built REST/OData APIs for the BEPS Automation Tool, w
 
 - **European Media Group** · Full-Stack Engineer · Jul 2013 – Apr 2015 — built Web Expenses, which staff used to plan budgets by project and employee request. Maintained broadcast statistics software and built helpdesk and knowledge-base apps. [Projects](./projects.en.md#emg)
 - **DEPO Computers** · Engineer · Mar 2013 – Jun 2013 — optimized T-SQL stored procedures for OLAP cube processing and developed management reports.
-- **Himoil LLC** · Software Engineer · Nov 2008 – Feb 2013 — started by supporting infrastructure and backups, then built HiM. Implemented the WinForms interface and SQL Server access through ADO.NET. The application helped staff complete some internal tasks faster. [Projects](./projects.en.md#himoil)
+- **Himoil LLC** · Software Engineer · Nov 2008 – Feb 2013 — moved from systems administration into development and built HiM to automate internal operations. [Projects](./projects.en.md#himoil)
 - **Profit-K LLC** · PC Operator · May 2008 – Nov 2008 — moderated the company website and monitored its SMS gateway and internet connection.
 
 ## Education

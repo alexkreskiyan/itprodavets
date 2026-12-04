@@ -166,7 +166,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### PPC Entourage — Amazon Ads & Seller API Platform
 - Role: Software Engineer (Contract)
 - Duration: September 2021 – December 2021
-- Description: The platform retrieved advertising data through Amazon's APIs and let sellers manage campaigns and bids. I profiled the application on AWS, fixed performance bottlenecks and improved the React interface. For sellers, the changes meant a more responsive interface when managing ads.
+- Description: Profiled the application on AWS and improved the React ad management interface so it responded faster to Amazon sellers' actions.
 - Technologies: React, Node.js, PostgreSQL, AWS
 
 ---
@@ -205,7 +205,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### Business Process Automation System
 - Role: Developer
 - Duration: January 2010 – February 2013
-- Description: I started in infrastructure administration, backups and user support. After moving into development, I designed and built HiM, implementing the C# and WinForms interface and connecting it to SQL Server through ADO.NET. With the application in use, staff could complete some internal operations faster.
+- Description: Moved from systems administration into development and built HiM, an internal application that automated business operations using C#, WinForms and SQL Server.
 - Technologies: C#, .NET Framework, WinForms, ADO.NET, MS SQL, Transact-SQL
 
 
