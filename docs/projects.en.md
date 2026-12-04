@@ -129,7 +129,7 @@ Multi-platform commerce product. I joined an established marketing team as an en
 
 #### How to evaluate local model quality
 
-Volume and token usage measure workload and resource consumption. Quality requires a separate evaluation against human-labeled examples. The following method applies to this workflow.
+My role on this project covered assistant analytics. I don't have verified results on the accuracy of its responses. The steps below describe how I would evaluate it.
 
 1. **Label a test set.** Sample anonymized inquiries across types and languages, including incomplete and ambiguous messages. For each inquiry, record the language, intent, explicitly stated fields and an acceptable outcome. When information is missing, the expected outcome may be a clarifying question or a handoff to a person.
 2. **Check structured outputs and meaning.** Automatically check output format, intent and normalized fields against the labels. Report accuracy per field and the share of inquiries with a fully usable result. Review whether the output preserves the customer's meaning and whether sources support its factual claims. Track critical errors such as invented prices or availability separately.
