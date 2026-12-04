@@ -127,6 +127,17 @@ Multi-platform commerce product. I joined an established marketing team as an en
 - **RAG and inquiry analysis.** For free-text inquiries, retrieval supplied relevant catalog information and reference documents to the model as context (RAG). The LLM used that context to identify the language and intent, extract stated details such as the product, budget or deadline, and generate a short summary.
 - **Processing analytics.** I linked inbound inquiries to their processing data. The business could compare all incoming inquiries with those handled by the assistant, see actual token usage, and see separately how many inquiries the local model processed. This made it possible to assess assistant coverage and token usage per processed inquiry.
 
+#### How to evaluate local model quality
+
+Volume and token usage measure workload and resource consumption. Quality requires a separate evaluation against human-labeled examples. The following method applies to this workflow.
+
+1. **Label a test set.** Sample anonymized inquiries across types and languages, including incomplete and ambiguous messages. For each inquiry, record the language, intent, explicitly stated fields and an acceptable outcome. When information is missing, the expected outcome may be a clarifying question or a handoff to a person.
+2. **Check structured outputs and meaning.** Automatically check output format, intent and normalized fields against the labels. Report accuracy per field and the share of inquiries with a fully usable result. Review whether the output preserves the customer's meaning and whether sources support its factual claims. Track critical errors such as invented prices or availability separately.
+3. **Separate retrieval errors from model errors.** Run the test with the actual retrieval results. When a case fails, rerun it with a known relevant catalog excerpt. If the model passes with the right context, investigate retrieval first. If the error persists, inspect the prompt and the model. [ARES RAG evaluation framework](https://aclanthology.org/2024.naacl-long.20/)
+4. **Compare models and decide what can run locally.** If an alternative model is available, compare it with the local model on the same inquiries, instructions and context. Score both against the human labels. For each inquiry type, review usable outputs, critical errors and handoffs to people. Compare latency and token usage after checking quality. Agree acceptable error thresholds with the business before choosing a model.
+
+**Example.** A customer asks, “Is product X in stock? I need 20 units by Friday.” The expected intent is an availability inquiry, with product X, a quantity of 20 and the customer's Friday deadline. Budget stays blank. If the catalog has no confirmed stock information, the model should mark availability as unknown. A result claiming that 20 units are in stock and will arrive Friday is a critical error even if it extracted every field correctly.
+
 **Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
 
 ### Client engagement 2019 – 2022 (global telecom / electronics multinational)
