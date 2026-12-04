@@ -10,7 +10,7 @@ Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant com
 
 [![Email](https://img.shields.io/badge/itprodavets@gmail.com-D14836?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:itprodavets@gmail.com)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/85291534925)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-itprodavets-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/itprodavets/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-itprodavets-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/)
 [![GitHub](https://img.shields.io/badge/GitHub-itprodavets-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itprodavets)
 [![Telegram](https://img.shields.io/badge/Telegram-itprodavets-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/itprodavets)
 [![Reddit](https://img.shields.io/badge/Reddit-itprodavets-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/user/itprodavets/)

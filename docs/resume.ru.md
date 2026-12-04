@@ -2,7 +2,7 @@
 
 Более 15 лет разрабатываю корпоративное ПО, из них более шести работаю внутри клиентских команд. В GZ DKH руководил разработкой платформы умных контейнеров и создал ассистента, который помогает операторам разбирать сбои и готовит черновики отчётов. Как основатель Xnata построил платформу для магазинов и контентных сайтов и разработал MCP-шлюз, через который AI-агенты работают с её данными и операциями в пределах выданных прав.
 
-[itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/itprodavets/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
+[itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
 - **AI / LLM:** Azure OpenAI, OpenAI, Ollama, Semantic Kernel, RAG, MCP, Qdrant
 - **Языки и бэкенд:** C#, Go, TypeScript, Python, .NET, gRPC, REST, PostgreSQL, TimescaleDB, RabbitMQ

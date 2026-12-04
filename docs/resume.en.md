@@ -2,7 +2,7 @@
 
 I have 15+ years in enterprise software, including 6+ years working within client teams. At GZ DKH, I led development of a smart-container platform and built an assistant that helps fleet operators investigate failures and draft incident reports. As founder of Xnata, I built the commerce and content platform and its MCP gateway, which gives AI agents access to data and operations within their assigned permissions.
 
-[itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/itprodavets/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
+[itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
 - **AI / LLM:** Azure OpenAI, OpenAI, Ollama, Semantic Kernel, RAG, MCP, Qdrant
 - **Languages & backend:** C#, Go, TypeScript, Python, .NET, gRPC, REST, PostgreSQL, TimescaleDB, RabbitMQ

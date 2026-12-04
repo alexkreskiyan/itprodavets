@@ -110,7 +110,7 @@ window.renderSection = async function (resumeKey, lang, sections) {
    browser cache — bump it together with the ?v= on index.html's script/style
    tags on every content deploy. */
 const RAW_BASE = '';
-const ASSET_VERSION = '75';
+const ASSET_VERSION = '76';
 const GITHUB_BASE = 'https://github.com/itprodavets/itprodavets/blob/main/docs/';
 
 /* ===== DOM Helpers ===== */
@@ -217,7 +217,7 @@ function setupMarked() {
       html += '<a class="resume-contact-link whatsapp" href="https://wa.me/85291534925" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">';
       html += '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.38 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 8.5c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.5 1.2c.1.2.1.4-.1.6l-.4.5c-.1.1-.1.2 0 .4.3.6 1 1.3 1.6 1.6.2.1.3.1.4 0l.5-.5c.2-.2.4-.2.6-.1l1.2.5c.3.1.4.2.4.4v.4c0 .3 0 .5-.4.7-.4.2-1.1.3-1.8 0-1-.4-2.1-1.1-2.9-1.9-.8-.8-1.5-1.9-1.9-2.9-.3-.7-.2-1.4 0-1.8z"/></svg>';
       html += '</a>';
-      html += '<a class="resume-contact-link linkedin" href="https://www.linkedin.com/in/itprodavets/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">';
+      html += '<a class="resume-contact-link linkedin" href="https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">';
       html += '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>';
       html += '</a>';
       html += '<a class="resume-contact-link github" href="https://github.com/itprodavets" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">';
