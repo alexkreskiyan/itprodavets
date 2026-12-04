@@ -41,17 +41,17 @@ I am running a pilot to get web-grounded AI answers to link to specific Tea Comm
 ## KPMG — Tax compliance platforms (May 2017 – September 2019)
 
 ### Smart Tax Solution
-- Role: Team Lead
+- Role: Technical Lead
 - Duration: May 2018 – September 2019
-- Description: Web service for tax process optimization and compliance for tax authorities worldwide. Team Lead — designed architecture, led development, and shipped compliance workflows handling complex international tax requirements.
+- Description: Led development of a web service for tax workflows and compliance, owned its architecture and ran code reviews. Migrated the codebase from .NET Framework to .NET Core.
 - Technologies: C#, .NET Core, ASP.NET, Web API, EF Core, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 8, D3.js, Material Design, DevExpress
 
 
 ### BEPS Automation Tool
-- Role: Architect / Team Lead / Senior Developer
+- Role: Senior Full-Stack Engineer
 - Duration: May 2017 – May 2018
-- Description: Tax notification and reporting platform serving tax authorities worldwide for BEPS (Base Erosion and Profit Shifting) compliance. Designed compliance workflows, formalized API contracts, and led migration of legacy systems to modern stack.
-- Technologies: C#, .NET Framework, ASP.NET, Web API, EF, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 2-8, D3.js, Material Design, DevExpress
+- Description: Designed workflows and API contracts for a service that automated tax notifications and reporting under BEPS (Base Erosion and Profit Shifting) requirements.
+- Technologies: C#, .NET Framework, ASP.NET, Web API, EF, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular, D3.js, Material Design, DevExpress
 
 
 ---
@@ -152,7 +152,7 @@ Short-term contract (UK software consultancy) alongside primary employment — f
 
 ### GEMS — HR / Recruitment CRM Platform
 - Role: Full-Stack Engineer (Contract)
-- Description: High-performance recruitment CRM used by hundreds of companies and thousands of users daily. Built frontend and backend features and high-performance business logic, created an internal library for flexible Kendo UI ↔ database interaction, developed CV/resume parsing tools (DOC/DOCX processing, PDF viewing and conversion), and implemented GDPR functionality plus integrations with third-party databases, Web APIs, and address/postcode search services.
+- Description: Implemented DOC/DOCX résumé processing, PDF viewing and conversion, and GDPR-related features in the recruitment CRM. Built an internal library for connecting Kendo UI components to data and integrated external APIs, including address and postcode lookup services.
 - Technologies: AngularJS, TypeScript, .NET, ASP.NET, MS SQL Server, Kendo UI, REST API, Web API, DOC/DOCX processing, PDF processing, GDPR
 
 ---
@@ -166,7 +166,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### PPC Entourage — Amazon Ads & Seller API Platform
 - Role: Software Engineer (Contract)
 - Duration: September 2021 – December 2021
-- Description: Amazon advertising optimization platform for Amazon sellers — automated campaign and bid management, ACoS reduction, custom analytics, and FBA reimbursement recovery, so sellers can scale ads without living in spreadsheets. Runs against Amazon's Advertising and Seller APIs, pulling ad-performance data at scale and pushing automated optimizations back. My focus was performance: profiled and optimized the product to run leaner — reducing infrastructure cost — and improved interface responsiveness so the app felt noticeably faster for customers.
+- Description: Amazon sellers used the platform to manage their ad campaigns and bids. I profiled the application on AWS, addressed performance bottlenecks and improved the web interface so it responded faster to user actions.
 - Technologies: React, Node.js, PostgreSQL, AWS
 
 ---
@@ -178,7 +178,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### Corporate Budget Planning System (Web Expenses)
 - Role: Full-Stack Developer
 - Duration: August 2013 – April 2015
-- Description: Budget planning system for distributing company budget across projects, tasks, and employee requests. First web project in career — moved from WinForms/desktop to ASP.NET Web Forms.
+- Description: Built Web Expenses on ASP.NET Web Forms. Staff could use it to allocate budgets across projects, tasks and employee requests.
 - Technologies: C#, .NET Framework, ASP.NET Web Forms, ADO.NET, MS SQL, Transact-SQL, LINQ, JavaScript, jQuery, Bootstrap, TFS, IIS
 
 
@@ -205,7 +205,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### Business Process Automation System
 - Role: Developer
 - Duration: January 2010 – February 2013
-- Description: Business process automation system. Designed and developed internal tooling on C#/.NET Framework/WinForms with MSSQL via ADO.NET. Reduced task completion time and improved customer service quality for the company.
+- Description: Designed and built HiM, an internal C# and WinForms application for automating business operations. Used SQL Server for storage and ADO.NET for data access.
 - Technologies: C#, .NET Framework, WinForms, ADO.NET, MS SQL, Transact-SQL
 
 

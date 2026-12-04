@@ -23,17 +23,16 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
-- **Empire of Bloom:** Led the engineering team, mentored developers and owned architecture across container firmware, backend services and telemetry.
-- **Fleet operations:** Shipped remote diagnostics, critical-failure alerts and over-the-air firmware updates for smart containers.
+- **Empire of Bloom:** Led the engineering team and owned the architecture across firmware, backend services and telemetry. Shipped a service that let fleet operators diagnose containers remotely, receive critical failure alerts and update firmware over the air.
 
 **Stack:** C#, Go, FreeRTOS (C/C++), MQTT, Modbus, PostgreSQL, TimescaleDB, Prometheus/Grafana
 
 #### Senior Full-Stack Engineer | Sep 2019 – Sep 2023
 
-- **Production Line Monitor** (2019–2020): Real-time monitoring of equipment effectiveness, downtime and production yield for a global telecom and electronics company.
-- **Dealer Portal** (2020–2021): Dealer orders, shipment tracking, marketing materials and ERP integration.
-- **Marketing Campaign Manager** (2021–2022): Campaign planning, audience segmentation and real-time conversion tracking.
-- **Empire of Bloom** (from 2022): Built the Go-based Fleet Tracking Platform for live telemetry, route visualization and reporting.
+- **Production Line Monitor** (2019–2020): Developed monitoring features that showed equipment effectiveness, downtime and production yield in real time.
+- **Dealer Portal** (2020–2021): Developed an ERP-connected portal where dealers could place orders, track shipments and access marketing materials.
+- **Marketing Campaign Manager** (2021–2022): Worked on a platform that let marketers plan campaigns, segment audiences and track conversions in real time.
+- **Empire of Bloom** (from 2022): Built the Go-based fleet tracking platform, which collected telemetry and gave operators route views and fleet reports.
 
 **Stack:** C#, .NET, Go, PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue
 
@@ -45,9 +44,9 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 #### Founder | 2025 – Present
 
-- **Product launch:** Built Xnata and co-founded XNATA Tea. [tea.community](https://tea.community) and [tea.express](https://tea.express) use one storefront codebase for separate catalogs, branding and customer workflows.
-- **AI access:** Built an MCP gateway with scoped tools for catalogs, storefronts, orders and search. Tools use platform authorization and tenant isolation.
-- **Platform engineering:** Designed and built the platform across 41 runtime projects, including 29 backend services. Use AI-assisted development with review, build and test gates.
+- **Product launch:** Built Xnata and co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
+- **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
+- **Platform engineering:** Designed and built the platform across 41 runtime projects, including 29 backend services. Set up a development workflow where changes from AI agents go through code review, builds and tests.
 - **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
 
 **Stack:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React
@@ -62,8 +61,7 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 Short contract alongside primary employment, focused on performance.
 
-- **Infrastructure cost:** profiled and optimized the product to run leaner on AWS, reducing infrastructure cost.
-- **Responsiveness:** improved interface responsiveness so the app felt noticeably faster for customers.
+Profiled the SaaS application on AWS and addressed performance bottlenecks. Improved the web interface so it responded faster to user actions.
 
 **Stack:** React, Node.js, PostgreSQL, AWS
 
@@ -75,7 +73,8 @@ Short contract alongside primary employment, focused on performance.
 
 #### Senior Full-Stack Engineer | Dec 2019 – Feb 2020
 
-Full-stack features on two enterprise SaaS platforms: Remedi, a healthcare CRM for medicine ordering and care homes, and GEMS, a high-load recruitment CRM used by hundreds of companies and thousands of daily users, including CV parsing (DOC/DOCX, PDF), GDPR functionality and third-party integrations.
+- **Remedi:** Developed backend features and API integrations for a CRM used for medicine ordering and care home operations.
+- **GEMS:** Implemented DOC/DOCX résumé processing and PDF viewing and conversion within the recruitment CRM. Added GDPR-related features and third-party integrations.
 
 **Stack:** C#, .NET Core, ASP.NET Core, Angular, AngularJS, TypeScript, Kendo UI, MS SQL Server, MySQL
 
@@ -83,21 +82,17 @@ Full-stack features on two enterprise SaaS platforms: Remedi, a healthcare CRM f
 
 ### KPMG
 
-*Tax compliance platforms for tax authorities worldwide. [Projects](./projects.en.md#kpmg)*
+*Tax reporting and BEPS compliance software. [Projects](./projects.en.md#kpmg)*
 
 #### Technical Lead | May 2018 – Sep 2019
 
-Led the team and architecture on Smart Tax Solution, a tax-process optimization and compliance service.
-
-- **Technical leadership:** drove key technical decisions and ran code reviews.
-- **Migration:** moved the codebase from .NET Framework to .NET Core.
-- **Architecture:** CQRS and DDD over ASP.NET Web API and OData; Angular 8 frontend with D3.js visualization.
+Led development on Smart Tax Solution, owned architectural decisions and ran code reviews. Migrated the service codebase from .NET Framework to .NET Core.
 
 #### Senior Full-Stack Engineer | May 2017 – May 2018
 
-Designed and built the BEPS Automation Tool for tax notification and reporting under BEPS (Base Erosion and Profit Shifting) compliance: ASP.NET backend with REST API and OData endpoints, Angular frontend with D3.js data visualization.
+Designed the workflows and built REST/OData APIs for the BEPS Automation Tool, which automated tax notifications and reporting under Base Erosion and Profit Shifting requirements.
 
-**Stack:** C#, .NET Core / .NET Framework, ASP.NET Web API, EF Core, OData, CQRS, DDD, MS SQL, Angular 8 / AngularJS, TypeScript, D3.js, DevExpress
+**Stack:** C#, .NET Core / .NET Framework, ASP.NET Web API, EF Core, OData, CQRS, DDD, MS SQL, Angular / AngularJS, TypeScript, D3.js, DevExpress
 
 ---
 
@@ -107,16 +102,14 @@ Designed and built the BEPS Automation Tool for tax notification and reporting u
 
 #### Technical Lead | Apr 2016 – Apr 2017
 
-- **Blood Donation regulatory data system (Ministry of Health):** led data architecture, REST APIs and regulatory-compliance integration.
-- **National Social & Political Metrics dashboard:** analytical dashboards with D3.js for government decision support.
+- **Blood donation data system (Ministry of Health):** designed the data architecture and built REST APIs and dashboards for maintaining reference data and analyzing blood service records.
+- **Social and political indicators:** built D3.js dashboards that let government staff track target indicators.
 
 #### Senior Full-Stack Engineer | Apr 2015 – Apr 2016
 
-Information-analytical systems for government institutions, with REST APIs, interactive dashboards and MSSQL optimization.
-
-- **Federal Exam Processing System:** exam data ingestion and results processing for national exams.
-- **Industry Events Portal (TESLA):** event catalog, registration and admin panel.
-- **Energy Balancing Market:** participant portal and planning automation, with CryptoPro digital signatures.
+- **Federal Exam Processing System:** developed APIs for ingesting exam data and processing national exam results for reporting.
+- **TESLA events portal:** built the event catalog, attendee registration and organizer admin panel.
+- **Energy Balancing Market:** integrated CryptoPro digital signatures into the portal's document workflow and worked on automating the preparation of calculation models from market data.
 
 **Stack:** C#, .NET Framework, ASP.NET Web API / Web Forms, EF, Dapper, ADO.NET, MSSQL, AngularJS, Angular 2, Knockout JS, jQuery, D3.js, Telerik, DevExpress, TeamCity, CryptoPro
 
@@ -124,10 +117,10 @@ Information-analytical systems for government institutions, with REST APIs, inte
 
 ### Earlier Experience
 
-- **European Media Group** · Full-Stack Engineer · Jul 2013 – Apr 2015 — built the company's first web-based budget planning system (ASP.NET Web Forms), broadcasting-statistics systems and WinForms helpdesk and knowledge-base apps. [Projects](./projects.en.md#emg)
-- **DEPO Computers** (computer manufacturer) · Engineer · Mar 2013 – Jun 2013 — optimized T-SQL and OLAP-cube statistics processing; built reporting systems for management decisions.
-- **Himoil LLC** · Software Engineer · Nov 2008 – Feb 2013 — grew from system administrator to software engineer within a year; built a business-process automation system (C#, WinForms, MSSQL) that significantly cut task-completion time. [Projects](./projects.en.md#himoil)
-- **Profit-K LLC** · PC Operator · May 2008 – Nov 2008 — IT support and website operations; first hands-on contact with scripting and databases.
+- **European Media Group** · Full-Stack Engineer · Jul 2013 – Apr 2015 — built Web Expenses, which staff used to plan budgets by project and employee request. Maintained broadcast statistics software and built helpdesk and knowledge-base apps. [Projects](./projects.en.md#emg)
+- **DEPO Computers** · Engineer · Mar 2013 – Jun 2013 — optimized T-SQL stored procedures for OLAP cube processing and developed management reports.
+- **Himoil LLC** · Software Engineer · Nov 2008 – Feb 2013 — moved from systems administration into software development and built HiM, a C# and WinForms application backed by SQL Server that automated internal operations. [Projects](./projects.en.md#himoil)
+- **Profit-K LLC** · PC Operator · May 2008 – Nov 2008 — moderated the company website and monitored its SMS gateway and internet connection.
 
 ## Education
 

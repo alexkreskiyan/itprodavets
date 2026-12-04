@@ -81,7 +81,7 @@
 - **AngularJS (1)** · 2015–2020 · Дом ПК Портал балансирующего рынка, KPMG BEPS (ранние версии), Blueberry (GEMS, Remedi)
 - **D3.js** · 2016–2022 · Дом ПК Дашборд метрик, KPMG Smart Tax, KPMG BEPS, Production Line Monitor
 - **MS SQL (2008 → 2019)** · 2009–2020 · KPMG, Дом ПК, ЕМГ, Химоил, DEPO, Blueberry GEMS
-- **Node.js (14 → 18)** · 2021 · PPC Entourage
+- **Node.js** · 2021 · PPC Entourage
 - **OData** · 2017–2019 · KPMG BEPS Automation, KPMG Smart Tax Solution
 
 ## Legacy

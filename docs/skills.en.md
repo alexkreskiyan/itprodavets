@@ -81,7 +81,7 @@ Occasional or past use — can ramp up quickly.
 - **AngularJS (1)** · 2015–2020 · Dom PK Energy Balancing Market Portal, KPMG BEPS (early), Blueberry (GEMS, Remedi)
 - **D3.js** · 2016–2022 · Dom PK Metrics Dashboard, KPMG Smart Tax Solution, KPMG BEPS, Production Line Monitor
 - **MS SQL (2008 → 2019)** · 2009–2020 · KPMG, Dom PK, EMG, Himoil, DEPO, Blueberry GEMS
-- **Node.js (14 → 18)** · 2021 · PPC Entourage
+- **Node.js** · 2021 · PPC Entourage
 - **OData** · 2017–2019 · KPMG BEPS Automation, KPMG Smart Tax Solution
 
 ## Legacy
