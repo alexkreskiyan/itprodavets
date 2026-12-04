@@ -23,16 +23,17 @@
     return { currentResume, currentLang };
   }
 
-  // Rewrite the résumé's SPA hash links to Projects/Skills (#/projects/...,
-  // #/skills/...) into absolute live-site URLs so they open the web page —
-  // those sections aren't embedded in the PDF.
   function rewriteSpaLinks(root) {
+    // Both paths serve the SPA. Chromium treats links to the current path
+    // as PDF destinations, which cannot resolve routes outside the printout.
+    const documentPath = location.pathname.endsWith('/index.html') ? './' : 'index.html';
+    const base = new URL(documentPath, location.href);
     root.querySelectorAll('a[href]').forEach(a => {
       const href = a.getAttribute('href');
       if (!href) return;
       if (/^#\/(?:projects|skills)\//.test(href)) {
         rewrittenLinks.push({ el: a, original: href });
-        a.setAttribute('href', location.origin + location.pathname + href);
+        a.setAttribute('href', new URL(href, base).href);
       }
     });
   }
