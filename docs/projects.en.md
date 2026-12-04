@@ -28,12 +28,11 @@
 
 #### XNATA Tea discovery in AI search
 
-I am testing AI search for both XNATA Tea sites. Links in AI answers can take readers to Tea Community reference material or shoppers to a relevant Tea Express product.
+I am running a pilot to get web-grounded AI answers to link to specific Tea Community articles and Tea Express product pages. Using Tie Guanyin as a test case, I checked HTTP responses, robots.txt, XML sitemaps, raw HTML, canonical URLs, links and JSON-LD on both sites.
 
-- **Tea Community.** For informational queries, such as how oolongs differ or how to brew them, the goal is a link to a relevant article, encyclopedia entry or glossary page.
-- **Tea Express.** For product discovery and shopping queries, the goal is a link to a relevant product page where shoppers can request pricing and availability. The [Tie Guan Yin page](https://tea.express/en-US/encyclopedia/tie-guanyin) has a canonical URL and `Product` JSON-LD. I am considering product feeds separately for items with confirmed prices, currencies and availability.
-- **Page readiness.** I check crawler access, sitemap discovery and the presence of key text in the HTML for both sites.
-- **Measurement plan.** Compare fixed sets of unbranded informational and shopping queries before and after updates. For Tea Community, track article citations and visits. For Tea Express, track product links, visits, price inquiries and orders when the referral source can be identified.
+- **Tea Community.** For “how to brew Tie Guanyin,” the target is the [encyclopedia entry](https://tea.community/en-US/encyclopedia/tie-guanyin), which covers the tea's origin and brewing parameters. The entry is available at its canonical URL and listed in the XML sitemap. The next step is to put a short answer and sources closer to the top of the entry.
+- **Tea Express.** For “where to order Tie Guanyin,” the target is the [product page](https://tea.express/en-US/products/tie-guanyin), which uses `Product` structured data and lets shoppers request pricing and availability. The sitemap's product source returned an empty list in the audit, and the catalog linked to a duplicate `/encyclopedia/` URL. The plan is to list product pages in the sitemap, align catalog links and structured data with canonical URLs, and add direct links between products and related articles. I am considering product feeds for items with confirmed prices, currencies and availability.
+- **Measurement plan.** Repeat the same set of unbranded queries before and after updates. For Tea Community, track article citations and visits. For Tea Express, track product links, visits, price inquiries and orders when the referral source can be identified. Changes in citation and inquiry volume are yet to be measured.
 
 ---
 
