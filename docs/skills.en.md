@@ -48,7 +48,7 @@ Regular production use, ship features end-to-end.
 - **Keycloak (OIDC / OAuth2)** · since 2022 · Xnata, tea.community, tea.express
 - **JWT** · since 2018 · Xnata, tea.community, tea.express, KPMG, every backend with auth since
 - **SignalR** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics Service
-- **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Production Line Monitor, Dealer Portal
+- **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Dealer Portal
 - **TimescaleDB** · since 2022 · Empire of Bloom telemetry, Fleet Tracking
 - **Prometheus / Grafana** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics
 - **OpenAI / Azure OpenAI** · since 2023 · Xnata, Empire of Bloom AI Operations Assistant
@@ -73,11 +73,11 @@ Occasional or past use — can ramp up quickly.
 - **Python (3)** · since 2023 · AI tooling, automation scripts
 - **C / C++ (11 / 17)** · since 2022 · Empire of Bloom firmware
 - **FreeRTOS** · since 2022 · Empire of Bloom embedded firmware
-- **Modbus** · since 2022 · Empire of Bloom, Production Line Monitor
+- **Modbus** · since 2022 · Empire of Bloom
 - **Mosquitto (MQTT broker)** · since 2022 · Empire of Bloom IoT backbone
 - **Dapper** · since 2016 · Xnata, tea.express, Dom PK (Metrics Dashboard, Energy Market Planning)
-- **Vue 3** · 2021–2022 · GZ DKH Marketing Campaign Manager, Fleet Tracking, Dealer Portal, Production Line Monitor
-- **Angular (2 → 8)** · 2015–2020 · Dom PK TESLA, KPMG Smart Tax Solution, KPMG BEPS Automation, Blueberry Remedi
+- **Vue 3** · 2021–2022 · GZ DKH Marketing Campaign Manager, Fleet Tracking, Dealer Portal
+- **Angular** · 2017–2020 · KPMG Smart Tax Solution, KPMG BEPS Automation, Blueberry Remedi
 - **AngularJS (1)** · 2015–2020 · Dom PK Energy Balancing Market Portal, KPMG BEPS (early), Blueberry (GEMS, Remedi)
 - **D3.js** · 2016–2022 · Dom PK Metrics Dashboard, KPMG Smart Tax Solution, KPMG BEPS, Production Line Monitor
 - **MS SQL (2008 → 2019)** · 2009–2020 · KPMG, Dom PK, EMG, Himoil, DEPO, Blueberry GEMS

@@ -97,9 +97,9 @@ I am running a pilot to get web-grounded AI answers to link to specific Tea Comm
 
 ### Industry Events Portal (TESLA)
 - Role: Full-Stack Developer
-- Duration: March 2015 – March 2016
+- Period of contribution: 2015–2016
 - Description: Web portal for industry events — review, registration, and participation management. Built event catalog, user-facing portal, and admin panel for organizers.
-- Technologies: C#, .NET Framework, ASP.NET Web API, EF, LINQ, MS SQL, AutoMapper, Autofac, JavaScript, TypeScript, AngularJS, Angular 2, Material Design, IIS
+- Technologies: C#, .NET Framework, ASP.NET Web API, EF, LINQ, MS SQL, AutoMapper, Autofac, JavaScript, AngularJS, Material Design, IIS
 
 
 ---
@@ -134,7 +134,7 @@ I joined an established marketing team as an engineer. The business needed to se
 Three rotating deliveries over 2.5 years:
 - **Marketing Campaign Manager** (2021-2022) — Campaign planning, audience segmentation, real-time conversion tracking. Stack: C#, .NET Core, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, SignalR, TypeScript, Vue 3, Chart.js.
 - **Dealer Portal** (2020-2021) — Order management, shipment tracking, marketing materials, ERP integration. Stack: C#, .NET Core, EF Core, PostgreSQL, RabbitMQ, MQTT, TypeScript, Vue 3, Vite.
-- **Production Line Monitor** (2019-2020) — Real-time IoT line monitoring, OEE / downtime / yield. Stack: C#, .NET Core, SignalR, MQTT, PostgreSQL, Go, TypeScript, Vue 3, D3.js, Docker.
+- **Production Line Monitor** (2019-2020) — Real-time IoT line monitoring, OEE / downtime / yield. Stack: C#, .NET Core, SignalR, PostgreSQL, TypeScript, Vue, D3.js, Docker.
 
 
 ---

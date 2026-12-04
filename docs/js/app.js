@@ -28,7 +28,8 @@ const I18N = {
     loadError: 'Failed to load resume',
     loadErrorHint: 'Please check your connection and try again',
     summary: 'Professional Summary',
-    expertise: 'Technical Expertise'
+    expertise: 'Technical Expertise',
+    skillProjects: 'Projects and use'
   },
   ru: {
     download: 'Скачать PDF',
@@ -36,7 +37,8 @@ const I18N = {
     loadError: 'Не удалось загрузить резюме',
     loadErrorHint: 'Проверьте подключение и попробуйте снова',
     summary: 'О себе',
-    expertise: 'Технические навыки'
+    expertise: 'Технические навыки',
+    skillProjects: 'Проекты и применение'
   }
 };
 
@@ -110,7 +112,7 @@ window.renderSection = async function (resumeKey, lang, sections) {
    browser cache — bump it together with the ?v= on index.html's script/style
    tags on every content deploy. */
 const RAW_BASE = '';
-const ASSET_VERSION = '76';
+const ASSET_VERSION = '77';
 const GITHUB_BASE = 'https://github.com/itprodavets/itprodavets/blob/main/docs/';
 
 /* ===== DOM Helpers ===== */
@@ -213,6 +215,7 @@ function setupMarked() {
       html += '<div class="resume-contact" aria-label="Contact links">';
       html += '<a class="resume-contact-link email" href="mailto:itprodavets@gmail.com" aria-label="Email" title="Email">';
       html += '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
+      html += '<span class="resume-contact-address">itprodavets@gmail.com</span>';
       html += '</a>';
       html += '<a class="resume-contact-link whatsapp" href="https://wa.me/85291534925" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">';
       html += '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.38 8.5 8.5 0 0 1-3.8-.9L3 20l1.1-4.9A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 8.5c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.5 1.2c.1.2.1.4-.1.6l-.4.5c-.1.1-.1.2 0 .4.3.6 1 1.3 1.6 1.6.2.1.3.1.4 0l.5-.5c.2-.2.4-.2.6-.1l1.2.5c.3.1.4.2.4.4v.4c0 .3 0 .5-.4.7-.4.2-1.1.3-1.8 0-1-.4-2.1-1.1-2.9-1.9-.8-.8-1.5-1.9-1.9-2.9-.3-.7-.2-1.4 0-1.8z"/></svg>';
@@ -301,6 +304,12 @@ function setupMarked() {
 function postProcessResume(container) {
   // Projects and Skills pages have no intro/tech-list, skip post-processing
   if (state.currentResume === 'projects' || state.currentResume === 'skills') return;
+
+  container.querySelectorAll('p > strong:first-child').forEach(label => {
+    if (/^(Stack|Стек):$/i.test(label.textContent.trim())) {
+      label.parentElement.classList.add('resume-stack');
+    }
+  });
 
   const strings = I18N[state.currentLang];
   const headerBlock = container.querySelector('.resume-header');
@@ -493,7 +502,7 @@ function enhanceContent(container) {
             `<svg class="skill-chip-caret" width="10" height="10" viewBox="0 0 10 10"><path d="M2 3 L5 7 L8 3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
           `</button>` +
           `<div class="skill-projects" id="${chipId}" hidden>` +
-            `<div class="skill-projects-label">Production projects</div>` +
+            `<div class="skill-projects-label">${I18N[state.currentLang].skillProjects}</div>` +
             `<ul class="skill-projects-list">` +
               projects.map(p => `<li>${escapeHtml(p)}</li>`).join('') +
             `</ul>` +
@@ -622,6 +631,7 @@ async function renderResume() {
 /* ===== Update i18n strings ===== */
 function updateI18n() {
   const strings = I18N[state.currentLang];
+  document.documentElement.lang = state.currentLang;
   $$('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (strings[key]) el.textContent = strings[key];

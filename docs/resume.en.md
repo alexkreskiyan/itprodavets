@@ -42,11 +42,11 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 *My SaaS product for commerce and content sites. [Projects](./projects.en.md#personal-projects)*
 
-#### Founder | 2025 – Present
+#### Founder | Feb 2025 – Present
 
 - **Product launch:** Built Xnata and co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
 - **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
-- **Platform engineering:** Designed and built the platform across 41 runtime projects, including 29 backend services. Set up a development workflow where changes from AI agents go through code review, builds and tests.
+- **Platform engineering:** Designed and built a platform spanning 41 runtime projects, including 29 backend services. Integrated Codex into the development workflow with version-controlled agent rules, code review, builds and tests before changes are integrated.
 - **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
 
 **Stack:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React
@@ -111,7 +111,7 @@ Designed the workflows and built REST/OData APIs for the BEPS Automation Tool, w
 - **TESLA events portal:** built the event catalog, attendee registration and organizer admin panel.
 - **Energy Balancing Market:** integrated CryptoPro digital signatures into the portal's document workflow and worked on automating the preparation of calculation models from market data.
 
-**Stack:** C#, .NET Framework, ASP.NET Web API / Web Forms, EF, Dapper, ADO.NET, MSSQL, AngularJS, Angular 2, Knockout JS, jQuery, D3.js, Telerik, DevExpress, TeamCity, CryptoPro
+**Stack:** C#, .NET Framework, ASP.NET Web API / Web Forms, EF, Dapper, ADO.NET, MSSQL, AngularJS, Knockout JS, jQuery, D3.js, Telerik, DevExpress, TeamCity, CryptoPro
 
 ---
 

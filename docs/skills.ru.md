@@ -48,7 +48,7 @@
 - **Keycloak (OIDC / OAuth2)** · since 2022 · Xnata, tea.community, tea.express
 - **JWT** · since 2018 · Xnata, tea.community, tea.express, KPMG, далее везде где auth
 - **SignalR** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics Service
-- **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Production Line Monitor, Dealer Portal
+- **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Dealer Portal
 - **TimescaleDB** · since 2022 · телеметрия Empire of Bloom, Fleet Tracking
 - **Prometheus / Grafana** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics
 - **OpenAI / Azure OpenAI** · since 2023 · Xnata, AI Operations Assistant Empire of Bloom
@@ -73,11 +73,11 @@
 - **Python (3)** · since 2023 · AI-инструменты, скрипты автоматизации
 - **C / C++ (11 / 17)** · since 2022 · прошивка Empire of Bloom
 - **FreeRTOS** · since 2022 · embedded прошивка Empire of Bloom
-- **Modbus** · since 2022 · Empire of Bloom, Production Line Monitor
+- **Modbus** · since 2022 · Empire of Bloom
 - **Mosquitto (MQTT broker)** · since 2022 · IoT backbone Empire of Bloom
 - **Dapper** · since 2016 · Xnata, tea.express, Дом ПК (Дашборд метрик, Автоматизация энергорынка)
-- **Vue 3** · 2021–2022 · GZ DKH Marketing Campaign Manager, Fleet Tracking, Dealer Portal, Production Line Monitor
-- **Angular (2 → 8)** · 2015–2020 · Дом ПК TESLA, KPMG Smart Tax Solution, KPMG BEPS Automation, Blueberry Remedi
+- **Vue 3** · 2021–2022 · GZ DKH Marketing Campaign Manager, Fleet Tracking, Dealer Portal
+- **Angular** · 2017–2020 · KPMG Smart Tax Solution, KPMG BEPS Automation, Blueberry Remedi
 - **AngularJS (1)** · 2015–2020 · Дом ПК Портал балансирующего рынка, KPMG BEPS (ранние версии), Blueberry (GEMS, Remedi)
 - **D3.js** · 2016–2022 · Дом ПК Дашборд метрик, KPMG Smart Tax, KPMG BEPS, Production Line Monitor
 - **MS SQL (2008 → 2019)** · 2009–2020 · KPMG, Дом ПК, ЕМГ, Химоил, DEPO, Blueberry GEMS

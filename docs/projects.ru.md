@@ -97,9 +97,9 @@
 
 ### Портал отраслевых мероприятий (TESLA)
 - Роль: Full-Stack Developer
-- Продолжительность: Март 2015 – Март 2016
+- Период участия: 2015–2016
 - Описание: Веб-портал для отраслевых мероприятий — обзор, регистрация и управление участием. Построил каталог событий, пользовательский портал и админ-панель для организаторов.
-- Технологии: C#, .NET Framework, ASP.NET Web API, EF, LINQ, MS SQL, AutoMapper, Autofac, JavaScript, TypeScript, AngularJS, Angular 2, Material Design, IIS
+- Технологии: C#, .NET Framework, ASP.NET Web API, EF, LINQ, MS SQL, AutoMapper, Autofac, JavaScript, AngularJS, Material Design, IIS
 
 
 ---
@@ -134,7 +134,7 @@ Forward Deployed-инженерия для enterprise-клиентов в обл
 Три ротационные delivery за 2.5 года:
 - **Marketing Campaign Manager** (2021-2022) — Платформа планирования кампаний, сегментация аудитории, real-time отслеживание конверсии. Стек: C#, .NET Core, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, SignalR, TypeScript, Vue 3, Chart.js.
 - **Dealer Portal** (2020-2021) — Управление заказами, отслеживание поставок, маркетинговые материалы, интеграция с ERP. Стек: C#, .NET Core, EF Core, PostgreSQL, RabbitMQ, MQTT, TypeScript, Vue 3, Vite.
-- **Production Line Monitor** (2019-2020) — Real-time мониторинг производственных линий, OEE / простои / выход продукции. Стек: C#, .NET Core, SignalR, MQTT, PostgreSQL, Go, TypeScript, Vue 3, D3.js, Docker.
+- **Production Line Monitor** (2019-2020) — Real-time мониторинг производственных линий, OEE / простои / выход продукции. Стек: C#, .NET Core, SignalR, PostgreSQL, TypeScript, Vue, D3.js, Docker.
 
 
 ---
