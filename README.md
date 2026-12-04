@@ -4,7 +4,7 @@
 
 **Senior Forward Deployed AI Engineer**
 
-I build production AI and lead engineering teams. I have 15+ years in enterprise software, including 6+ years embedded with client teams. At GZ DKH, I led the team and architecture for a smart-container platform and built an AI assistant for fleet operators. My client work also includes e-commerce, marketing automation and industrial IoT.
+I have 15+ years in enterprise software, including 6+ years working within client teams. At GZ DKH, I led development of a smart-container platform and built an assistant that helps fleet operators investigate failures and draft incident reports. In e-commerce, I built analytics that connected incoming customer inquiries to the work done by an AI assistant.
 
 Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant commerce/content platform with 41 runtime projects, Shopify-style Liquid themes-as-code, MCP/RAG/search, staff operations apps, and live tea storefronts: [tea.community](https://tea.community) as a tea wiki and [tea.express](https://tea.express) as a China-local store shipping worldwide.
 

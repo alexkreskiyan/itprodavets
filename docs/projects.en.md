@@ -110,22 +110,23 @@ I am running a pilot to get web-grounded AI answers to link to specific Tea Comm
 
 Forward Deployed engineering for enterprise clients across IoT, e-commerce, marketing, and industrial automation — embedded in client teams, shipping production systems end-to-end. Selected work below.
 
+<a id="empire-of-bloom"></a>
+
 ### Empire of Bloom — Smart Container Platform (2022 – present)
 **Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT platform delivered for a global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) coordinating in-container devices, backend services, real-time fleet telemetry (GPS, temperature, humidity, door), remote OTA updates, critical-failure alerting, and a production AI operations layer. Deliverables:
 - **Fleet Tracking Platform** — Real-time fleet telemetry, route visualization, analytical reports. Stack: Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
 - **Container Diagnostics Service** — Remote diagnostics microservice for smart containers + OTA updates + critical failure alerting. Stack: C#, .NET 9, gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant** — AI assistant for container fleet operations. Retrieves technical documentation and maintenance logs, combines them with telemetry as structured context, and produces source-backed diagnoses and draft incident reports. Stack: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+- **AI Operations Assistant** — built an assistant for fleet operators who need to correlate container telemetry, maintenance history and operating documentation during a failure. I used RAG for the documentation and logs. The assistant queries telemetry separately and adds it as structured data. An operator investigating a specific container gets a source-backed explanation and a draft report they can review and edit. Stack: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
 
 
 <a id="gz-dkh-ecommerce"></a>
 
 ### eCommerce
 
-Multi-platform commerce product. I joined an established marketing team as an engineer and built analytics for inbound inquiries and AI assistant activity. The business needed to understand what shoppers were asking, how much of that work the assistant handled, and what it took to process those inquiries.
+I joined an established marketing team as an engineer. The business needed to see what shoppers were asking, what share of inquiries the AI assistant handled, and how much work ran on the local model.
 
-- **Ingestion.** The backend normalized incoming events, linked inquiries to their channel and campaign when that data was available, and handled duplicates using the source event ID. PostgreSQL stored records and RabbitMQ carried jobs for background processing.
-- **RAG and inquiry analysis.** For free-text inquiries, retrieval supplied relevant catalog information and reference documents to the model as context (RAG). The LLM used that context to identify the language and intent, extract stated details such as the product, budget or deadline, and generate a short summary.
-- **Processing analytics.** I linked inbound inquiries to their processing data. The business could compare all incoming inquiries with those handled by the assistant, see actual token usage, and see separately how many inquiries the local model processed. This made it possible to assess assistant coverage and token usage per processed inquiry.
+- **Inquiry processing.** For free-text inquiries, the assistant retrieved relevant catalog and reference material through RAG and used it as context for analysis.
+- **Assistant analytics.** I linked inbound inquiries to their processing data. The business could compare the total inquiry volume with the inquiries handled by the assistant, see how many the local model processed, and track actual token usage.
 
 **Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
 

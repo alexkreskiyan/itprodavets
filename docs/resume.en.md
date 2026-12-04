@@ -1,6 +1,6 @@
 # Denis Kharchenko — Senior Forward Deployed AI Engineer
 
-I build production AI systems and lead engineering delivery. I have 15+ years in enterprise software, including 6+ years embedded with client teams. At GZ DKH, I led the team and architecture for a smart-container platform and built an AI assistant for fleet operators. My client work also covers e-commerce, marketing automation and industrial IoT.
+I have 15+ years in enterprise software, including 6+ years working within client teams. At GZ DKH, I led development of a smart-container platform and built an assistant that helps fleet operators investigate failures and draft incident reports. As founder of Xnata, I built the commerce and content platform and its MCP gateway, which gives AI agents access to data and operations within their assigned permissions.
 
 [itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/itprodavets/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
@@ -16,8 +16,8 @@ I build production AI systems and lead engineering delivery. I have 15+ years in
 
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
-- **Empire of Bloom:** Built an AI Operations Assistant that gives fleet operators source-backed diagnoses and draft incident reports. It retrieves documentation and maintenance logs and uses live telemetry as structured context.
-- **eCommerce:** Joined an established marketing team and built analytics for inbound inquiries and the AI assistant that handled them. The business could see which inquiries came in, which the assistant processed, actual token usage, and how many inquiries the local model handled. [Project](./projects.en.md#gz-dkh-ecommerce)
+- **Empire of Bloom:** Built an assistant for investigating container fleet failures. For an operator's query, it retrieves relevant documentation and maintenance logs through RAG, queries container telemetry separately, and uses both to produce a source-backed explanation and a draft incident report. [Fleet diagnostics case](./projects.en.md#empire-of-bloom)
+- **eCommerce:** Joined an established marketing team and linked inbound inquiries to their AI processing data. The business could compare all incoming inquiries with those the assistant handled and see the share handled by the local model and actual token usage. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
 
 **Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
 
