@@ -44,7 +44,7 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 #### Founder | Feb 2025 – Present
 
-- **Product launch:** Built Xnata and co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
+- **Product launch:** Designed and built Xnata as its sole engineer. Co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store with a tea-industry partner. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
 - **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
 - **Platform engineering and performance:** Built a platform spanning 41 runtime projects, including 29 backend services. Changed the catalog API and storefront renderer so complete product cards could render without an extra detail request per product. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
 - **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)

@@ -5,7 +5,7 @@
 ## Личные проекты
 
 ### Xnata — Multi-tenant Commerce/Content Platform
-- Роль: Founder (solo)
+- Роль: Основатель и единственный разработчик платформы
 - Сайт: [xnata.com](https://xnata.com)
 - Описание: Xnata — мультитенантная SaaS-платформа для commerce и content-витрин, где storefront, back-office, AI-доступ и операционные приложения развиваются как единая product platform. В текущем workspace подтверждён runtime-портфель из 41 проекта: 29 backend-сервисов, 3 gateway, 3 UI-поверхности и 6 workers/tools. Платформа покрывает жизненный цикл витрин, темы и контент, каталоги и мерчандайзинг, checkout/orders, клиентов, отзывы, уведомления, Telegram commerce, semantic search/RAG/MCP, logistics/delivery/warehouse/customs, печать и staff operations. Рабочие публичные витрины сейчас: [tea.community](https://tea.community) — чайная wiki; [tea.express](https://tea.express) — локальный магазин в Китае с отправкой по всему миру. Построил с нуля своими руками и продолжаю развивать — теперь во многом через AI-ассистированную разработку.
   - **Платформенное ядро** — bounded-context сервисы на .NET 10/C# 14 с общей platform library, gRPC-контрактами, PostgreSQL/Redis/RabbitMQ, outbox/inbox, Keycloak/OIDC и observability через Serilog/OpenTelemetry/Prometheus/Grafana/Seq.
@@ -36,7 +36,7 @@
 Для изменений каталога и рендеринга зафиксировал объём работы в спецификации, разделил изменения по merge request в GitLab и проверил диффы и результаты тестов. После слияния проверил пайплайны основной ветки и работу изменений на опубликованных витринах.
 
 ### XNATA Tea — tea.community и tea.express
-- Роль: Founder / IT Partner (со-фаундер — эксперт по чаю, 20+ лет в индустрии: плантации, цепочки поставок, чайные путешествия, China-direct закупки)
+- Роль: Технический сооснователь чайного направления. У партнёра более 20 лет опыта в чайной индустрии, включая работу с плантациями, цепочками поставок, чайными поездками и прямыми закупками в Китае.
 - Описание: Чайное направление, запущенное на Xnata. Со-фаундер приносит доменную экспертизу по чаю; я строю и веду продукт на платформе Xnata. Рабочие публичные витрины: [tea.community](https://tea.community) как tea wiki / knowledge base и [tea.express](https://tea.express) как локальный магазин в Китае с отправкой по всему миру. Обе витрины работают поверх единого source-controlled Liquid bundle `xnata-tea`: разные storefront profiles, каталоги, навигация, branding/settings и сценарии без форков темы. Внутри: локализованный каталог товаров и статей, tea research/archive, reviews, request-price-and-availability basket, customer account/wishlist, mobile/Telegram shell, SEO/structured data, custom domains и storefront-specific визуальная система.
 - Технологии: C# 14, .NET 10, StorefrontService, StorefrontGateway, Liquid, `dkh-theme` CLI, EF Core, Dapper, MediatR, FluentValidation, PostgreSQL, Redis, RabbitMQ, gRPC, REST API, Keycloak/OIDC, Serilog, OpenTelemetry, Docker, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, next-intl, Telegram Mini App SDK, PWA, SEO/structured data, DDD, xUnit, Playwright, GitLab CI/CD, GitHub Actions
 
