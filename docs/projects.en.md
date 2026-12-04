@@ -112,7 +112,11 @@ Forward Deployed engineering for enterprise clients across IoT, e-commerce, mark
 
 ### eCommerce
 
-Multi-platform commerce product with a lead-generation module for the marketing team. The module captures, scores and routes prospects from web and marketing traffic.
+Multi-platform commerce product. I joined an established marketing team as an engineer and built a module that converted inquiries from web channels and campaigns into prioritized leads with an assigned owner.
+
+- **Ingestion.** The backend normalized incoming events, linked inquiries to their channel and campaign when that data was available, and handled duplicates using the source event ID. PostgreSQL stored records and RabbitMQ carried jobs for background processing.
+- **RAG and inquiry analysis.** For free-text inquiries, retrieval supplied relevant catalog information and reference documents to the model as context (RAG). The LLM used that context to identify the language and intent, extract stated details such as the product, budget or deadline, and generate a short summary.
+- **Scoring and routing.** The model returned structured fields that the .NET backend validated. Server-side business rules scored the lead and assigned an owner. The team received the lead with its inquiry context for follow-up.
 
 **Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
 
