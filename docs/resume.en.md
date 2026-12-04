@@ -16,14 +16,14 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
-- **Empire of Bloom:** Built an assistant for investigating container fleet failures. For an operator's query, it retrieves relevant documentation and maintenance logs through RAG, queries container telemetry separately, and uses both to produce a source-backed explanation and a draft incident report. [Fleet diagnostics case](./projects.en.md#empire-of-bloom)
+- **Empire of Bloom:** Built an AI assistant that helps fleet operators investigate failures. It retrieves documentation and maintenance logs through RAG, queries the affected container's telemetry separately, and produces an explanation with sources and a draft incident report for operator review. [Fleet diagnostics case](./projects.en.md#empire-of-bloom)
 - **eCommerce:** Joined an established marketing team and linked inbound inquiries to their AI processing data. The business could compare all incoming inquiries with those the assistant handled and see the share handled by the local model and actual token usage. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
 
 **Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
-- **Empire of Bloom:** Led the engineering team and owned the architecture across firmware, backend services and telemetry. Shipped a service that let fleet operators diagnose containers remotely, receive critical failure alerts and update firmware over the air.
+- **Empire of Bloom:** Led the engineering team and owned the architecture connecting container firmware, backend services and fleet telemetry. Shipped a service that let operators diagnose containers remotely, receive critical failure alerts and roll out over-the-air firmware updates. [Platform case](./projects.en.md#empire-of-bloom)
 
 **Stack:** C#, Go, FreeRTOS (C/C++), MQTT, Modbus, PostgreSQL, TimescaleDB, Prometheus/Grafana
 
@@ -32,7 +32,7 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 - **Production Line Monitor** (2019–2020): Developed monitoring features that showed equipment effectiveness, downtime and production yield in real time.
 - **Dealer Portal** (2020–2021): Developed an ERP-connected portal where dealers could place orders, track shipments and access marketing materials.
 - **Marketing Campaign Manager** (2021–2022): Worked on a platform that let marketers plan campaigns, segment audiences and track conversions in real time.
-- **Empire of Bloom** (from 2022): Built the Go-based fleet tracking platform, which collected telemetry and gave operators route views and fleet reports.
+- **Empire of Bloom** (from 2022): Built the Go fleet tracking backend for real-time container telemetry. Operators used it to view routes and generate fleet reports.
 
 **Stack:** C#, .NET, Go, PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue
 
@@ -46,7 +46,8 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 - **Product launch:** Built Xnata and co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
 - **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
-- **Platform engineering:** Designed and built a platform spanning 41 runtime projects, including 29 backend services. Integrated Codex into the development workflow with version-controlled agent rules, code review, builds and tests before changes are integrated.
+- **Platform engineering and performance:** Built a platform spanning 41 runtime projects, including 29 backend services. Changed the catalog API and storefront renderer so complete product cards could render without an extra detail request per product. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
+- **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)
 - **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
 
 **Stack:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React

@@ -19,6 +19,22 @@
 - Технологии: C# 14, .NET 10, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
 
 
+<a id="xnata-storefront-performance"></a>
+
+#### Производительность витрин Xnata
+
+По трассировкам в production я увидел, что серверный рендеринг отдельно запрашивал детали товаров, которые уже были в выдаче каталога. В выдаче не хватало данных галереи, и для сборки карточек требовались дополнительные вызовы.
+
+Я доработал .NET-сервис каталога, чтобы он возвращал данные галереи в существующих ответах со списками товаров, и переключил рендеринг витрин на эти данные. Для неполных карточек сохранил запрос за деталями. Сначала выпустил изменение каталога, чтобы данные были доступны к моменту переключения витрин. После деплоя проверил трассировки и убедился, что карточки по-прежнему отображают нужные галереи.
+
+<a id="xnata-codex-workflow"></a>
+
+#### Разработка Xnata с Codex
+
+Я использовал Codex, чтобы прослеживать вызовы между репозиториями и готовить изменения кода и регрессионные тесты. Хранил общие инструкции для агента и контекст отдельных репозиториев в Git. Настроил хуки, которые проверяют соблюдение правил поставки во время работы.
+
+Для изменений каталога и рендеринга зафиксировал объём работы в спецификации, разделил изменения по merge request в GitLab и проверил диффы и результаты тестов. После слияния проверил пайплайны основной ветки и работу изменений на опубликованных витринах.
+
 ### XNATA Tea — tea.community и tea.express
 - Роль: Founder / IT Partner (со-фаундер — эксперт по чаю, 20+ лет в индустрии: плантации, цепочки поставок, чайные путешествия, China-direct закупки)
 - Описание: Чайное направление, запущенное на Xnata. Со-фаундер приносит доменную экспертизу по чаю; я строю и веду продукт на платформе Xnata. Рабочие публичные витрины: [tea.community](https://tea.community) как tea wiki / knowledge base и [tea.express](https://tea.express) как локальный магазин в Китае с отправкой по всему миру. Обе витрины работают поверх единого source-controlled Liquid bundle `xnata-tea`: разные storefront profiles, каталоги, навигация, branding/settings и сценарии без форков темы. Внутри: локализованный каталог товаров и статей, tea research/archive, reviews, request-price-and-availability basket, customer account/wishlist, mobile/Telegram shell, SEO/structured data, custom domains и storefront-specific визуальная система.
@@ -113,10 +129,12 @@ Forward Deployed-инженерия для enterprise-клиентов в обл
 <a id="empire-of-bloom"></a>
 
 ### Empire of Bloom — Smart Container Platform (2022 – настоящее время)
-**Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT платформа для global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) для координации устройств в контейнере, backend-сервисы, real-time fleet telemetry (GPS, температура, влажность, двери), remote OTA, алертинг при критических сбоях и AI-ассистент для операторов парка. Поставлено:
-- **Fleet Tracking Platform** — Real-time fleet telemetry, визуализация маршрутов, аналитические отчёты. Стек: Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
-- **Container Diagnostics Service** — Микросервис удалённой диагностики контейнеров + OTA-обновления + алертинг при критических сбоях. Стек: C#, .NET 9, gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant** — разработал ассистента для операторов, которым при сбое нужно сопоставить телеметрию контейнера, историю обслуживания и эксплуатационную документацию. Для документации и журналов использовал RAG. Телеметрию ассистент запрашивает отдельно и добавляет как структурированные данные. По запросу о конкретном контейнере оператор получает объяснение со ссылками на источники и черновик отчёта, который может проверить и доработать. Стек: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+
+[Empire of Bloom](https://www.empireofbloom.com/) — платформа отслеживания и эксплуатации умных контейнеров для партнёра в сфере облачных технологий и IoT. Сначала я разрабатывал бэкенд телеметрии, затем руководил разработкой удалённой диагностики и создал AI-ассистента для операторов.
+
+- **Fleet Tracking Platform · Senior Full-Stack Engineer.** Разработал бэкенд на Go, который собирал и хранил телеметрию контейнеров в реальном времени, включая координаты GPS, температуру, влажность и состояние дверей. Операторы могли просматривать маршруты и формировать отчёты по парку. Стек — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
+- **Container Diagnostics Service · Technical Lead.** Руководил инженерной командой и отвечал за архитектуру, связывающую прошивки FreeRTOS, бэкенд и телеметрию парка. Выпустили удалённую диагностику, оповещения о критических сбоях и обновление прошивок по воздуху, чтобы операторы могли обслуживать контейнеры на расстоянии. Стек — C#, .NET 9, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
+- **AI Operations Assistant · Lead Forward Deployed AI Engineer.** Разработал ассистента, который собирает данные для разбора сбоя. Он находит нужные фрагменты документации и журналов обслуживания через RAG и отдельно запрашивает структурированную телеметрию нужного контейнера. Оператор получает объяснение со ссылками на источники и черновик отчёта, который может проверить и доработать. Стек — C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
 
 
 <a id="gz-dkh-ecommerce"></a>

@@ -19,6 +19,22 @@
 - Technologies: C# 14, .NET 10, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
 
 
+<a id="xnata-storefront-performance"></a>
+
+#### Xnata storefront performance
+
+Production traces showed that the server-side renderer requested product details separately for items already returned in a catalog listing. The listing response omitted gallery data, so the renderer made extra calls to build the cards.
+
+I updated the .NET catalog service to include gallery data in its existing list responses, then changed the storefront renderer to use those responses directly. It still requests details when a card needs missing data. I deployed the catalog change first so the renderer could switch once the data was available. After rollout, I checked production traces and verified that the cards still rendered with the correct galleries.
+
+<a id="xnata-codex-workflow"></a>
+
+#### Developing Xnata with Codex
+
+I used Codex to trace code paths across repositories and prepare code changes and regression tests. I kept shared agent instructions and repository-specific context in Git and configured hooks to check delivery rules during the session.
+
+For the catalog and renderer rollout, I scoped the work in a specification, split it into separate GitLab merge requests and reviewed the diffs and test results. I checked the main-branch pipelines after merge and verified the change on the live storefronts.
+
 ### XNATA Tea — tea.community and tea.express
 - Role: Founder / IT Partner (co-founded with a tea expert — 20+ years in industry: plantations, supply chain, tea travel, China-direct sourcing)
 - Description: Tea-focused product line launched on Xnata. My co-founder brings the tea-industry domain depth; I build and run the product on the Xnata platform. Live public storefronts: [tea.community](https://tea.community) as a tea wiki / knowledge base and [tea.express](https://tea.express) as a China-local store shipping worldwide. Both storefronts run on one source-controlled Liquid bundle, `xnata-tea`: separate storefront profiles, catalogs, navigation, branding/settings, and journeys without theme forks. Inside: localized product and article catalog, tea research/archive, reviews, request-price-and-availability basket, customer account/wishlist, mobile/Telegram shell, SEO/structured data, custom domains, and storefront-specific visual systems.
@@ -113,10 +129,12 @@ Forward Deployed engineering for enterprise clients across IoT, e-commerce, mark
 <a id="empire-of-bloom"></a>
 
 ### Empire of Bloom — Smart Container Platform (2022 – present)
-**Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT platform delivered for a global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) coordinating in-container devices, backend services, real-time fleet telemetry (GPS, temperature, humidity, door), remote OTA updates, critical-failure alerting, and a production AI operations layer. Deliverables:
-- **Fleet Tracking Platform** — Real-time fleet telemetry, route visualization, analytical reports. Stack: Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
-- **Container Diagnostics Service** — Remote diagnostics microservice for smart containers + OTA updates + critical failure alerting. Stack: C#, .NET 9, gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant** — built an assistant for fleet operators who need to correlate container telemetry, maintenance history and operating documentation during a failure. I used RAG for the documentation and logs. The assistant queries telemetry separately and adds it as structured data. An operator investigating a specific container gets a source-backed explanation and a draft report they can review and edit. Stack: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+
+[Empire of Bloom](https://www.empireofbloom.com/) is an IoT platform for tracking and operating smart containers, delivered for a cloud and IoT platform partner. My work progressed from writing the fleet tracking backend to leading engineering for remote diagnostics and building the operator's AI assistant.
+
+- **Fleet Tracking Platform · Senior Full-Stack Engineer.** I built the Go backend that collected and stored real-time container telemetry, including GPS, temperature, humidity and door status. Operators used the platform to view routes and generate fleet reports. Stack — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
+- **Container Diagnostics Service · Technical Lead.** I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field. Stack — C#, .NET 9, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
+- **AI Operations Assistant · Lead Forward Deployed AI Engineer.** I built the assistant to bring together the information operators need during a failure. It retrieves relevant documentation and maintenance logs through RAG and fetches structured telemetry separately for the affected container. It gives the operator an explanation with source links and an incident report draft they can review and edit. Stack — C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
 
 
 <a id="gz-dkh-ecommerce"></a>
