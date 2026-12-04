@@ -8,17 +8,6 @@
 - Роль: Основатель и единственный разработчик платформы
 - Сайт: [xnata.com](https://xnata.com)
 - Описание: Xnata — мультитенантная SaaS-платформа для commerce и content-витрин, где storefront, back-office, AI-доступ и операционные приложения развиваются как единая product platform. Платформа покрывает жизненный цикл витрин, темы и контент, каталоги и мерчандайзинг, checkout/orders, клиентов, отзывы, уведомления, Telegram commerce, semantic search/RAG/MCP, logistics/delivery/warehouse/customs, печать и staff operations. Рабочие публичные витрины сейчас: [tea.community](https://tea.community) — чайная wiki; [tea.express](https://tea.express) — локальный магазин в Китае с отправкой по всему миру. Построил с нуля своими руками и продолжаю развивать — теперь во многом через AI-ассистированную разработку.
-  - **Состав кодовой базы** — 29 репозиториев бэкенд-сервисов, 3 шлюза, 3 проекта интерфейсов, 6 проектов воркеров и инструментов, 4 плагина для платежей и AI и отдельный CLI для тем. Общие библиотеки .NET, конфигурация авторизации и инфраструктура развёртывания хранятся в отдельных репозиториях.
-  - **Платформенное ядро** — bounded-context сервисы на .NET 10/C# 14 с общей platform library, gRPC-контрактами, PostgreSQL/Redis/RabbitMQ, outbox/inbox, Keycloak/OIDC и observability через Serilog/OpenTelemetry/Prometheus/Grafana/Seq.
-  - **Gateways и AI-доступ** — AdminGateway, StorefrontGateway и McpGateway. MCP-гейтвей переводит запросы AI-клиентов в gRPC-вызовы платформы, использует API-key/scopes и даёт агентам контролируемый доступ к каталогам, витринам, заказам, поиску и semantic retrieval.
-  - **Storefront runtime** — StorefrontService владеет Shopify-format theme aggregate, Live/Draft/Backup темами, Liquid-рендерингом, доменами/SSL, меню, homepage sections, blog posts, metaobjects, section/block definitions, app-block registration, card templates, рейтингами и workspace access control.
-  - **Themes-as-code и редактор витрин** — визуальный storefront editor в админке плюс CLI `dkh-theme` для init/package/login/pull/push/dev/lint и guarded publish, чтобы темы жили в source control и деплоились по модели Shopify CLI.
-  - **Web/UI** — Admin Web UI на Next.js 16/React 19/TypeScript 5.9/Tailwind CSS 4/DaisyUI 5/FSD, typed API clients через Orval/Zod, TanStack Query, React Hook Form, Lexical rich text, Monaco editor и SignalR; Storefront Web UI/PWA/Telegram Mini App поверх общего storefront runtime.
-  - **Data, search и AI** — ClickHouse analytics, Qdrant/vector search, EmbeddingWorker (Ollama primary, OpenAI fallback), SearchService/AssistantService, RAG/semantic retrieval и recommendations context.
-  - **Operations и fulfillment** — Cart/Order/Inventory/Logistics/Delivery/Warehouse/Customs, MediaService с S3/MinIO, Notification/Broadcast/Telegram services, API management и provider-agnostic PaymentService/plugin host.
-  - **Staff apps и устройства** — Avalonia desktop/Android Apps Suite для Warehouse/Inspector/POS, Keycloak OIDC PKCE, barcode workflows, ESC/POS receipts, ZPL labels и print-agent path для TCP/USB/BLE принтеров.
-- Технологии: C# 14, .NET 10, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
-
 
 <a id="xnata-storefront-performance"></a>
 
@@ -28,6 +17,14 @@
 
 Я доработал .NET-сервис каталога, чтобы он возвращал данные галереи в существующих ответах со списками товаров, и переключил рендеринг витрин на эти данные. Для неполных карточек сохранил запрос за деталями. Сначала выпустил изменение каталога, чтобы данные были доступны к моменту переключения витрин. После деплоя проверил трассировки и убедился, что карточки по-прежнему отображают нужные галереи.
 
+<a id="xnata-storefront-editor"></a>
+
+#### Редактор витрин Xnata — параллельное сохранение
+
+Две сессии редактора могли открыть одну и ту же версию файла темы. В .NET я перенёс проверку ожидаемой версии в операцию записи и использовал токен конкурентного доступа PostgreSQL (`xmin`). Так сохранение устаревшей версии не перезаписывает более свежие правки, даже если запросы на запись выполняются одновременно.
+
+При ответе `409 Conflict` React-редактор загружает актуальный файл. Если содержимое изменилось, интерфейс предлагает открыть версию с сервера или сохранить свои правки в отдельном черновике. Добавил интеграционные тесты PostgreSQL для параллельных записей и тесты React для диалога конфликта.
+
 <a id="xnata-codex-workflow"></a>
 
 #### Разработка Xnata с Codex
@@ -35,6 +32,19 @@
 Я использовал Codex, чтобы прослеживать вызовы между репозиториями и готовить изменения кода и регрессионные тесты. Хранил общие инструкции для агента и контекст отдельных репозиториев в Git. Настроил хуки, которые проверяют соблюдение правил поставки во время работы.
 
 Для изменений каталога и рендеринга зафиксировал объём работы в спецификации, разделил изменения по merge request в GitLab и проверил диффы и результаты тестов. После слияния проверил пайплайны основной ветки и работу изменений на опубликованных витринах.
+
+### Компоненты платформы Xnata
+
+- **Состав кодовой базы** — 29 репозиториев бэкенд-сервисов, 3 шлюза, 3 проекта интерфейсов, 6 проектов воркеров и инструментов, 4 плагина для платежей и AI и отдельный CLI для тем. Общие библиотеки .NET, конфигурация авторизации и инфраструктура развёртывания хранятся в отдельных репозиториях.
+- **Платформенное ядро** — bounded-context сервисы на .NET 10/C# 14 с общей platform library, gRPC-контрактами, PostgreSQL/Redis/RabbitMQ, outbox/inbox, Keycloak/OIDC и observability через Serilog/OpenTelemetry/Prometheus/Grafana/Seq.
+- **Gateways и AI-доступ** — AdminGateway, StorefrontGateway и McpGateway. MCP-гейтвей переводит запросы AI-клиентов в gRPC-вызовы платформы, использует API-key/scopes и даёт агентам контролируемый доступ к каталогам, витринам, заказам, поиску и semantic retrieval.
+- **Storefront runtime** — StorefrontService владеет Shopify-format theme aggregate, Live/Draft/Backup темами, Liquid-рендерингом, доменами/SSL, меню, homepage sections, blog posts, metaobjects, section/block definitions, app-block registration, card templates, рейтингами и workspace access control.
+- **Themes-as-code и редактор витрин** — визуальный storefront editor в админке плюс CLI `dkh-theme` для init/package/login/pull/push/dev/lint и guarded publish, чтобы темы жили в source control и деплоились по модели Shopify CLI.
+- **Web/UI** — Admin Web UI на Next.js 16/React 19/TypeScript 5.9/Tailwind CSS 4/DaisyUI 5/FSD, typed API clients через Orval/Zod, TanStack Query, React Hook Form, Lexical rich text, Monaco editor и SignalR; Storefront Web UI/PWA/Telegram Mini App поверх общего storefront runtime.
+- **Data, search и AI** — ClickHouse analytics, Qdrant/vector search, EmbeddingWorker (Ollama primary, OpenAI fallback), SearchService/AssistantService, RAG/semantic retrieval и recommendations context.
+- **Operations и fulfillment** — Cart/Order/Inventory/Logistics/Delivery/Warehouse/Customs, MediaService с S3/MinIO, Notification/Broadcast/Telegram services, API management и provider-agnostic PaymentService/plugin host.
+- **Staff apps и устройства** — Avalonia desktop/Android Apps Suite для Warehouse/Inspector/POS, Keycloak OIDC PKCE, barcode workflows, ESC/POS receipts, ZPL labels и print-agent path для TCP/USB/BLE принтеров.
+- Технологии: C# 14, .NET 10, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
 
 ### XNATA Tea — tea.community и tea.express
 - Роль: Технический сооснователь чайного направления. У партнёра более 20 лет опыта в чайной индустрии, включая работу с плантациями, цепочками поставок, чайными поездками и прямыми закупками в Китае.
@@ -135,7 +145,13 @@ Forward Deployed-инженерия для enterprise-клиентов в обл
 
 - **Fleet Tracking Platform · Senior Full-Stack Engineer.** Разработал бэкенд на Go, который собирал и хранил телеметрию контейнеров в реальном времени, включая координаты GPS, температуру, влажность и состояние дверей. Операторы могли просматривать маршруты и формировать отчёты по парку. Стек — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
 - **Container Diagnostics Service · Technical Lead.** Руководил инженерной командой и отвечал за архитектуру, связывающую прошивки FreeRTOS, бэкенд и телеметрию парка. Выпустили удалённую диагностику, оповещения о критических сбоях и обновление прошивок по воздуху, чтобы операторы могли обслуживать контейнеры на расстоянии. Стек — C#, .NET 9, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant · Lead Forward Deployed AI Engineer.** Разработал ассистента, который собирает данные для разбора сбоя. Он находит нужные фрагменты документации и журналов обслуживания через RAG и отдельно запрашивает структурированную телеметрию нужного контейнера. Оператор получает объяснение со ссылками на источники и черновик отчёта, который может проверить и доработать. Стек — C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+- **AI Operations Assistant · Lead Forward Deployed AI Engineer.** Разработал ассистента, который даёт оператору объяснение со ссылками на источники и черновик отчёта для проверки и доработки. Стек — C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+
+<a id="empire-of-bloom-ai-design"></a>
+
+#### Архитектурное решение — отдельный запрос телеметрии
+
+Я разделил получение данных для ассистента. Через RAG он находил релевантные фрагменты эксплуатационной документации и журналов обслуживания. Показания нужного контейнера ассистент запрашивал отдельно и передавал модели в структурированном виде. Так при разборе сбоя ассистент мог опираться на показания конкретного контейнера и учитывать относящиеся к нему сведения об эксплуатации и обслуживании.
 
 
 <a id="gz-dkh-ecommerce"></a>

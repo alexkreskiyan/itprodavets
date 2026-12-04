@@ -16,7 +16,7 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
-- **Empire of Bloom:** Built an AI assistant that helps fleet operators investigate failures. It retrieves documentation and maintenance logs through RAG, queries the affected container's telemetry separately, and produces an explanation with sources and a draft incident report for operator review. [Fleet diagnostics case](./projects.en.md#empire-of-bloom)
+- **Empire of Bloom:** Built the fleet diagnostics assistant and chose separate data paths. I used RAG for documentation and maintenance logs and queried the affected container's telemetry as structured data. The assistant combined both into an explanation with sources and a draft incident report for operator review. [Architecture decision](./projects.en.md#empire-of-bloom-ai-design)
 - **eCommerce:** Joined an established marketing team and linked inbound inquiries to their AI processing data. The business could compare all incoming inquiries with those the assistant handled and see the share handled by the local model and actual token usage. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
 
 **Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
@@ -40,13 +40,14 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 ### Xnata — Multi-tenant Commerce and Content Platform
 
-*My SaaS product for commerce and content sites. [Projects](./projects.en.md#personal-projects)*
+*My SaaS platform for commerce and content sites, built with .NET services, gateways, user interfaces, workers and plugins. [Projects](./projects.en.md#personal-projects)*
 
 #### Founder | Feb 2025 – Present
 
+- **Production performance:** Traced redundant product-detail calls to missing gallery data in catalog responses. Changed the catalog API and storefront renderer, rolled out the services in sequence and verified the result on live storefronts. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
 - **Product launch:** Designed and built Xnata as its sole engineer. Co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store with a tea-industry partner. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
+- **Storefront editor:** Protected theme files from stale saves with revision checks in .NET/PostgreSQL and conflict handling in React. Editors can load the latest version or keep their changes in a separate draft. [Editor case](./projects.en.md#xnata-storefront-editor)
 - **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
-- **Platform engineering and performance:** Designed Xnata's architecture across .NET backend services, gateways, user interfaces, workers and host-loaded plugins. Changed the catalog API and storefront renderer so complete product cards could render without an extra detail request per product. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
 - **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)
 - **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
 
