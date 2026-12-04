@@ -26,13 +26,14 @@
 
 <a id="xnata-tea-ai-search"></a>
 
-#### Tea Express discovery in AI search
+#### XNATA Tea discovery in AI search
 
-I am testing AI search as a sales channel for tea. The pilot asks whether a shopper who searches for an oolong to give as a gift can follow a link from an AI answer to a relevant Tea Express product page or guide and request pricing and availability.
+I am testing AI search for both XNATA Tea sites. Links in AI answers can take readers to Tea Community reference material or shoppers to a relevant Tea Express product.
 
-- **Page readiness.** I check crawler access, discovery through the sitemap and the presence of key product information in the HTML. The [Tie Guan Yin page](https://tea.express/en-US/encyclopedia/tie-guanyin) has a canonical URL and `Product` JSON-LD. Its price is available on request.
-- **Product data.** I prepare product descriptions, variants and purchasing terms so AI search can reference them. I am considering product feeds separately for items with confirmed prices, currencies and availability.
-- **Measurement plan.** Compare a fixed set of unbranded shopping queries before and after updates. Track whether Tea Express appears as a source, which page is cited, and whether referrals lead to price inquiries or orders when their source is identifiable.
+- **Tea Community.** For informational queries, such as how oolongs differ or how to brew them, the goal is a link to a relevant article, encyclopedia entry or glossary page.
+- **Tea Express.** For product discovery and shopping queries, the goal is a link to a relevant product page where shoppers can request pricing and availability. The [Tie Guan Yin page](https://tea.express/en-US/encyclopedia/tie-guanyin) has a canonical URL and `Product` JSON-LD. I am considering product feeds separately for items with confirmed prices, currencies and availability.
+- **Page readiness.** I check crawler access, sitemap discovery and the presence of key text in the HTML for both sites.
+- **Measurement plan.** Compare fixed sets of unbranded informational and shopping queries before and after updates. For Tea Community, track article citations and visits. For Tea Express, track product links, visits, price inquiries and orders when the referral source can be identified.
 
 ---
 
