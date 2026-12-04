@@ -2,15 +2,16 @@
 
 # Denis Kharchenko
 
-**Lead Forward Deployed AI Engineer / Applied AI Lead · Microservices Architect**
+**Senior Forward Deployed AI Engineer**
 
-Lead Forward Deployed AI Engineer / Applied AI Lead with 15+ years embedded in enterprise clients across IoT, e-commerce, fintech, healthcare, and government sectors. I help businesses automate operations through AI — shipping production code inside customer realities, not as a vendor demo.
+I build production AI and lead engineering teams. I have 15+ years in enterprise software, including 6+ years embedded with client teams. At GZ DKH, I led the team and architecture for a smart-container platform and built an AI assistant for fleet operators. My client work also includes e-commerce, marketing automation and industrial IoT.
 
 Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant commerce/content platform with 41 runtime projects, Shopify-style Liquid themes-as-code, MCP/RAG/search, staff operations apps, and live tea storefronts: [tea.community](https://tea.community) as a tea wiki and [tea.express](https://tea.express) as a China-local store shipping worldwide.
 
 [![Email](https://img.shields.io/badge/itprodavets@gmail.com-D14836?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:itprodavets@gmail.com)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/85291534925)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-itprodavets-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/itprodavets/)
+[![GitHub](https://img.shields.io/badge/GitHub-itprodavets-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itprodavets)
 [![Telegram](https://img.shields.io/badge/Telegram-itprodavets-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/itprodavets)
 [![Reddit](https://img.shields.io/badge/Reddit-itprodavets-FF4500?style=for-the-badge&logo=reddit&logoColor=white)](https://www.reddit.com/user/itprodavets/)
 [![Resume Site](https://img.shields.io/badge/Resume_Site-0066CC?style=for-the-badge&logo=googlechrome&logoColor=white)](https://itprodavets.github.io/itprodavets/)
@@ -57,10 +58,8 @@ Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant com
 ### Cloud Platforms
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
 
 - **Production-backed:** AWS (PPC Entourage), Azure OpenAI (Empire of Bloom AI Operations Assistant)
-- **Architecture-level service mapping:** AWS — EC2, ECS/EKS/ECR, Lambda, API Gateway, S3, RDS/Aurora, DynamoDB, SQS/SNS/EventBridge, VPC, IAM/Secrets Manager, CloudFront/Route 53, CloudWatch, Bedrock/SageMaker, CloudFormation; Azure — AKS/ACR, Container Apps/App Service, Functions/API Management, Blob Storage, Azure SQL/Cosmos DB, Service Bus/Event Hubs, Key Vault, Entra ID, VNet, Front Door, Azure Monitor/Application Insights, Azure OpenAI/AI Foundry/AI Search, Bicep; GCP — GKE/Artifact Registry, Cloud Run, Compute Engine, Cloud Functions/API Gateway, Cloud Storage, Cloud SQL/Firestore, Pub/Sub, BigQuery, Vertex AI, VPC, IAM/Secret Manager, Cloud CDN/DNS, Cloud Monitoring
 
 ### DevOps
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)

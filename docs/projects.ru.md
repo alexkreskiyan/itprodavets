@@ -33,14 +33,14 @@
 
 ### Smart Tax Solution
 - Роль: Team Lead
-- Продолжительность: Март 2018 – Сентябрь 2019
+- Продолжительность: Май 2018 – Сентябрь 2019
 - Описание: Веб-сервис оптимизации налоговых процессов и compliance для налоговых органов по всему миру. Team Lead — спроектировал архитектуру, руководил разработкой, доставил compliance-workflows для сложных международных tax requirements.
 - Технологии: C#, .NET Core, ASP.NET, Web API, EF Core, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 8, D3.js, Material Design, DevExpress
 
 
 ### BEPS Automation Tool
 - Роль: Архитектор / Team Lead / Senior Developer
-- Продолжительность: Май 2017 – Март 2018
+- Продолжительность: Май 2017 – Май 2018
 - Описание: Платформа налоговых уведомлений и отчётности для налоговых органов по всему миру для BEPS (Base Erosion and Profit Shifting) compliance. Спроектировал compliance-workflows, формализовал API-контракты, провёл миграцию legacy-систем на современный стек.
 - Технологии: C#, .NET Framework, ASP.NET, Web API, EF, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 2-8, D3.js, Material Design, DevExpress
 
@@ -102,12 +102,19 @@
 Forward Deployed-инженерия для enterprise-клиентов в области IoT, e-commerce, маркетинга и промышленной автоматизации — embedded в клиентских командах, поставка production-систем end-to-end. Избранные работы ниже.
 
 ### Empire of Bloom — Smart Container Platform (2022 – настоящее время)
-**Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT платформа для global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) для координации устройств в контейнере, backend-сервисы, real-time fleet telemetry (GPS, температура, влажность, двери), remote OTA, алертинг при критических сбоях и production AI operations layer — плюс мультиплатформенный commerce. Поставлено:
-- **eCommerce** — Мультиплатформенное решение для e-commerce с маркетинговым модулем и лидогенерацией (слой отдела маркетинга): захватывает, скорит и маршрутизирует лидов из веб- и маркетингового трафика. Стек: C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
+**Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT платформа для global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) для координации устройств в контейнере, backend-сервисы, real-time fleet telemetry (GPS, температура, влажность, двери), remote OTA, алертинг при критических сбоях и AI-ассистент для операторов парка. Поставлено:
 - **Fleet Tracking Platform** — Real-time fleet telemetry, визуализация маршрутов, аналитические отчёты. Стек: Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
 - **Container Diagnostics Service** — Микросервис удалённой диагностики контейнеров + OTA-обновления + алертинг при критических сбоях. Стек: C#, .NET 9, gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant** — AI-ассистент для операций с парком контейнеров. RAG поверх документации, журналов обслуживания и телеметрии для диагностики + генерации отчётов об инцидентах. Стек: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+- **AI Operations Assistant** — AI-ассистент для операций с парком контейнеров. Извлекает документацию и журналы обслуживания, добавляет телеметрию как структурированный контекст, даёт ссылки на источники и готовит черновики отчётов об инцидентах. Стек: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
 
+
+<a id="gz-dkh-ecommerce"></a>
+
+### eCommerce
+
+Мультиплатформенное решение для электронной торговли. Модуль для отдела маркетинга собирает, оценивает и распределяет лиды из веб- и маркетингового трафика.
+
+**Стек:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
 
 ### Client engagement 2019 – 2022 (global telecom / electronics multinational)
 Три ротационные delivery за 2.5 года:

@@ -33,14 +33,14 @@
 
 ### Smart Tax Solution
 - Role: Team Lead
-- Duration: March 2018 – September 2019
+- Duration: May 2018 – September 2019
 - Description: Web service for tax process optimization and compliance for tax authorities worldwide. Team Lead — designed architecture, led development, and shipped compliance workflows handling complex international tax requirements.
 - Technologies: C#, .NET Core, ASP.NET, Web API, EF Core, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 8, D3.js, Material Design, DevExpress
 
 
 ### BEPS Automation Tool
 - Role: Architect / Team Lead / Senior Developer
-- Duration: May 2017 – March 2018
+- Duration: May 2017 – May 2018
 - Description: Tax notification and reporting platform serving tax authorities worldwide for BEPS (Base Erosion and Profit Shifting) compliance. Designed compliance workflows, formalized API contracts, and led migration of legacy systems to modern stack.
 - Technologies: C#, .NET Framework, ASP.NET, Web API, EF, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 2-8, D3.js, Material Design, DevExpress
 
@@ -79,10 +79,10 @@
 - Technologies: C#, .NET Framework, ASP.NET Web API, Dapper, MS SQL, AngularJS, jQuery, Bootstrap, CryptoPro, SVN, IIS
 
 
-### Federal Exam Processing System (ФИС ГИА)
+### Federal Exam Processing System
 - Role: Full-Stack Developer
 - Duration: April 2015 – April 2016
-- Description: Federal Information System for processing joint government exam (ЕГЭ) results and university/college attestation. Integration with Ministry of Education infrastructure, web API for exam data ingestion, results processing pipeline, and reporting interfaces.
+- Description: Federal Information System for processing Unified State Exam results and university/college attestation. Integration with Ministry of Education infrastructure, web API for exam data ingestion, results processing pipeline, and reporting interfaces.
 - Technologies: C#, .NET Framework, ASP.NET Web API, ADO.NET, MS SQL, Transact-SQL, LINQ, JavaScript, jQuery, Knockout JS, Bootstrap, SVN, IIS
 
 
@@ -102,12 +102,19 @@
 Forward Deployed engineering for enterprise clients across IoT, e-commerce, marketing, and industrial automation — embedded in client teams, shipping production systems end-to-end. Selected work below.
 
 ### Empire of Bloom — Smart Container Platform (2022 – present)
-**Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT platform delivered for a global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) coordinating in-container devices, backend services, real-time fleet telemetry (GPS, temperature, humidity, door), remote OTA updates, critical-failure alerting, and a production AI operations layer — plus multi-platform commerce. Deliverables:
-- **eCommerce** — Multi-platform eCommerce solution with a marketing & lead-generation module (the marketing department's layer): captures, scores, and routes prospects from web and marketing traffic. Stack: C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
+**Empire of Bloom** ([empireofbloom.com](https://www.empireofbloom.com/)) — smart-container IoT platform delivered for a global cloud / IoT platform partner: embedded firmware (FreeRTOS, C/C++) coordinating in-container devices, backend services, real-time fleet telemetry (GPS, temperature, humidity, door), remote OTA updates, critical-failure alerting, and a production AI operations layer. Deliverables:
 - **Fleet Tracking Platform** — Real-time fleet telemetry, route visualization, analytical reports. Stack: Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
 - **Container Diagnostics Service** — Remote diagnostics microservice for smart containers + OTA updates + critical failure alerting. Stack: C#, .NET 9, gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant** — AI assistant for container fleet operations. RAG over technical docs, maintenance logs, and telemetry for diagnostics + incident report generation. Stack: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+- **AI Operations Assistant** — AI assistant for container fleet operations. Retrieves technical documentation and maintenance logs, combines them with telemetry as structured context, and produces source-backed diagnoses and draft incident reports. Stack: C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
 
+
+<a id="gz-dkh-ecommerce"></a>
+
+### eCommerce
+
+Multi-platform commerce product with a lead-generation module for the marketing team. The module captures, scores and routes prospects from web and marketing traffic.
+
+**Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
 
 ### Client engagement 2019 – 2022 (global telecom / electronics multinational)
 Three rotating deliveries over 2.5 years:
@@ -181,7 +188,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 
 ## Himoil LLC — business process automation (November 2008 – February 2013)
 
-### Business Process Automation System (ХиМ)
+### Business Process Automation System
 - Role: Developer
 - Duration: January 2010 – February 2013
 - Description: Business process automation system. Designed and developed internal tooling on C#/.NET Framework/WinForms with MSSQL via ADO.NET. Reduced task completion time and improved customer service quality for the company.
