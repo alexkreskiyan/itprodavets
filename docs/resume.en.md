@@ -17,7 +17,7 @@ I build production AI systems and lead engineering delivery. I have 15+ years in
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
 - **Empire of Bloom:** Built an AI Operations Assistant that gives fleet operators source-backed diagnoses and draft incident reports. It retrieves documentation and maintenance logs and uses live telemetry as structured context.
-- **eCommerce:** Joined an established marketing team and built a lead qualification module. An LLM analyzed inquiries using catalog and document context retrieved through RAG. The backend scored and routed leads. [Project](./projects.en.md#gz-dkh-ecommerce)
+- **eCommerce:** Joined an established marketing team and built analytics for inbound inquiries and the AI assistant that handled them. The business could see which inquiries came in, which the assistant processed, actual token usage, and how many inquiries the local model handled. [Project](./projects.en.md#gz-dkh-ecommerce)
 
 **Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
 
