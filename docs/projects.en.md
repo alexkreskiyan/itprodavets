@@ -24,6 +24,15 @@
 - Description: Tea-focused product line launched on Xnata. My co-founder brings the tea-industry domain depth; I build and run the product on the Xnata platform. Live public storefronts: [tea.community](https://tea.community) as a tea wiki / knowledge base and [tea.express](https://tea.express) as a China-local store shipping worldwide. Both storefronts run on one source-controlled Liquid bundle, `xnata-tea`: separate storefront profiles, catalogs, navigation, branding/settings, and journeys without theme forks. Inside: localized product and article catalog, tea research/archive, reviews, request-price-and-availability basket, customer account/wishlist, mobile/Telegram shell, SEO/structured data, custom domains, and storefront-specific visual systems.
 - Technologies: C# 14, .NET 10, StorefrontService, StorefrontGateway, Liquid, `dkh-theme` CLI, EF Core, Dapper, MediatR, FluentValidation, PostgreSQL, Redis, RabbitMQ, gRPC, REST API, Keycloak/OIDC, Serilog, OpenTelemetry, Docker, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, next-intl, Telegram Mini App SDK, PWA, SEO/structured data, DDD, xUnit, Playwright, GitLab CI/CD, GitHub Actions
 
+<a id="xnata-tea-ai-search"></a>
+
+#### Tea Express discovery in AI search
+
+I am testing AI search as a sales channel for tea. The pilot asks whether a shopper who searches for an oolong to give as a gift can follow a link from an AI answer to a relevant Tea Express product page or guide and request pricing and availability.
+
+- **Page readiness.** I check crawler access, discovery through the sitemap and the presence of key product information in the HTML. The [Tie Guan Yin page](https://tea.express/en-US/encyclopedia/tie-guanyin) has a canonical URL and `Product` JSON-LD. Its price is available on request.
+- **Product data.** I prepare product descriptions, variants and purchasing terms so AI search can reference them. I am considering product feeds separately for items with confirmed prices, currencies and availability.
+- **Measurement plan.** Compare a fixed set of unbranded shopping queries before and after updates. Track whether Tea Express appears as a source, which page is cited, and whether referrals lead to price inquiries or orders when their source is identifiable.
 
 ---
 

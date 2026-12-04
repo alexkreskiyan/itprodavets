@@ -414,6 +414,11 @@ body {
   color: var(--text-strong);
 }
 
+/* Project anchors are scrolled into view below the sticky header. */
+.resume-content :is(h2, h3, h4, .project-card) {
+  scroll-margin-block-start: calc(var(--header-height) + 12px);
+}
+
 /* H2 — section / company */
 .resume-content h2 {
   font-family: var(--font-display);

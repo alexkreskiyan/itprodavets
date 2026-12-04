@@ -24,6 +24,15 @@
 - Описание: Чайное направление, запущенное на Xnata. Со-фаундер приносит доменную экспертизу по чаю; я строю и веду продукт на платформе Xnata. Рабочие публичные витрины: [tea.community](https://tea.community) как tea wiki / knowledge base и [tea.express](https://tea.express) как локальный магазин в Китае с отправкой по всему миру. Обе витрины работают поверх единого source-controlled Liquid bundle `xnata-tea`: разные storefront profiles, каталоги, навигация, branding/settings и сценарии без форков темы. Внутри: локализованный каталог товаров и статей, tea research/archive, reviews, request-price-and-availability basket, customer account/wishlist, mobile/Telegram shell, SEO/structured data, custom domains и storefront-specific визуальная система.
 - Технологии: C# 14, .NET 10, StorefrontService, StorefrontGateway, Liquid, `dkh-theme` CLI, EF Core, Dapper, MediatR, FluentValidation, PostgreSQL, Redis, RabbitMQ, gRPC, REST API, Keycloak/OIDC, Serilog, OpenTelemetry, Docker, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, next-intl, Telegram Mini App SDK, PWA, SEO/structured data, DDD, xUnit, Playwright, GitLab CI/CD, GitHub Actions
 
+<a id="xnata-tea-ai-search"></a>
+
+#### Продвижение Tea Express в AI-поиске
+
+Тестирую AI-поиск как канал продаж чая. Цель пилота — чтобы покупатель, который спрашивает «какой улун выбрать в подарок?», мог перейти из AI-ответа на подходящую карточку или статью Tea Express и запросить цену и наличие.
+
+- **Подготовка страниц.** Проверяю доступность страниц для поисковых роботов, их обнаружение через sitemap и наличие основных сведений о товаре в HTML. У [Те Гуань Инь](https://tea.express/en-US/encyclopedia/tie-guanyin) есть канонический URL и разметка JSON-LD `Product`. Цена на странице уточняется по запросу.
+- **Данные товара.** Готовлю описания, варианты и условия покупки как данные, на которые может ссылаться AI-поиск. Товарный фид рассматриваю отдельно для позиций с подтверждённой ценой, валютой и статусом наличия.
+- **План измерения.** Сравнить фиксированный набор запросов без названия магазина до и после обновлений. Отмечать, появился ли Tea Express среди источников, какая страница получила ссылку и сколько переходов привели к запросу цены или заказу, если источник перехода известен.
 
 ---
 

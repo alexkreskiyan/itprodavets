@@ -48,6 +48,7 @@ I build production AI systems and lead engineering delivery. I have 15+ years in
 - **Product launch:** Built Xnata and co-founded XNATA Tea. [tea.community](https://tea.community) and [tea.express](https://tea.express) use one storefront codebase for separate catalogs, branding and customer workflows.
 - **AI access:** Built an MCP gateway with scoped tools for catalogs, storefronts, orders and search. Tools use platform authorization and tenant isolation.
 - **Platform engineering:** Designed and built the platform across 41 runtime projects, including 29 backend services. Use AI-assisted development with review, build and test gates.
+- **AI search discovery:** Testing AI search as a sales channel for Tea Express, focusing on how shoppers can reach product pages and guides from links in AI answers. [Pilot](./projects.en.md#xnata-tea-ai-search)
 
 **Stack:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React
 
