@@ -1,6 +1,6 @@
 # Denis Kharchenko — Senior Forward Deployed AI Engineer
 
-I have 15+ years in enterprise software, including 6+ years working within client teams. At GZ DKH, I led development of a smart-container platform and built an assistant that helps fleet operators investigate failures and draft incident reports. As founder of Xnata, I built the commerce and content platform and its MCP gateway, which gives AI agents access to data and operations within their assigned permissions.
+I build commerce platforms and AI tools for business operations. I have 15+ years in enterprise software, including 6+ years working within client teams. As Xnata's founder and sole engineer, I built a multi-tenant platform for storefronts, catalogs, orders and content, with an MCP gateway that keeps agent operations within assigned permissions. On a GZ DKH e-commerce project, I built inquiry analytics so the business could see which customer requests the assistant handled, how many the local model processed and how many tokens were used.
 
 [itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
@@ -16,14 +16,14 @@ I have 15+ years in enterprise software, including 6+ years working within clien
 
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
-- **Empire of Bloom:** Built the fleet diagnostics assistant and chose separate data paths. I used RAG for documentation and maintenance logs and queried the affected container's telemetry as structured data. The assistant combined both into an explanation with sources and a draft incident report for operator review. [Architecture decision](./projects.en.md#empire-of-bloom-ai-design)
+- **Empire of Bloom:** Built the fleet diagnostics assistant. It uses RAG for documentation and maintenance logs and queries the affected container's telemetry as structured data. It gives operators an explanation with sources and a draft incident report to review. [AI assistant case](./projects.en.md#empire-of-bloom-ai-design)
 - **eCommerce:** Joined an established marketing team and linked inbound inquiries to their AI processing data. The business could compare all incoming inquiries with those the assistant handled and see the share handled by the local model and actual token usage. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
 
 **Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
-- **Empire of Bloom:** Led the engineering team and owned the architecture connecting container firmware, backend services and fleet telemetry. Shipped a service that let operators diagnose containers remotely, receive critical failure alerts and roll out over-the-air firmware updates. [Platform case](./projects.en.md#empire-of-bloom)
+- **Empire of Bloom:** Led the engineering team and defined the boundary between the Go fleet tracking backend and the .NET diagnostics service for containers running FreeRTOS. The Go backend collected telemetry and supported route views and reporting. I put remote diagnostics, critical failure alerts and over-the-air firmware updates in the dedicated .NET service. [Technical Lead case](./projects.en.md#empire-of-bloom-technical-lead)
 
 **Stack:** C#, Go, FreeRTOS (C/C++), MQTT, Modbus, PostgreSQL, TimescaleDB, Prometheus/Grafana
 

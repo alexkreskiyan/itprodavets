@@ -147,9 +147,17 @@ Forward Deployed engineering for enterprise clients across IoT, e-commerce, mark
 - **Container Diagnostics Service · Technical Lead.** I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field. Stack — C#, .NET 9, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
 - **AI Operations Assistant · Lead Forward Deployed AI Engineer.** I built an assistant that gives operators an explanation with source links and an incident report draft they can review and edit. Stack — C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
 
+<a id="empire-of-bloom-technical-lead"></a>
+
+#### Technical Lead decision — a dedicated service for remote diagnostics and OTA
+
+The Go fleet tracking backend already collected telemetry from the FreeRTOS devices and used it to show routes and produce fleet reports. We also needed to let operators respond to container failures remotely.
+
+As Technical Lead, I kept telemetry collection and reporting in the Go backend and put remote diagnostics, critical failure alerts and over-the-air firmware updates in a dedicated .NET service. I led the team through the release. Operators could continue tracking the fleet and use the diagnostics service to investigate failures and update firmware in the field.
+
 <a id="empire-of-bloom-ai-design"></a>
 
-#### Architecture decision — separate retrieval from telemetry queries
+#### AI assistant — separate retrieval from telemetry queries
 
 I decided how the assistant would get each type of evidence. I used RAG to find relevant passages in operations documentation and maintenance logs. For telemetry, I queried the affected container directly and passed the readings to the model as structured data. The two paths let the assistant explain a failure using the readings for that container alongside the relevant maintenance and operating context.
 
