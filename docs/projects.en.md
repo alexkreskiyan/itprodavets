@@ -234,16 +234,16 @@ Three rotating deliveries over 2.5 years:
 
 ## Blueberry Consultants Ltd — enterprise SaaS contract (December 2019 – February 2020)
 
-Short-term contract (UK software consultancy) alongside primary employment — full-stack contribution to two enterprise platforms.
+Short-term contract (UK software consultancy) alongside primary employment — full-stack work on two enterprise platforms. Remote team of 2–4 engineers with the client's product manager; work tracked in Jira.
 
 ### Remedi — Healthcare / Care Homes Management Platform
 - Role: Full-Stack Engineer (Contract)
-- Description: CRM platform for medicine ordering and Care Homes management. Developed backend functionality and API integrations, contributed to architecture and system improvements.
+- Description: CRM for medicine ordering and care home management. Developed the monthly repeat-ordering cycle: orders per resident, approval with the GP practice, sending orders to the partner pharmacy over a REST API, and tracking status and delivery. Added medication administration records (MAR) and reports for care inspections.
 - Technologies: AngularJS, Angular, .NET Core, ASP.NET Core, MySQL, REST API, Web API
 
 ### GEMS — HR / Recruitment CRM Platform
 - Role: Full-Stack Engineer (Contract)
-- Description: Implemented DOC/DOCX résumé processing, PDF viewing and conversion, and GDPR-related features in the recruitment CRM. Built an internal library for connecting Kendo UI components to data and integrated external APIs, including address and postcode lookup services.
+- Description: Extracted candidate details from DOC/DOCX résumés into candidate records, both with our own parsing and through an external résumé parser, and implemented PDF viewing and conversion. Implemented GDPR retention rules that anonymize or delete inactive candidates and erasure on request. Built an internal library for connecting Kendo UI components to data and integrated external APIs, including UK postcode lookup for addresses.
 - Technologies: AngularJS, TypeScript, .NET, ASP.NET, MS SQL Server, Kendo UI, REST API, Web API, DOC/DOCX processing, PDF processing, GDPR
 
 ---

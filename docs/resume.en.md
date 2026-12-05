@@ -79,8 +79,10 @@ I'm a hands-on engineer who builds AI systems inside client operations and takes
 
 #### Senior Full-Stack Engineer | Dec 2019 – Feb 2020
 
-- **Remedi:** Developed backend features and API integrations for a CRM used for medicine ordering and care home operations.
-- **GEMS:** Implemented DOC/DOCX résumé processing and PDF viewing and conversion within the recruitment CRM. Added GDPR-related features and third-party integrations.
+Worked remotely in a team of 2–4 engineers with the client's product manager, tracking work in Jira.
+
+- **Remedi:** Developed the monthly repeat-ordering cycle for care homes: orders per resident, approval with the GP practice, sending orders to the partner pharmacy over a REST API, and tracking status and delivery. Added medication administration records (MAR) and reports for care inspections.
+- **GEMS:** Extracted candidate details from DOC/DOCX résumés into candidate records, both with our own parsing and through an external résumé parser, and added PDF viewing and conversion. Implemented GDPR retention rules that anonymize or delete inactive candidates, erasure on request, and UK postcode lookup for addresses.
 
 **Stack:** C#, .NET Core, ASP.NET Core, Angular, AngularJS, TypeScript, Kendo UI, MS SQL Server, MySQL
 
