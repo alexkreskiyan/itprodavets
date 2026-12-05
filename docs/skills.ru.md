@@ -8,7 +8,7 @@
 
 - **AWS — production exposure:** PPC Entourage; RDS в маркетинговой платформе eCommerce
 - **Microsoft Azure — production:** Azure OpenAI в AI-агентах Empire of Bloom
-- **Cross-cloud foundation:** Terraform/IaC (Xnata, Empire of Bloom); подтверждённые production-стеком Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; переносимые паттерны IAM, networking, secrets, observability и CI/CD
+- **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); подтверждённые production-стеком Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; переносимые паттерны IAM, networking, secrets, observability и CI/CD
 
 ## Primary
 
@@ -44,7 +44,7 @@
 - **Redis** · since 2021 · Xnata sessions + кэширование, tea.community, tea.express
 - **MongoDB (3 → 7)** · since 2022 · Xnata, клиентские проекты GZ DKH
 - **ClickHouse** · since 2023 · Xnata analytics worker, аналитика AI-ассистента eCommerce, маркетинговая платформа eCommerce
-- **Kubernetes** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Fleet Tracking
+- **Kubernetes** · since 2021 · Empire of Bloom, маркетинговая платформа eCommerce, Fleet Tracking
 - **Keycloak (OIDC / OAuth2)** · since 2022 · Xnata, tea.community, tea.express
 - **JWT** · since 2018 · Xnata, tea.community, tea.express, KPMG, далее везде где auth
 - **SignalR** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics Service
@@ -62,7 +62,7 @@
 - **Open-weight LLM (Qwen, DeepSeek, Llama)** · since 2024 · AI-ассистент eCommerce, AI-агенты Empire of Bloom
 - **OpenEvals** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **Langfuse (наблюдаемость LLM)** · since 2024 · Xnata, AI-агенты Empire of Bloom
-- **Terraform** · since 2022 · Xnata, Empire of Bloom
+- **Terraform** · since 2022 · Empire of Bloom
 - **Facebook/Instagram Graph и Marketing API, Shopify Admin API** · since 2023 · интеграции eCommerce с каналами
 - **Telnyx / SendGrid / Resend** · since 2024 · маркетинговая платформа eCommerce
 - **HashiCorp Vault** · since 2024 · маркетинговая платформа eCommerce

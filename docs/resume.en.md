@@ -49,14 +49,15 @@ I'm a hands-on engineer who builds AI systems inside client operations and takes
 
 #### Founder | Feb 2025 – Present
 
-- **Production performance:** Traced redundant product-detail calls to missing gallery data in catalog responses. Changed the catalog API and storefront renderer, rolled out the services in sequence and verified the result on live storefronts. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
-- **Product launch:** Designed and built Xnata as its sole engineer. Co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store with a tea-industry partner. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
+- **Product and paid pilots:** Designed and built Xnata as its sole engineer and run paid pilots with two B2B clients. For a tea business, co-launched with a tea-industry partner, built the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store on one storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows (about 1,000 items). For a fabrics and tailoring business, built a storefront with a catalog of 10,000+ items, now in testing. I develop the platform from their feedback.
+- **Storefront performance:** Optimized how the C# Liquid engine queries data to render storefronts and their sections. Traced redundant product-detail calls to missing gallery data in catalog responses, changed the catalog API and the renderer, rolled out the services in sequence and verified the result on live storefronts. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
 - **Storefront editor:** Protected theme files from stale saves with revision checks in .NET/PostgreSQL and conflict handling in React. Editors can load the latest version or keep their changes in a separate draft. [Editor case](./projects.en.md#xnata-storefront-editor)
-- **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
-- **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)
-- **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
+- **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search, scoped to the caller's permissions and tenant data. I use it with agents to fill catalogs and set up storefronts; the customer-facing chat is in test operation.
+- **Search quality:** Evaluate semantic catalog search and assistant answers with OpenEvals and trace them in Langfuse.
+- **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks, and orchestrate agents with Python and the Claude API. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)
+- **AI search discovery:** Audited how crawlers find Tea Community articles and Tea Express product pages. After the fixes, indexing succeeded and the pages now appear in search; tracking citations in AI answers continues. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
 
-**Stack:** C#, .NET 10, Python, PostgreSQL, RabbitMQ, MCP, Qdrant, Claude API, OpenEvals, Langfuse, Next.js, React, Kubernetes, Terraform
+**Stack:** C#, .NET 10, Python, PostgreSQL, RabbitMQ, MCP, Qdrant, Claude API, OpenEvals, Langfuse, Next.js, React, Docker
 
 ---
 

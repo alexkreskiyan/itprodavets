@@ -8,7 +8,7 @@ Only clouds with production backing are listed.
 
 - **AWS — production exposure:** PPC Entourage; RDS on the eCommerce marketing platform
 - **Microsoft Azure — production:** Azure OpenAI in the Empire of Bloom AI agents
-- **Cross-cloud foundation:** Terraform/IaC (Xnata, Empire of Bloom); production-backed Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; portable IAM, networking, secrets, observability, and CI/CD patterns
+- **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); production-backed Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; portable IAM, networking, secrets, observability, and CI/CD patterns
 
 ## Primary
 
@@ -44,7 +44,7 @@ Regular production use, ship features end-to-end.
 - **Redis** · since 2021 · Xnata session + caching, tea.community, tea.express
 - **MongoDB (3 → 7)** · since 2022 · Xnata, GZ DKH client engagements
 - **ClickHouse** · since 2023 · Xnata analytics worker, eCommerce AI assistant analytics, eCommerce marketing platform
-- **Kubernetes** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Fleet Tracking
+- **Kubernetes** · since 2021 · Empire of Bloom, eCommerce marketing platform, Fleet Tracking
 - **Keycloak (OIDC / OAuth2)** · since 2022 · Xnata, tea.community, tea.express
 - **JWT** · since 2018 · Xnata, tea.community, tea.express, KPMG, every backend with auth since
 - **SignalR** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics Service
@@ -62,7 +62,7 @@ Regular production use, ship features end-to-end.
 - **Open-weight LLMs (Qwen, DeepSeek, Llama)** · since 2024 · eCommerce AI assistant, Empire of Bloom AI agents
 - **OpenEvals** · since 2024 · Xnata, Empire of Bloom AI agents
 - **Langfuse (LLM observability)** · since 2024 · Xnata, Empire of Bloom AI agents
-- **Terraform** · since 2022 · Xnata, Empire of Bloom
+- **Terraform** · since 2022 · Empire of Bloom
 - **Facebook/Instagram Graph & Marketing APIs, Shopify Admin API** · since 2023 · eCommerce channel integrations
 - **Telnyx / SendGrid / Resend** · since 2024 · eCommerce marketing platform
 - **HashiCorp Vault** · since 2024 · eCommerce marketing platform
