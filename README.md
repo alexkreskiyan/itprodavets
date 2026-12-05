@@ -4,7 +4,7 @@
 
 **Senior Forward Deployed AI Engineer**
 
-I'm a hands-on engineer who builds AI systems inside client operations and takes them to production. I have 15+ years in enterprise software, the last 6+ within client teams. On a cross-border marketplace, I built the RAG layer for customer-service bots that resolve about 70% of inquiries on locally hosted open-weight models, after leading a 12-person team that integrated the marketplace with global marketplaces and social networks. For Empire of Bloom, I built AI agents that turn growing hypotheses into device settings, applied only after operator approval and over unstable mobile links. As Xnata's founder and sole engineer, I built a multi-tenant commerce platform with an MCP gateway that keeps agent actions within the caller's permissions.
+I'm a hands-on engineer who builds AI systems inside client operations and takes them to production, with 15+ years in enterprise software and the last 6+ within client teams. Recent work: a RAG assistant that resolves about 70% of a marketplace's customer inquiries on local open-weight models, AI agents that control grow-container devices under operator approval, and an MCP gateway for my own multi-tenant commerce platform.
 
 Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant commerce/content platform with 29 backend services, 3 gateways, 3 UIs, 6 workers/tools and 4 plugins, Shopify-style Liquid themes-as-code, MCP/RAG/search, staff operations apps, and live tea storefronts: [tea.community](https://tea.community) as a tea wiki and [tea.express](https://tea.express) as a China-local store shipping worldwide.
 
