@@ -166,10 +166,11 @@ I decided how the assistant would get each type of evidence. I used RAG to find 
 
 ### eCommerce
 
-I joined an established marketing team as an engineer. The business needed to see what shoppers were asking, what share of inquiries the AI assistant handled, and how much work ran on the local model.
+I joined an established marketing team as an engineer. The business needed to see what shoppers were asking and how much of the incoming volume the AI assistant handled.
 
+- **Inquiry analytics.** I linked incoming customer inquiries to their processing records. The business could see what shoppers asked and compare the full volume of inquiries with those handled by the assistant.
 - **Inquiry processing.** For free-text inquiries, the assistant retrieved relevant catalog and reference material through RAG and used it as context for analysis.
-- **Assistant analytics.** I linked inbound inquiries to their processing data. The business could compare the total inquiry volume with the inquiries handled by the assistant, see how many the local model processed, and track actual token usage.
+- **Operational metrics.** The analytics also tracked the volume processed by the local model and actual token usage.
 
 **Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
 

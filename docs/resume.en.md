@@ -1,6 +1,6 @@
 # Denis Kharchenko — Senior Forward Deployed AI Engineer
 
-I build commerce platforms and AI tools for business operations. I have 15+ years in enterprise software, including 6+ years working within client teams. As Xnata's founder and sole engineer, I built a multi-tenant platform for storefronts, catalogs, orders and content, with an MCP gateway that keeps agent operations within assigned permissions. On a GZ DKH e-commerce project, I built inquiry analytics so the business could see which customer requests the assistant handled, how many the local model processed and how many tokens were used.
+I build commerce platforms and AI tools for business operations. I have 15+ years in enterprise software, including 6+ years working within client teams. As Xnata's founder and sole engineer, I built a multi-tenant platform for storefronts, catalogs, orders and content, with an MCP gateway that keeps agent operations within assigned permissions. At GZ DKH, I worked on a platform for campaign planning and conversion tracking. On a separate e-commerce project, I built analytics that showed what shoppers asked and which inquiries the AI assistant handled.
 
 [itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
@@ -17,7 +17,7 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
 - **Empire of Bloom:** Built the fleet diagnostics assistant. It uses RAG for documentation and maintenance logs and queries the affected container's telemetry as structured data. It gives operators an explanation with sources and a draft incident report to review. [AI assistant case](./projects.en.md#empire-of-bloom-ai-design)
-- **eCommerce:** Joined an established marketing team and linked inbound inquiries to their AI processing data. The business could compare all incoming inquiries with those the assistant handled and see the share handled by the local model and actual token usage. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
+- **eCommerce:** In an established marketing team, I linked incoming customer inquiries to the AI assistant's records. The business could see what shoppers asked and compare all incoming inquiries with those handled by the assistant. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
 
 **Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
 
