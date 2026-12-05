@@ -6,7 +6,7 @@
 
 I have 15+ years in enterprise software, including 6+ years working within client teams. At GZ DKH, I led development of a smart-container platform and built an assistant that helps fleet operators investigate failures and draft incident reports. In e-commerce, I built analytics that connected incoming customer inquiries to the work done by an AI assistant.
 
-Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant commerce/content platform with 41 runtime projects, Shopify-style Liquid themes-as-code, MCP/RAG/search, staff operations apps, and live tea storefronts: [tea.community](https://tea.community) as a tea wiki and [tea.express](https://tea.express) as a China-local store shipping worldwide.
+Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant commerce/content platform with 29 backend services, 3 gateways, 3 UIs, 6 workers/tools and 4 plugins, Shopify-style Liquid themes-as-code, MCP/RAG/search, staff operations apps, and live tea storefronts: [tea.community](https://tea.community) as a tea wiki and [tea.express](https://tea.express) as a China-local store shipping worldwide.
 
 [![Email](https://img.shields.io/badge/itprodavets@gmail.com-D14836?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:itprodavets@gmail.com)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/85291534925)
@@ -59,7 +59,7 @@ Currently building Xnata ([xnata.com](https://xnata.com)) — a multi-tenant com
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
 
-- **Production-backed:** AWS (PPC Entourage), Azure OpenAI (Empire of Bloom AI Operations Assistant)
+- **Production-backed:** AWS (PPC Entourage; RDS on the eCommerce marketing platform), Azure OpenAI (Empire of Bloom AI agents)
 
 ### DevOps
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)

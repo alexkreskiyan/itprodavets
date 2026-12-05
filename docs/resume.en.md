@@ -4,9 +4,12 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 
 [itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
-- **AI / LLM:** Azure OpenAI, OpenAI, Ollama, Semantic Kernel, RAG, MCP, Qdrant
-- **Languages & backend:** C#, Go, TypeScript, Python, .NET, gRPC, REST, PostgreSQL, TimescaleDB, RabbitMQ
-- **Delivery:** Next.js, React, Docker, Kubernetes, GitLab CI, OpenTelemetry, Prometheus/Grafana
+- **LLM & agents:** Azure OpenAI, OpenAI, Claude API, AWS Bedrock, open-weight models (Qwen, DeepSeek, Llama), Ollama, Semantic Kernel, MCP, tool use with human approval
+- **RAG & data:** Qdrant, embeddings, PostgreSQL, TimescaleDB, ClickHouse, Redis
+- **Evals & observability:** OpenEvals, Langfuse, OpenTelemetry, Prometheus/Grafana
+- **Languages:** C#, Python, TypeScript, Go
+- **Integrations:** REST, gRPC, RabbitMQ, Facebook/Instagram Graph and Marketing APIs, Shopify Admin API, Telnyx, SendGrid, MQTT, Modbus RS-485
+- **Delivery:** Docker, Kubernetes, Terraform, GitLab CI, Vault, AWS RDS, Next.js, React
 
 ## Commercial Experience
 
@@ -20,7 +23,7 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 - **eCommerce · AI assistant:** Built the RAG layer over the product catalog for chat and messenger bots that answer questions about products, orders, delivery and promotions on a cross-border marketplace. The assistant resolves about 70% of customer inquiries and hands the rest to a human operator. It runs on locally hosted open-weight models (Qwen, DeepSeek, Llama) to keep costs down, and I track its volume and token usage in ClickHouse for web reports to marketers and management. [Assistant case](./projects.en.md#gz-dkh-ecommerce-assistant)
 - **eCommerce · Marketing platform:** Added an AI chat and voice input for building customer segments and shadow-tested the recommender. Moved segments into a dedicated service with incremental recalculation, onboarded about 100 brand SMS sites and 50 iOS/Android push setups, and prepared messaging for peaks with batching and autoscaling: load tests ran at 5–20× normal volume, and real peaks reached 4×. [Marketing platform case](./projects.en.md#gz-dkh-marketing-platform)
 
-**Stack:** C#, .NET 10, Python, Semantic Kernel, Azure OpenAI, open-weight models (Qwen, DeepSeek, Llama), Qdrant, PostgreSQL, ClickHouse, RabbitMQ, Redis, MQTT, Modbus, Kubernetes
+**Stack:** C#, .NET 10, Python, Semantic Kernel, Azure OpenAI, Claude API, AWS Bedrock, open-weight models (Qwen, DeepSeek, Llama), Qdrant, OpenEvals, Langfuse, PostgreSQL, ClickHouse, RabbitMQ, Redis, MQTT, Modbus, Kubernetes, Terraform
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
@@ -36,7 +39,7 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 - **Marketing Campaign Manager** (2021–2022): Worked on a platform that let marketers plan campaigns, segment audiences and track conversions in real time.
 - **Empire of Bloom** (2022–2023): Built the Go fleet tracking backend for real-time container telemetry, which operators used for route views and fleet reports. Led the team on a dedicated .NET service for remote diagnostics, critical failure alerts and over-the-air firmware updates for containers running FreeRTOS. [Architecture case](./projects.en.md#empire-of-bloom-technical-lead)
 
-**Stack:** C#, .NET, Go, FreeRTOS (C/C++), PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue, Prometheus/Grafana
+**Stack:** C#, .NET, Go, FreeRTOS (C/C++), PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue, Kubernetes, Terraform, Prometheus/Grafana
 
 ---
 
@@ -53,7 +56,7 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 - **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)
 - **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
 
-**Stack:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React
+**Stack:** C#, .NET 10, Python, PostgreSQL, RabbitMQ, MCP, Qdrant, Claude API, OpenEvals, Langfuse, Next.js, React, Kubernetes, Terraform
 
 ---
 

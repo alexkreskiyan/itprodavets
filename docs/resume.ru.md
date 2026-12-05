@@ -4,9 +4,12 @@
 
 [itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
-- **AI / LLM:** Azure OpenAI, OpenAI, Ollama, Semantic Kernel, RAG, MCP, Qdrant
-- **Языки и бэкенд:** C#, Go, TypeScript, Python, .NET, gRPC, REST, PostgreSQL, TimescaleDB, RabbitMQ
-- **Поставка и эксплуатация:** Next.js, React, Docker, Kubernetes, GitLab CI, OpenTelemetry, Prometheus/Grafana
+- **LLM и агенты:** Azure OpenAI, OpenAI, Claude API, AWS Bedrock, open-weight модели (Qwen, DeepSeek, Llama), Ollama, Semantic Kernel, MCP, tool use с подтверждением человеком
+- **RAG и данные:** Qdrant, эмбеддинги, PostgreSQL, TimescaleDB, ClickHouse, Redis
+- **Оценка качества и наблюдаемость:** OpenEvals, Langfuse, OpenTelemetry, Prometheus/Grafana
+- **Языки:** C#, Python, TypeScript, Go
+- **Интеграции:** REST, gRPC, RabbitMQ, Facebook/Instagram Graph и Marketing API, Shopify Admin API, Telnyx, SendGrid, MQTT, Modbus RS-485
+- **Поставка и инфраструктура:** Docker, Kubernetes, Terraform, GitLab CI, Vault, AWS RDS, Next.js, React
 
 ## Коммерческий опыт
 
@@ -20,7 +23,7 @@
 - **eCommerce · AI-ассистент:** Построил RAG по каталогу товаров для чат- и мессенджер-ботов, которые отвечают на вопросы о товарах, заказах, доставке и акциях на трансграничной торговой площадке. Ассистент закрывает около 70 % обращений покупателей, остальные передаёт оператору. Он работает на локально развёрнутых open-weight моделях (Qwen, DeepSeek, Llama), чтобы снизить затраты; объём обработки и расход токенов я отслеживаю в ClickHouse для веб-отчётов маркетологам и руководству. [Кейс ассистента](./projects.ru.md#gz-dkh-ecommerce-assistant)
 - **eCommerce · Маркетинговая платформа:** Добавил AI-чат и голосовой ввод для построения сегментов клиентов, провёл shadow-тесты рекомендательной системы. Вынес сегменты в отдельный сервис с инкрементальным пересчётом, подключил около 100 SMS-сайтов брендов и 50 настроек push для iOS и Android и подготовил рассылки к пикам за счёт пакетной обработки и автомасштабирования: нагрузочные тесты шли на 5–20× обычного объёма, реальные пики доходили до 4×. [Кейс маркетинговой платформы](./projects.ru.md#gz-dkh-marketing-platform)
 
-**Стек:** C#, .NET 10, Python, Semantic Kernel, Azure OpenAI, open-weight модели (Qwen, DeepSeek, Llama), Qdrant, PostgreSQL, ClickHouse, RabbitMQ, Redis, MQTT, Modbus, Kubernetes
+**Стек:** C#, .NET 10, Python, Semantic Kernel, Azure OpenAI, Claude API, AWS Bedrock, open-weight модели (Qwen, DeepSeek, Llama), Qdrant, OpenEvals, Langfuse, PostgreSQL, ClickHouse, RabbitMQ, Redis, MQTT, Modbus, Kubernetes, Terraform
 
 #### Technical Lead | Сен 2023 – Сен 2024
 
@@ -36,7 +39,7 @@
 - **Marketing Campaign Manager** (2021–2022): Работал над платформой, в которой маркетологи планировали кампании, сегментировали аудиторию и отслеживали конверсию в реальном времени.
 - **Empire of Bloom** (2022–2023): Разработал на Go бэкенд для сбора телеметрии контейнеров в реальном времени: по нему операторы просматривали маршруты и формировали отчёты по парку. Руководил командой при создании отдельного .NET-сервиса удалённой диагностики, оповещений о критических сбоях и обновления прошивок по воздуху для контейнеров с FreeRTOS. [Кейс архитектуры](./projects.ru.md#empire-of-bloom-technical-lead)
 
-**Стек:** C#, .NET, Go, FreeRTOS (C/C++), PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue, Prometheus/Grafana
+**Стек:** C#, .NET, Go, FreeRTOS (C/C++), PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue, Kubernetes, Terraform, Prometheus/Grafana
 
 ---
 
@@ -53,7 +56,7 @@
 - **Разработка с Codex:** Настроил работу Codex в нескольких репозиториях с правилами и хуками в Git. Проверял изменения на ревью, а сборку и тесты — в GitLab CI перед слиянием. [Как использовал Codex](./projects.ru.md#xnata-codex-workflow)
 - **Видимость в AI-поиске:** Веду пилот для статей Tea Community и карточек Tea Express. Проверил, как поисковые роботы находят эти страницы и какие URL получают из карты сайта, ссылок и разметки. [Кейс и план измерения](./projects.ru.md#xnata-tea-ai-search)
 
-**Стек:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React
+**Стек:** C#, .NET 10, Python, PostgreSQL, RabbitMQ, MCP, Qdrant, Claude API, OpenEvals, Langfuse, Next.js, React, Kubernetes, Terraform
 
 ---
 
