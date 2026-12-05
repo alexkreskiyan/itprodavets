@@ -24,9 +24,9 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
-- **eCommerce · Channel integrations:** Led a team of 6 developers, 2 analysts and 4 QA engineers connecting a cross-border marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify. Synced catalog feeds, ads, orders and stock through each platform's SDK. Designed a unified catalog model with an adapter per channel and API version, queued requests to stay within API limits and reconciled stock on a schedule. [Integrations case](./projects.en.md#gz-dkh-ecommerce-integrations)
+- **eCommerce · Channel integrations:** Led a team of 6 developers, 2 analysts and 4 QA engineers connecting a cross-border marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify. Synced catalog feeds, ads, orders and stock through each platform's SDK. Designed a unified catalog model with an adapter per channel and API version, queued requests in RabbitMQ to stay within API limits and reconciled stock on a schedule. [Integrations case](./projects.en.md#gz-dkh-ecommerce-integrations)
 
-**Stack:** C#, .NET, EF Core, PostgreSQL, RabbitMQ, TypeScript, Next.js, React
+**Stack:** C#, .NET, PostgreSQL, RabbitMQ, Redis, Facebook/Instagram Graph and Marketing APIs, Shopify Admin API, Docker, Kubernetes, GitLab CI
 
 #### Senior Full-Stack Engineer | Sep 2019 – Sep 2023
 

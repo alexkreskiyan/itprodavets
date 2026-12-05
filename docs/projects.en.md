@@ -189,7 +189,9 @@ A marketplace where Chinese sellers sell goods worldwide; client details are und
 
 I led a team of 6 developers, 2 analysts and 4 QA engineers connecting the marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify, so new products could be advertised and sold there. We synced catalog feeds, ads, orders and stock through each platform's SDK.
 
-Each channel had its own catalog format, API limits and authorization, and stock drifted between systems. I designed a unified catalog model with an adapter per channel and API version, put outgoing requests in a queue that respected each API's limits and added scheduled stock reconciliation.
+Each channel had its own catalog format, API limits and authorization, and stock drifted between systems. I designed a unified catalog model with an adapter per channel and API version, put outgoing requests in a RabbitMQ queue that respected each API's limits and added scheduled stock reconciliation.
+
+**Stack:** C#, .NET, PostgreSQL, RabbitMQ, Redis, Facebook/Instagram Graph and Marketing APIs, Shopify Admin API, Docker, Kubernetes, GitLab CI.
 
 <a id="gz-dkh-ecommerce-assistant"></a>
 
