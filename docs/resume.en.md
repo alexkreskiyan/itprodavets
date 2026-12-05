@@ -63,15 +63,13 @@ I'm a hands-on engineer who builds AI systems inside client operations and takes
 
 ### PPC Entourage · Contract
 
-*SaaS for Amazon sellers: automated ad campaign and bid management on the Amazon Advertising and Seller APIs. [Projects](./projects.en.md#ppc-entourage)*
+*SaaS for Amazon sellers: automated ad campaign and bid management on the Amazon Advertising and Seller APIs. Short contract alongside primary employment. [Projects](./projects.en.md#ppc-entourage)*
 
 #### Software Engineer | Sep 2021 – Dec 2021
 
-Short contract alongside primary employment, focused on performance.
+- **Performance and cost:** Took over the product with one other engineer. It had no logging and heavy code duplication; dashboards loaded slowly, Amazon Ads API sync lagged and the AWS bill was high. Found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. Added caching, batched Amazon API requests, rewrote duplicated modules, cut unnecessary React re-renders and bundle size, and downsized instances.
 
-Profiled the application on AWS and improved the responsiveness of its React interface for Amazon sellers.
-
-**Stack:** React, Node.js, PostgreSQL, AWS
+**Stack:** React, Node.js, PostgreSQL, AWS (EC2, RDS, Lambda, S3), Amazon Advertising API
 
 ---
 

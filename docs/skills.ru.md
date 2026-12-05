@@ -6,7 +6,7 @@
 
 Указаны только облака, подтверждённые production-проектами.
 
-- **AWS — production exposure:** PPC Entourage; RDS в маркетинговой платформе eCommerce
+- **AWS — production exposure:** PPC Entourage (EC2, RDS, Lambda, S3); RDS в маркетинговой платформе eCommerce
 - **Microsoft Azure — production:** Azure OpenAI в AI-агентах Empire of Bloom
 - **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); подтверждённые production-стеком Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; переносимые паттерны IAM, networking, secrets, observability и CI/CD
 

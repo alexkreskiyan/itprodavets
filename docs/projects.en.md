@@ -257,8 +257,8 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### PPC Entourage — Amazon Ads & Seller API Platform
 - Role: Software Engineer (Contract)
 - Duration: September 2021 – December 2021
-- Description: Profiled the application on AWS and improved the React ad management interface so it responded faster to Amazon sellers' actions.
-- Technologies: React, Node.js, PostgreSQL, AWS
+- Description: The product came to our team of two in poor shape: no logging and heavy code duplication. Dashboards loaded slowly, data sync with the Amazon Ads API lagged, PostgreSQL queries were slow and the AWS bill was high. We found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. We added caching, batched requests to the Amazon API, rewrote duplicated modules and optimized the code, cut unnecessary React re-renders and bundle size, and downsized instances.
+- Technologies: React, Node.js, PostgreSQL, AWS (EC2, RDS, Lambda, S3), Amazon Advertising API
 
 ---
 

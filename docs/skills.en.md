@@ -6,7 +6,7 @@ Stack organized by how I use it today — not by self-rated proficiency. **"Sinc
 
 Only clouds with production backing are listed.
 
-- **AWS — production exposure:** PPC Entourage; RDS on the eCommerce marketing platform
+- **AWS — production exposure:** PPC Entourage (EC2, RDS, Lambda, S3); RDS on the eCommerce marketing platform
 - **Microsoft Azure — production:** Azure OpenAI in the Empire of Bloom AI agents
 - **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); production-backed Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; portable IAM, networking, secrets, observability, and CI/CD patterns
 
