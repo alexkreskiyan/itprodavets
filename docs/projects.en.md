@@ -177,15 +177,46 @@ I kept telemetry collection and reporting in the Go backend and put remote diagn
 
 <a id="gz-dkh-ecommerce"></a>
 
-### eCommerce
+### eCommerce — cross-border marketplace (2019 – present)
 
-I joined an established marketing team as an engineer. The business needed to see what shoppers were asking and how much of the incoming volume the AI assistant handled.
+A marketplace where Chinese sellers sell goods worldwide; client details are under NDA. I have worked on it since joining GZ DKH, moving between teams: catalog, channel integrations and the marketing department.
 
-- **Inquiry analytics.** I linked incoming customer inquiries to their processing records. The business could see what shoppers asked and compare the full volume of inquiries with those handled by the assistant.
-- **Inquiry processing.** For free-text inquiries, the assistant retrieved relevant catalog and reference material through RAG and used it as context for analysis.
-- **Operational metrics.** The analytics also tracked the volume processed by the local model and actual token usage.
+- **Catalog · Senior Full-Stack Engineer (2019–2023).** Extended the product catalog with SKU variants and bundles across materials and other attributes. Split packaging into a separate service so another team could build a packaging generator on it.
 
-**Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
+<a id="gz-dkh-ecommerce-integrations"></a>
+
+#### Channel integrations · Technical Lead (2023–2024)
+
+I led a team of 6 developers, 2 analysts and 4 QA engineers connecting the marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify, so new products could be advertised and sold there. We synced catalog feeds, ads, orders and stock through each platform's SDK.
+
+Each channel had its own catalog format, API limits and authorization, and stock drifted between systems. I designed a unified catalog model with an adapter per channel and API version, put outgoing requests in a queue that respected each API's limits and added scheduled stock reconciliation.
+
+<a id="gz-dkh-ecommerce-assistant"></a>
+
+#### AI customer assistant · Lead Forward Deployed AI Engineer (2024 – present)
+
+Chat and messenger bots answer customer questions about products, orders, delivery and promotions. For free-text questions, the assistant retrieves relevant catalog and reference material through RAG and uses it as context. It resolves about 70% of inquiries; when it cannot help, the conversation is handed to a human operator. A dedicated team tested the quality of its answers.
+
+To keep inference costs down, the assistant runs on locally hosted open-weight models. We used Qwen, DeepSeek and Llama and replaced them as stronger models came out. The AI work used Python and its LLM libraries.
+
+I linked incoming inquiries to their processing records in ClickHouse. The analytics show what shoppers asked, how much of the volume the assistant handled, how much the local model processed and the actual token usage. Marketers, management and the company's clients receive the results as web reports, with an email notification linking to each report.
+
+<a id="gz-dkh-marketing-platform"></a>
+
+#### Marketing platform · Lead Forward Deployed AI Engineer (2024 – present)
+
+In the marketing department I work on the platform brands use to reach their customers: segments, automated workflows, SMS, email and push.
+
+- **AI in segments.** Added an AI chat and voice input for building segments, shadow-tested the recommender and added a separate ML batch endpoint.
+- **Segments service.** Moved segments from the retail database into a dedicated store and Segments service and decoupled financial calculations, promotions, carousels and banners from it. Introduced shadow dynamic segments and replaced full recalculations with incremental jobs. Added new segment keys, rule validation, preset templates and read-only segments for standard workflows.
+- **Onboarding.** Set up about 100 SMS site records, some covering several brands, and about 50 push notification configurations for iOS and Android apps.
+- **Peak readiness.** Sped up workflow triggering and statistics, fixed deadlocks and out-of-memory failures, added batching and buffers for ClickHouse and tuned autoscaling (HPA). Load tests ran at 5–20× normal volume; real peaks reached 4×.
+- **Monitoring.** Built Grafana dashboards for marketing performance and alerts for low send volume per channel, push retries and a watchdog, and cut false alerts.
+- **Messaging delivery.** Moved SMS configurations to 10DLC campaigns, added double opt-in and an extended stop-word list. Added Resend as a backup email provider with automatic failover from SendGrid, plus sender-domain health checks.
+- **Platform upkeep.** Moved services to .NET 10, secrets to Vault and Redis to Sentinel, put notifications on a separate RabbitMQ cluster, consolidated RDS databases, started moving to CloudNativePG and partitioned the outgoing-message tables.
+- **Also:** workflow presets and A/B tests, an upselling engine, surveys across channels, UTM settings, email verification in lead capture, frontend moves to shared table and template-editor components, about 60 features tested manually and E2E segment tests moved to the server API.
+
+**Stack:** C#, .NET 10, Python, PostgreSQL, ClickHouse, Redis, RabbitMQ, Vault, AWS RDS, CloudNativePG, Kubernetes (HPA), Grafana, Telnyx, SendGrid, Resend.
 
 ### Client engagement 2019 – 2022 (global telecom / electronics multinational)
 Three rotating deliveries over 2.5 years:

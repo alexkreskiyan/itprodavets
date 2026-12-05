@@ -17,16 +17,20 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
 - **Empire of Bloom (2025):** Built two AI agents for grow-container operators in six months. One turns a growing hypothesis such as "extend the light day by 20%" into device settings that run only after operator confirmation and within hard limits. The other explains failures from documentation, maintenance logs and telemetry and drafts an incident report. Device commands reach containers over unstable mobile links through MQTT and on-board Modbus RS-485 clients. I tested the agents against a dataset of field failures and piloted them on experimental containers. [AI agents case](./projects.en.md#empire-of-bloom-ai-agents)
-- **eCommerce:** In an established marketing team, I linked incoming customer inquiries to the AI assistant's records. The business could see what shoppers asked and compare all incoming inquiries with those handled by the assistant. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
+- **eCommerce · AI assistant:** Built the RAG layer over the product catalog for chat and messenger bots that answer questions about products, orders, delivery and promotions on a cross-border marketplace. The assistant resolves about 70% of customer inquiries and hands the rest to a human operator. It runs on locally hosted open-weight models (Qwen, DeepSeek, Llama) to keep costs down, and I track its volume and token usage in ClickHouse for web reports to marketers and management. [Assistant case](./projects.en.md#gz-dkh-ecommerce-assistant)
+- **eCommerce · Marketing platform:** Added an AI chat and voice input for building customer segments and shadow-tested the recommender. Moved segments into a dedicated service with incremental recalculation, onboarded about 100 brand SMS sites and 50 iOS/Android push setups, and prepared messaging for peaks with batching and autoscaling: load tests ran at 5–20× normal volume, and real peaks reached 4×. [Marketing platform case](./projects.en.md#gz-dkh-marketing-platform)
 
-**Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, open-weight models, Qdrant, PostgreSQL, MQTT, Modbus, Kubernetes
+**Stack:** C#, .NET 10, Python, Semantic Kernel, Azure OpenAI, open-weight models (Qwen, DeepSeek, Llama), Qdrant, PostgreSQL, ClickHouse, RabbitMQ, Redis, MQTT, Modbus, Kubernetes
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
-- **eCommerce:** Extended the platform's integrations with other marketplaces and social networks for product advertising.
+- **eCommerce · Channel integrations:** Led a team of 6 developers, 2 analysts and 4 QA engineers connecting a cross-border marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify. Synced catalog feeds, ads, orders and stock through each platform's SDK. Designed a unified catalog model with an adapter per channel and API version, queued requests to stay within API limits and reconciled stock on a schedule. [Integrations case](./projects.en.md#gz-dkh-ecommerce-integrations)
+
+**Stack:** C#, .NET, EF Core, PostgreSQL, RabbitMQ, TypeScript, Next.js, React
 
 #### Senior Full-Stack Engineer | Sep 2019 – Sep 2023
 
+- **eCommerce catalog** (from 2019): Extended the product catalog with SKU variants and bundles across materials and other attributes. Split packaging into a separate service so another team could build a packaging generator on it.
 - **Production Line Monitor** (2019–2020): Developed monitoring features that showed equipment effectiveness, downtime and production yield in real time.
 - **Dealer Portal** (2020–2021): Developed an ERP-connected portal where dealers could place orders, track shipments and access marketing materials.
 - **Marketing Campaign Manager** (2021–2022): Worked on a platform that let marketers plan campaigns, segment audiences and track conversions in real time.
