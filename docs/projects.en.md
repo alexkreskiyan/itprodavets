@@ -7,7 +7,7 @@
 ### Xnata — Multi-tenant Commerce/Content Platform
 - Role: Founder and sole engineer
 - Site: [xnata.com](https://xnata.com)
-- Description: Xnata is a multi-tenant SaaS platform for commerce and content storefronts where storefronts, back-office, AI access, and operations apps evolve as one product platform. The platform covers storefront lifecycle, themes and content, catalog and merchandising, checkout/orders, customers, reviews, notifications, Telegram commerce, semantic search/RAG/MCP, logistics/delivery/warehouse/customs, printing, and staff operations. Live public storefronts today: [tea.community](https://tea.community) — a tea wiki; [tea.express](https://tea.express) — a China-local store shipping worldwide. Built by hand from the ground up and still growing — now developed largely through AI-assisted engineering.
+- Description: Xnata is a multi-tenant SaaS platform for commerce and content storefronts where storefronts, back-office, AI access, and operations apps evolve as one product platform. The platform covers storefront lifecycle, themes and content, catalog and merchandising, checkout/orders, customers, reviews, notifications, Telegram commerce, semantic search/RAG/MCP, logistics/delivery/warehouse/customs, printing, and staff operations. Live public storefronts today: [tea.community](https://tea.community) — a tea wiki; [tea.express](https://tea.express) — a China-local store shipping worldwide. Built by hand from the ground up and still growing — now developed largely through AI-assisted engineering. Two B2B clients run paid pilots: a tea business (tea.community and tea.express, about 1,000 items) and a fabrics and tailoring business (10,000+ items, in testing). I use the MCP gateway with agents to fill catalogs and set up storefronts; the customer-facing chat is in test operation. The platform runs in Docker; Kubernetes infrastructure is prepared for when client load justifies it.
 
 <a id="xnata-storefront-performance"></a>
 
@@ -44,7 +44,7 @@ For the catalog and renderer rollout, I scoped the work in a specification, spli
 - **Data, search & AI** — ClickHouse analytics, Qdrant/vector search, EmbeddingWorker (Ollama primary, OpenAI fallback), SearchService/AssistantService, RAG/semantic retrieval, and recommendations context.
 - **Operations & fulfillment** — Cart/Order/Inventory/Logistics/Delivery/Warehouse/Customs, MediaService with S3/MinIO, Notification/Broadcast/Telegram services, API management, and a provider-agnostic PaymentService/plugin host.
 - **Staff apps & devices** — Avalonia desktop/Android Apps Suite for Warehouse/Inspector/POS, Keycloak OIDC PKCE, barcode workflows, ESC/POS receipts, ZPL labels, and a print-agent path for TCP/USB/BLE printers.
-- Technologies: C# 14, .NET 10, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
+- Technologies: C# 14, .NET 10, Python, Claude API, OpenEvals, Langfuse, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
 
 ### XNATA Tea — tea.community and tea.express
 - Role: Technical co-founder of the tea venture. My partner brings 20+ years of tea industry experience across plantations, supply chains, tea travel and direct sourcing in China.
@@ -59,6 +59,7 @@ I am running a pilot to get web-grounded AI answers to link to specific Tea Comm
 
 - **Tea Community.** For “how to brew Tie Guanyin,” the target is the [encyclopedia entry](https://tea.community/en-US/encyclopedia/tie-guanyin), which covers the tea's origin and brewing parameters. The entry is available at its canonical URL and listed in the XML sitemap. The next step is to put a short answer and sources closer to the top of the entry.
 - **Tea Express.** For “where to order Tie Guanyin,” the target is the [product page](https://tea.express/en-US/products/tie-guanyin), which uses `Product` structured data and lets shoppers request pricing and availability. The sitemap's product source returned an empty list in the audit, and the catalog linked to a duplicate `/encyclopedia/` URL. The plan is to list product pages in the sitemap, align catalog links and structured data with canonical URLs, and add direct links between products and related articles. I am considering product feeds for items with confirmed prices, currencies and availability.
+- **Status.** After the fixes, indexing succeeded and the pages now appear in search.
 - **Measurement plan.** Repeat the same set of unbranded queries before and after updates. For Tea Community, track article citations and visits. For Tea Express, track product links, visits, price inquiries and orders when the referral source can be identified. Changes in citation and inquiry volume are yet to be measured.
 
 ---
@@ -139,40 +140,86 @@ Forward Deployed engineering for enterprise clients across IoT, e-commerce, mark
 
 <a id="empire-of-bloom"></a>
 
-### Empire of Bloom — Smart Container Platform (2022 – present)
+### Empire of Bloom — Smart Grow Containers (2022 – 2025)
 
-[Empire of Bloom](https://www.empireofbloom.com/) is an IoT platform for tracking and operating smart containers, delivered for a cloud and IoT platform partner. My work progressed from writing the fleet tracking backend to leading engineering for remote diagnostics and building the operator's AI assistant.
+[Empire of Bloom](https://www.empireofbloom.com/) builds smart containers for growing plants, delivered for a cloud and IoT platform partner. I built the fleet tracking backend and the diagnostics service in 2022–2023. The project was then paused, and in 2025 I returned to build AI agents for the operators.
 
-- **Fleet Tracking Platform · Senior Full-Stack Engineer.** I built the Go backend that collected and stored real-time container telemetry, including GPS, temperature, humidity and door status. Operators used the platform to view routes and generate fleet reports. Stack — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
-- **Container Diagnostics Service · Technical Lead.** I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field. Stack — C#, .NET 9, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI Operations Assistant · Lead Forward Deployed AI Engineer.** I built an assistant that gives operators an explanation with source links and an incident report draft they can review and edit. Stack — C#, .NET 9, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, gRPC, REST API, Redis, RabbitMQ, Docker, TypeScript, React, Next.js.
+- **Fleet Tracking Platform · Senior Full-Stack Engineer (2022–2023).** I built the Go backend that collected and stored real-time container telemetry, including GPS, temperature, humidity and door status. Operators used the platform to view routes and generate fleet reports. Stack — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
+- **Container Diagnostics Service · Senior Full-Stack Engineer (2022–2023).** I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field. Stack — C#, .NET, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
+- **AI agents · Lead Forward Deployed AI Engineer (2025).** Two agents for operators: one turns growing hypotheses into device settings, the other diagnoses failures and drafts incident reports. Stack — C#, .NET, Semantic Kernel, Azure OpenAI, Claude API, locally hosted open-weight models, Qdrant, OpenEvals, Langfuse, Terraform, PostgreSQL, MQTT, Modbus RS-485, Kubernetes, gRPC, Redis, RabbitMQ, TypeScript, React, Next.js.
 
 <a id="empire-of-bloom-technical-lead"></a>
 
-#### Technical Lead decision — a dedicated service for remote diagnostics and OTA
+#### Architecture decision — a dedicated service for remote diagnostics and OTA
 
 The Go fleet tracking backend already collected telemetry from the FreeRTOS devices and used it to show routes and produce fleet reports. We also needed to let operators respond to container failures remotely.
 
-As Technical Lead, I kept telemetry collection and reporting in the Go backend and put remote diagnostics, critical failure alerts and over-the-air firmware updates in a dedicated .NET service. I led the team through the release. Operators could continue tracking the fleet and use the diagnostics service to investigate failures and update firmware in the field.
+I kept telemetry collection and reporting in the Go backend and put remote diagnostics, critical failure alerts and over-the-air firmware updates in a dedicated .NET service. I led the team through the release. Operators could continue tracking the fleet and use the diagnostics service to investigate failures and update firmware in the field.
+
+<a id="empire-of-bloom-ai-agents"></a>
+
+#### AI agents for grow-container operators (2025)
+
+**Problem.** Operators configured each device in a container by hand: lighting, watering and climate. Applying a new growing regime took a long time, and testing an idea such as extending the light day by 20% meant reconfiguring every device. The client wanted to try regimes faster through an agent. We proposed the solution in late 2024, and I built it over six months in 2025.
+
+**Growing-regime agent.** An operator describes a hypothesis. The agent draws on a plant growth dataset collected by the client's specialists, operations documentation (PDF, wiki and tickets) and the container's current state, and proposes device settings. Changes run only after the operator confirms them, and hard limits block critical values, such as filling more water than a tank holds.
 
 <a id="empire-of-bloom-ai-design"></a>
 
-#### AI assistant — separate retrieval from telemetry queries
+**Diagnostics agent.** The agent uses RAG to find relevant passages in operations documentation and maintenance logs. It queries the affected container's readings directly and passes them to the model as structured data. Operators get an explanation with source links and a draft incident report to review.
 
-I decided how the assistant would get each type of evidence. I used RAG to find relevant passages in operations documentation and maintenance logs. For telemetry, I queried the affected container directly and passed the readings to the model as structured data. The two paths let the assistant explain a failure using the readings for that container alongside the relevant maintenance and operating context.
+**Architecture.** Semantic Kernel orchestrates Azure OpenAI and locally hosted open-weight models. A scheduled job extracts text from the documents, splits it into passages, embeds them and updates Qdrant. Container state comes from PostgreSQL. The services run on Kubernetes on the company's own infrastructure. I built them myself and consulted the internal team that had launched assistants on other projects.
 
+**Device control over mobile networks.** Containers connect over mobile networks with unstable coverage. After trying several device options, I settled on an on-board MQTT client that converts commands to Modbus over RS-485 to drive the devices. The MQTT broker receives device data and syncs it to the database.
+
+**Testing.** I built a dataset of device and connectivity failures from issues we hit while refining the containers and from incident reports provided by the client, and ran a one-off evaluation of the agents against it. Specialists with agronomy training tested the agents' answers.
+
+**Status.** The agents were piloted on experimental containers at the client's test site, where operators could control devices through the assistant. The client did not share crop results. After the pilot I returned to the e-commerce project.
 
 <a id="gz-dkh-ecommerce"></a>
 
-### eCommerce
+### eCommerce — cross-border marketplace (2019 – present)
 
-I joined an established marketing team as an engineer. The business needed to see what shoppers were asking and how much of the incoming volume the AI assistant handled.
+A marketplace where Chinese sellers sell goods worldwide; client details are under NDA. I have worked on it since joining GZ DKH, moving between teams: catalog, channel integrations and the marketing department.
 
-- **Inquiry analytics.** I linked incoming customer inquiries to their processing records. The business could see what shoppers asked and compare the full volume of inquiries with those handled by the assistant.
-- **Inquiry processing.** For free-text inquiries, the assistant retrieved relevant catalog and reference material through RAG and used it as context for analysis.
-- **Operational metrics.** The analytics also tracked the volume processed by the local model and actual token usage.
+- **Catalog · Senior Full-Stack Engineer (2019–2023).** Extended the product catalog with SKU variants and bundles across materials and other attributes. Split packaging into a separate service so another team could build a packaging generator on it.
 
-**Stack:** C#, .NET 8, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, TypeScript, Next.js 14, React.
+<a id="gz-dkh-ecommerce-integrations"></a>
+
+#### Channel integrations · Technical Lead (2023–2024)
+
+I led a team of 6 developers, 2 analysts and 4 QA engineers connecting the marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify, so new products could be advertised and sold there. We synced catalog feeds, ads, orders and stock through each platform's SDK.
+
+Each channel had its own catalog format, API limits and authorization, and stock drifted between systems. I designed a unified catalog model with an adapter per channel and API version, put outgoing requests in a RabbitMQ queue that respected each API's limits and added scheduled stock reconciliation.
+
+**Stack:** C#, .NET, PostgreSQL, RabbitMQ, Redis, Facebook/Instagram Graph and Marketing APIs, Shopify Admin API, Docker, Kubernetes, GitLab CI.
+
+<a id="gz-dkh-ecommerce-assistant"></a>
+
+#### AI customer assistant · Lead Forward Deployed AI Engineer (2024 – present)
+
+Chat and messenger bots answer customer questions about products, orders, delivery and promotions. For free-text questions, the assistant retrieves relevant catalog and reference material through RAG and uses it as context. It handles about 70% of inquiries without handoff. When it cannot help, the conversation goes to a human operator. A dedicated team tested the quality of its answers.
+
+To keep inference costs down, the assistant runs on locally hosted open-weight models. We used Qwen, DeepSeek and Llama and replaced them as stronger models came out. The AI work used Python and its LLM libraries.
+
+I linked incoming inquiries to their processing records in ClickHouse. The analytics show what shoppers asked, how much of the volume the assistant handled, how much the local model processed and the actual token usage. Marketers, management and the company's clients receive the results as web reports, with an email notification linking to each report.
+
+<a id="gz-dkh-marketing-platform"></a>
+
+#### Marketing platform · Lead Forward Deployed AI Engineer (2024 – present)
+
+In the marketing department I work on the platform brands use to reach their customers: segments, automated workflows, SMS, email and push.
+
+- **AI in segments.** Added an AI chat and voice input for building segments, shadow-tested the recommender and added a separate ML batch endpoint.
+- **Segments service.** Moved segments from the retail database into a dedicated store and Segments service and decoupled financial calculations, promotions, carousels and banners from it. Introduced shadow dynamic segments and replaced full recalculations with incremental jobs. Added new segment keys, rule validation, preset templates and read-only segments for standard workflows.
+- **Onboarding.** Set up about 100 SMS site records, some covering several brands, and about 50 push notification configurations for iOS and Android apps.
+- **Peak readiness.** Sped up workflow triggering and statistics, fixed deadlocks and out-of-memory failures, added batching and buffers for ClickHouse and tuned autoscaling (HPA). Load tests ran at 5–20× normal volume; real peaks reached 4×.
+- **Monitoring.** Built Grafana dashboards for marketing performance and alerts for low send volume per channel, push retries and a watchdog, and cut false alerts.
+- **Messaging delivery.** Moved SMS configurations to 10DLC campaigns, added double opt-in and an extended stop-word list. Added Resend as a backup email provider with automatic failover from SendGrid, plus sender-domain health checks.
+- **Platform upkeep.** Moved services to .NET 10, secrets to Vault and Redis to Sentinel, put notifications on a separate RabbitMQ cluster, consolidated RDS databases, started moving to CloudNativePG and partitioned the outgoing-message tables.
+- **Also:** workflow presets and A/B tests, an upselling engine, surveys across channels, UTM settings, email verification in lead capture, frontend moves to shared table and template-editor components, about 60 features tested manually and E2E segment tests moved to the server API.
+
+**Stack:** C#, .NET 10, Python, PostgreSQL, ClickHouse, Redis, RabbitMQ, Vault, AWS RDS, CloudNativePG, Kubernetes (HPA), Grafana, Telnyx, SendGrid, Resend.
 
 ### Client engagement 2019 – 2022 (global telecom / electronics multinational)
 Three rotating deliveries over 2.5 years:
@@ -187,16 +234,16 @@ Three rotating deliveries over 2.5 years:
 
 ## Blueberry Consultants Ltd — enterprise SaaS contract (December 2019 – February 2020)
 
-Short-term contract (UK software consultancy) alongside primary employment — full-stack contribution to two enterprise platforms.
+Short-term contract (UK software consultancy) alongside primary employment — full-stack work on two enterprise platforms. Remote team of 2–4 engineers with the client's product manager; work tracked in Jira.
 
 ### Remedi — Healthcare / Care Homes Management Platform
 - Role: Full-Stack Engineer (Contract)
-- Description: CRM platform for medicine ordering and Care Homes management. Developed backend functionality and API integrations, contributed to architecture and system improvements.
+- Description: CRM for medicine ordering and care home management. Developed the monthly repeat-ordering cycle: orders per resident, approval with the GP practice, sending orders to the partner pharmacy over a REST API, and tracking status and delivery. Added medication administration records (MAR) and reports for care inspections.
 - Technologies: AngularJS, Angular, .NET Core, ASP.NET Core, MySQL, REST API, Web API
 
 ### GEMS — HR / Recruitment CRM Platform
 - Role: Full-Stack Engineer (Contract)
-- Description: Implemented DOC/DOCX résumé processing, PDF viewing and conversion, and GDPR-related features in the recruitment CRM. Built an internal library for connecting Kendo UI components to data and integrated external APIs, including address and postcode lookup services.
+- Description: Extracted candidate details from DOC/DOCX résumés into candidate records, both with our own parsing and through an external résumé parser, and implemented PDF viewing and conversion. Implemented GDPR retention rules that anonymize or delete inactive candidates and erasure on request. Built an internal library for connecting Kendo UI components to data and integrated external APIs, including UK postcode lookup for addresses.
 - Technologies: AngularJS, TypeScript, .NET, ASP.NET, MS SQL Server, Kendo UI, REST API, Web API, DOC/DOCX processing, PDF processing, GDPR
 
 ---
@@ -210,8 +257,8 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### PPC Entourage — Amazon Ads & Seller API Platform
 - Role: Software Engineer (Contract)
 - Duration: September 2021 – December 2021
-- Description: Profiled the application on AWS and improved the React ad management interface so it responded faster to Amazon sellers' actions.
-- Technologies: React, Node.js, PostgreSQL, AWS
+- Description: I worked in a two-person team on slow dashboards, delays in Amazon Ads API sync, slow PostgreSQL queries and high AWS costs. We found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. We added caching, batched requests to the Amazon API, rewrote duplicated modules and optimized the code, cut unnecessary React re-renders and bundle size, and downsized instances.
+- Technologies: React, Node.js, PostgreSQL, AWS (EC2, RDS, Lambda, S3), Amazon Advertising API
 
 ---
 

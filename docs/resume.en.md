@@ -1,12 +1,15 @@
 # Denis Kharchenko — Senior Forward Deployed AI Engineer
 
-I build commerce platforms and AI tools for business operations. I have 15+ years in enterprise software, including 6+ years working within client teams. As Xnata's founder and sole engineer, I built a multi-tenant platform for storefronts, catalogs, orders and content, with an MCP gateway that keeps agent operations within assigned permissions. At GZ DKH, I worked on a platform for campaign planning and conversion tracking. On a separate e-commerce project, I built analytics that showed what shoppers asked and which inquiries the AI assistant handled.
+I'm a hands-on engineer with 15+ years in enterprise software and 6+ years embedded in client teams. At GZ DKH, I built ClickHouse analytics for a marketplace's AI assistant and piloted two agents for grow-container operators. As Xnata's founder and sole engineer, I built a multi-tenant commerce platform and its MCP gateway.
 
 [itprodavets@gmail.com](mailto:itprodavets@gmail.com) · [WhatsApp](https://wa.me/85291534925) · [LinkedIn](https://www.linkedin.com/in/denis-kharchenko-dotnet-golang-ai/) · [GitHub](https://github.com/itprodavets) · [Telegram](https://t.me/itprodavets) · [Reddit](https://www.reddit.com/user/itprodavets/)
 
-- **AI / LLM:** Azure OpenAI, OpenAI, Ollama, Semantic Kernel, RAG, MCP, Qdrant
-- **Languages & backend:** C#, Go, TypeScript, Python, .NET, gRPC, REST, PostgreSQL, TimescaleDB, RabbitMQ
-- **Delivery:** Next.js, React, Docker, Kubernetes, GitLab CI, OpenTelemetry, Prometheus/Grafana
+- **LLM & agents:** Azure OpenAI, OpenAI, Claude API, Qwen, DeepSeek, Llama, Ollama, Semantic Kernel, MCP
+- **RAG & data:** Qdrant, PostgreSQL, TimescaleDB, ClickHouse, Redis
+- **Evals & observability:** OpenEvals, Langfuse, OpenTelemetry, Prometheus/Grafana
+- **Languages:** C#, Python, TypeScript, Go
+- **Integrations:** REST, gRPC, RabbitMQ, Facebook/Instagram and Shopify APIs, Telnyx, SendGrid, MQTT, Modbus RS-485
+- **Delivery:** Docker, Kubernetes, Terraform, GitLab CI, Vault, AWS, Next.js, React
 
 ## Commercial Experience
 
@@ -16,69 +19,66 @@ I build commerce platforms and AI tools for business operations. I have 15+ year
 
 #### Lead Forward Deployed AI Engineer | Sep 2024 – Present
 
-- **Empire of Bloom:** Built the fleet diagnostics assistant. It uses RAG for documentation and maintenance logs and queries the affected container's telemetry as structured data. It gives operators an explanation with sources and a draft incident report to review. [AI assistant case](./projects.en.md#empire-of-bloom-ai-design)
-- **eCommerce:** In an established marketing team, I linked incoming customer inquiries to the AI assistant's records. The business could see what shoppers asked and compare all incoming inquiries with those handled by the assistant. [Inquiry analytics case](./projects.en.md#gz-dkh-ecommerce)
+- **eCommerce · AI assistant:** Linked inbound inquiries to assistant activity in ClickHouse and built web reports for marketing and management. The RAG assistant runs on local open-weight models and handles about 70% of inquiries without handoff to an operator. [Assistant case](./projects.en.md#gz-dkh-ecommerce-assistant)
+- **eCommerce · Marketing platform:** Added AI chat and voice input for building customer segments, moved segments into a dedicated service with incremental recalculation, and load-tested messaging at 5–20× normal volume. [Marketing platform case](./projects.en.md#gz-dkh-marketing-platform)
+- **Empire of Bloom (2025):** Built and piloted two agents for grow-container operators. One applies device settings with operator approval and hard limits. The other diagnoses failures and drafts incident reports. Devices are controlled through MQTT and Modbus RS-485. [AI agents case](./projects.en.md#empire-of-bloom-ai-agents)
 
-**Stack:** C#, .NET, Semantic Kernel, Azure OpenAI, Qdrant, PostgreSQL, TimescaleDB, gRPC
+**Stack:** C#, .NET 10, Python, Semantic Kernel, Azure OpenAI, Claude API, open-weight LLMs, Qdrant, OpenEvals, Langfuse, ClickHouse, MQTT, Kubernetes
 
 #### Technical Lead | Sep 2023 – Sep 2024
 
-- **Empire of Bloom:** Led the engineering team and defined the boundary between the Go fleet tracking backend and the .NET diagnostics service for containers running FreeRTOS. The Go backend collected telemetry and supported route views and reporting. I put remote diagnostics, critical failure alerts and over-the-air firmware updates in the dedicated .NET service. [Technical Lead case](./projects.en.md#empire-of-bloom-technical-lead)
+- **eCommerce · Channel integrations:** Led 12 people (6 developers, 2 analysts, 4 QA engineers) connecting the marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify, for catalog feeds, ads, orders and stock. Designed a unified catalog model with per-channel adapters, a RabbitMQ queue for API limits and scheduled stock reconciliation. [Integrations case](./projects.en.md#gz-dkh-ecommerce-integrations)
 
-**Stack:** C#, Go, FreeRTOS (C/C++), MQTT, Modbus, PostgreSQL, TimescaleDB, Prometheus/Grafana
+**Stack:** C#, .NET, PostgreSQL, RabbitMQ, Redis, Facebook/Instagram and Shopify APIs, Kubernetes
 
 #### Senior Full-Stack Engineer | Sep 2019 – Sep 2023
 
-- **Production Line Monitor** (2019–2020): Developed monitoring features that showed equipment effectiveness, downtime and production yield in real time.
-- **Dealer Portal** (2020–2021): Developed an ERP-connected portal where dealers could place orders, track shipments and access marketing materials.
-- **Marketing Campaign Manager** (2021–2022): Worked on a platform that let marketers plan campaigns, segment audiences and track conversions in real time.
-- **Empire of Bloom** (from 2022): Built the Go fleet tracking backend for real-time container telemetry. Operators used it to view routes and generate fleet reports.
+- **Empire of Bloom** (2022–2023): Built the Go fleet tracking backend for real-time container telemetry and led the team on a separate .NET service for remote diagnostics, failure alerts and over-the-air firmware updates. [Architecture case](./projects.en.md#empire-of-bloom-technical-lead)
+- **eCommerce catalog** (from 2019): Added SKU variants and bundles and split packaging into its own service.
+- **Telecom / electronics multinational** (2019–2022): Production line monitoring, an ERP-connected dealer portal and a platform for campaign planning and conversion tracking.
 
-**Stack:** C#, .NET, Go, PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue
+**Stack:** C#, .NET, Go, FreeRTOS (C/C++), PostgreSQL, TimescaleDB, RabbitMQ, MQTT, Vue, Kubernetes
 
 ---
 
 ### Xnata — Multi-tenant Commerce and Content Platform
 
-*My SaaS platform for commerce and content sites, built with .NET services, gateways, user interfaces, workers and plugins. [Projects](./projects.en.md#personal-projects)*
+*My SaaS platform for commerce and content sites. [Projects](./projects.en.md#personal-projects)*
 
 #### Founder | Feb 2025 – Present
 
-- **Production performance:** Traced redundant product-detail calls to missing gallery data in catalog responses. Changed the catalog API and storefront renderer, rolled out the services in sequence and verified the result on live storefronts. [Storefront performance case](./projects.en.md#xnata-storefront-performance)
-- **Product launch:** Designed and built Xnata as its sole engineer. Co-launched the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store with a tea-industry partner. Both sites use the same storefront runtime and Liquid theme, with separate catalogs, branding and customer workflows.
-- **Storefront editor:** Protected theme files from stale saves with revision checks in .NET/PostgreSQL and conflict handling in React. Editors can load the latest version or keep their changes in a separate draft. [Editor case](./projects.en.md#xnata-storefront-editor)
-- **AI access:** Built an MCP gateway with typed tools for catalogs, storefronts, orders and search. Integrated the tools with platform authorization so agent actions are scoped to the caller's permissions and tenant data.
-- **AI-assisted delivery:** Set up Codex for multi-repository work with version-controlled rules and hooks. Reviewed changes and verified builds and tests in GitLab CI before merging. [Codex workflow](./projects.en.md#xnata-codex-workflow)
-- **AI search discovery:** Running a pilot for Tea Community articles and Tea Express product pages. Audited how crawlers discover these pages and which URLs are exposed in sitemaps, links and structured data. [Case study and measurement plan](./projects.en.md#xnata-tea-ai-search)
+- **Product and paid pilots:** Designed and built the platform as its sole engineer. Running paid pilots with two B2B clients: a tea business, with the [tea.community](https://tea.community) encyclopedia and the [tea.express](https://tea.express) store on one Liquid storefront runtime (about 1,000 items), and a fabrics and tailoring business (10,000+ items, in testing).
+- **AI access:** MCP gateway with typed tools for catalogs, storefronts, orders and search, scoped to the caller's permissions and tenant data. I use it with agents to fill catalogs and set up storefronts. Semantic search and assistant answers are evaluated with OpenEvals and traced in Langfuse.
+- **Storefront engine:** Optimized the C# Liquid engine's data queries, including removing redundant product calls, and made theme saves conflict-safe with revision checks in .NET/PostgreSQL and a conflict dialog in React. [Performance case](./projects.en.md#xnata-storefront-performance) · [Editor case](./projects.en.md#xnata-storefront-editor)
+- **AI-assisted delivery:** Codex across repositories with versioned rules and hooks, agent orchestration in Python and the Claude API, and GitLab CI checks before merge. [Codex workflow](./projects.en.md#xnata-codex-workflow)
+- **AI search discovery:** Audited crawler access to the tea sites; after the fixes the pages are indexed, and citations in AI answers are being tracked. [Case study](./projects.en.md#xnata-tea-ai-search)
 
-**Stack:** C#, .NET 10, PostgreSQL, RabbitMQ, MCP, Qdrant, Next.js, React
+**Stack:** C#, .NET 10, Python, PostgreSQL, RabbitMQ, MCP, Qdrant, Claude API, OpenEvals, Langfuse, Next.js, Docker
 
 ---
 
 ### PPC Entourage · Contract
 
-*SaaS for Amazon sellers: automated ad campaign and bid management on the Amazon Advertising and Seller APIs. [Projects](./projects.en.md#ppc-entourage)*
+*SaaS for Amazon sellers; short contract alongside primary employment. [Projects](./projects.en.md#ppc-entourage)*
 
 #### Software Engineer | Sep 2021 – Dec 2021
 
-Short contract alongside primary employment, focused on performance.
+In a two-person team, profiled Node.js, PostgreSQL and AWS to diagnose slow dashboards and Amazon Ads sync. Added caching and batched API calls, reduced React re-renders and downsized AWS instances.
 
-Profiled the application on AWS and improved the responsiveness of its React interface for Amazon sellers.
-
-**Stack:** React, Node.js, PostgreSQL, AWS
+**Stack:** React, Node.js, PostgreSQL, AWS (EC2, RDS, Lambda, S3)
 
 ---
 
 ### Blueberry Consultants Ltd · Contract
 
-*UK software consultancy; short contract alongside primary employment. [Projects](./projects.en.md#blueberry)*
+*UK software consultancy; short remote contract in a team of 2–4 engineers. [Projects](./projects.en.md#blueberry)*
 
 #### Senior Full-Stack Engineer | Dec 2019 – Feb 2020
 
-- **Remedi:** Developed backend features and API integrations for a CRM used for medicine ordering and care home operations.
-- **GEMS:** Implemented DOC/DOCX résumé processing and PDF viewing and conversion within the recruitment CRM. Added GDPR-related features and third-party integrations.
+- **Remedi:** Built monthly repeat medicine ordering for care homes, with orders sent to the partner pharmacy over a REST API, plus medication records and inspection reports.
+- **GEMS:** Implemented résumé parsing into candidate records with our own and an external parser, PDF conversion, and GDPR retention and erasure.
 
-**Stack:** C#, .NET Core, ASP.NET Core, Angular, AngularJS, TypeScript, Kendo UI, MS SQL Server, MySQL
+**Stack:** C#, ASP.NET Core, Angular, TypeScript, MS SQL Server, MySQL
 
 ---
 
@@ -88,13 +88,11 @@ Profiled the application on AWS and improved the responsiveness of its React int
 
 #### Technical Lead | May 2018 – Sep 2019
 
-Led development on Smart Tax Solution, owned architectural decisions and ran code reviews. Migrated the service codebase from .NET Framework to .NET Core.
+Led Smart Tax Solution development and code reviews, and migrated the codebase from .NET Framework to .NET Core.
 
 #### Senior Full-Stack Engineer | May 2017 – May 2018
 
-Designed the workflows and built REST/OData APIs for the BEPS Automation Tool, which automated tax notifications and reporting under Base Erosion and Profit Shifting requirements.
-
-**Stack:** C#, .NET Core / .NET Framework, ASP.NET Web API, EF Core, OData, CQRS, DDD, MS SQL, Angular / AngularJS, TypeScript, D3.js, DevExpress
+Designed workflows and REST/OData APIs for the BEPS Automation Tool, which automated tax notifications and reporting.
 
 ---
 
@@ -104,25 +102,20 @@ Designed the workflows and built REST/OData APIs for the BEPS Automation Tool, w
 
 #### Technical Lead | Apr 2016 – Apr 2017
 
-- **Blood donation data system (Ministry of Health):** designed the data architecture and built REST APIs and dashboards for maintaining reference data and analyzing blood service records.
-- **Social and political indicators:** built D3.js dashboards that let government staff track target indicators.
+Led data architecture, APIs and D3.js dashboards for the Ministry of Health blood donation system and a government indicators dashboard.
 
 #### Senior Full-Stack Engineer | Apr 2015 – Apr 2016
 
-- **Federal Exam Processing System:** developed APIs for ingesting exam data and processing national exam results for reporting.
-- **TESLA events portal:** built the event catalog, attendee registration and organizer admin panel.
-- **Energy Balancing Market:** integrated CryptoPro digital signatures into the portal's document workflow and worked on automating the preparation of calculation models from market data.
-
-**Stack:** C#, .NET Framework, ASP.NET Web API / Web Forms, EF, Dapper, ADO.NET, MSSQL, AngularJS, Knockout JS, jQuery, D3.js, Telerik, DevExpress, TeamCity, CryptoPro
+Built APIs and portals for national exam processing, industry events and the energy balancing market, including CryptoPro digital signatures.
 
 ---
 
 ### Earlier Experience
 
-- **European Media Group** · Full-Stack Engineer · Jul 2013 – Apr 2015 — built Web Expenses, which staff used to plan budgets by project and employee request. Maintained broadcast statistics software and built helpdesk and knowledge-base apps. [Projects](./projects.en.md#emg)
-- **DEPO Computers** · Engineer · Mar 2013 – Jun 2013 — optimized T-SQL stored procedures for OLAP cube processing and developed management reports.
-- **Himoil LLC** · Software Engineer · Nov 2008 – Feb 2013 — moved from systems administration into development and built HiM to automate internal operations. [Projects](./projects.en.md#himoil)
-- **Profit-K LLC** · PC Operator · May 2008 – Nov 2008 — moderated the company website and monitored its SMS gateway and internet connection.
+- **European Media Group** · Full-Stack Engineer · Jul 2013 – Apr 2015 — budget planning web app, broadcast statistics and helpdesk tools. [Projects](./projects.en.md#emg)
+- **DEPO Computers** · Engineer · Mar 2013 – Jun 2013 — T-SQL and OLAP reporting.
+- **Himoil LLC** · Software Engineer · Nov 2008 – Feb 2013 — moved from systems administration into development and built an internal automation system. [Projects](./projects.en.md#himoil)
+- **Profit-K LLC** · PC Operator · May 2008 – Nov 2008 — website and SMS gateway support.
 
 ## Education
 

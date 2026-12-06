@@ -6,9 +6,9 @@
 
 Указаны только облака, подтверждённые production-проектами.
 
-- **AWS — production exposure:** PPC Entourage (конкретные managed services не раскрыты)
-- **Microsoft Azure — production:** Azure OpenAI в AI Operations Assistant Empire of Bloom
-- **Cross-cloud foundation:** Terraform/IaC; подтверждённые production-стеком Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; переносимые паттерны IAM, networking, secrets, observability и CI/CD
+- **AWS — production exposure:** PPC Entourage (EC2, RDS, Lambda, S3); RDS в маркетинговой платформе eCommerce
+- **Microsoft Azure — production:** Azure OpenAI в AI-агентах Empire of Bloom
+- **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); подтверждённые production-стеком Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; переносимые паттерны IAM, networking, secrets, observability и CI/CD
 
 ## Primary
 
@@ -18,7 +18,7 @@
 - **.NET (Framework 3.5 → .NET 10)** · since 2009 · Xnata, tea.community, tea.express, Empire of Bloom, KPMG, Дом ПК, ЕМГ, Химоил, Blueberry
 - **ASP.NET (WebForms → MVC → Web API → Core → Minimal API)** · since 2013 · Xnata, tea.community, tea.express, KPMG, Дом ПК, ЕМГ, Blueberry
 - **TypeScript** · since 2018 · Xnata (admin + storefront UI), tea.community, tea.express, клиентские проекты GZ DKH, KPMG, Blueberry GEMS
-- **Микросервисы / DDD / CQRS** · since 2019 · Xnata (41 runtime-проект: 29 backend-сервисов, 3 gateway, 3 UI, 6 workers/tools), tea.community, tea.express, Empire of Bloom, KPMG
+- **Микросервисы / DDD / CQRS** · since 2019 · Xnata (29 backend-сервисов, 3 gateway, 3 UI, 6 workers/tools, 4 plugins), tea.community, tea.express, Empire of Bloom, KPMG
 - **MediatR / FluentValidation** · since 2023 · Xnata platform services, tea.community, tea.express
 - **PostgreSQL** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, клиентские проекты GZ DKH, PPC Entourage
 - **REST API** · since 2015 · каждая backend-роль начиная с Дом ПК
@@ -26,8 +26,8 @@
 - **RabbitMQ** · since 2020 · Xnata event bus, tea.community, tea.express, Empire of Bloom, Marketing Campaign Manager
 - **Entity Framework / EF Core** · since 2016 · Xnata, tea.community, tea.express, KPMG, Дом ПК
 - **Docker** · since 2019 · Xnata, tea.community, tea.express, Empire of Bloom, клиентские проекты GZ DKH
-- **Next.js (13 → 16)** · since 2022 · Xnata admin + storefront, tea.community, tea.express, AI Operations Assistant
-- **React (16 → 19)** · since 2020 · Xnata UI, tea.community, tea.express, AI Operations Assistant, PPC Entourage
+- **Next.js (13 → 16)** · since 2022 · Xnata admin + storefront, tea.community, tea.express, AI-агенты Empire of Bloom
+- **React (16 → 19)** · since 2020 · Xnata UI, tea.community, tea.express, AI-агенты Empire of Bloom, PPC Entourage
 - **Liquid / Shopify-style themes-as-code** · since 2025 · Xnata StorefrontService, `dkh-theme` CLI, `xnata-tea`, tea.community, tea.express
 - **OpenAPI / Orval / typed API clients** · since 2025 · Xnata Admin Web UI и Storefront Web UI
 
@@ -43,20 +43,29 @@
 - **Go (1.18 → 1.24)** · since 2022 · Empire of Bloom Fleet Tracking Platform
 - **Redis** · since 2021 · Xnata sessions + кэширование, tea.community, tea.express
 - **MongoDB (3 → 7)** · since 2022 · Xnata, клиентские проекты GZ DKH
-- **ClickHouse** · since 2023 · Xnata analytics worker, аналитика GZ DKH
-- **Kubernetes** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Fleet Tracking
+- **ClickHouse** · since 2023 · Xnata analytics worker, аналитика AI-ассистента eCommerce, маркетинговая платформа eCommerce
+- **Kubernetes** · since 2021 · Empire of Bloom, маркетинговая платформа eCommerce, Fleet Tracking
 - **Keycloak (OIDC / OAuth2)** · since 2022 · Xnata, tea.community, tea.express
 - **JWT** · since 2018 · Xnata, tea.community, tea.express, KPMG, далее везде где auth
 - **SignalR** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics Service
 - **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Dealer Portal
 - **TimescaleDB** · since 2022 · телеметрия Empire of Bloom, Fleet Tracking
 - **Prometheus / Grafana** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics
-- **OpenAI / Azure OpenAI** · since 2023 · Xnata, AI Operations Assistant Empire of Bloom
+- **OpenAI / Azure OpenAI** · since 2023 · Xnata, AI-агенты Empire of Bloom
 - **Ollama** · since 2025 · Xnata EmbeddingWorker local/primary embedding path
-- **RAG (Retrieval-Augmented Generation)** · since 2023 · Xnata, AI ops Empire of Bloom
-- **Semantic Kernel** · since 2024 · AI Operations Assistant Empire of Bloom
-- **Qdrant** · since 2024 · Xnata, AI ops Empire of Bloom
+- **RAG (Retrieval-Augmented Generation)** · since 2023 · Xnata, AI-агенты Empire of Bloom, AI-ассистент eCommerce
+- **Semantic Kernel** · since 2024 · AI-агенты Empire of Bloom
+- **Qdrant** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **MCP (Model Context Protocol)** · since 2025 · Xnata MCP-гейтвей
+- **Python (3)** · since 2023 · AI-ассистент eCommerce, Xnata, инструменты LLM
+- **Claude API** · since 2024 · Xnata, AI-агенты Empire of Bloom
+- **Open-weight LLM (Qwen, DeepSeek, Llama)** · since 2024 · AI-ассистент eCommerce, AI-агенты Empire of Bloom
+- **OpenEvals** · since 2024 · Xnata, AI-агенты Empire of Bloom
+- **Langfuse (наблюдаемость LLM)** · since 2024 · Xnata, AI-агенты Empire of Bloom
+- **Terraform** · since 2022 · Empire of Bloom
+- **Facebook/Instagram Graph и Marketing API, Shopify Admin API** · since 2023 · интеграции eCommerce с каналами
+- **Telnyx / SendGrid / Resend** · since 2024 · маркетинговая платформа eCommerce
+- **HashiCorp Vault** · since 2024 · маркетинговая платформа eCommerce
 - **S3 / MinIO-compatible storage** · since 2025 · Xnata MediaService and storefront assets
 - **Testcontainers** · since 2025 · Xnata integration testing
 - **Telegram.Bot / MTProto / Telegram Mini App SDK** · since 2025 · Xnata Telegram services, storefront mini-app shell, tea.community, tea.express
@@ -70,7 +79,6 @@
 
 Эпизодически или в прошлых проектах — могу быстро вернуться.
 
-- **Python (3)** · since 2023 · AI-инструменты, скрипты автоматизации
 - **C / C++ (11 / 17)** · since 2022 · прошивка Empire of Bloom
 - **FreeRTOS** · since 2022 · embedded прошивка Empire of Bloom
 - **Modbus** · since 2022 · Empire of Bloom

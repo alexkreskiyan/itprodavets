@@ -1013,7 +1013,7 @@ body {
 */
 @media print {
   /* Page setup: A4 portrait with compact but print-safe margins */
-  @page { size: A4; margin: 11mm 9mm 11mm 9mm; }
+  @page { size: A4; margin: 8mm 9mm; }
 
   /* Force light palette regardless of system theme — the dark-mode CSS-var
      overrides in @media (prefers-color-scheme: dark) would otherwise win
@@ -1139,7 +1139,15 @@ body {
   .skill-chip-row { display: inline; margin: 0; padding: 0; }
 
   /* HR between job entries */
-  hr { margin: 8pt 0; border: none; border-top: 1px solid #ccc; }
+  .resume-content hr { margin: 8pt 0; border: none; border-top: 1px solid #ccc; }
+
+  /* Keep the full résumé compact while preserving the project and skills print layouts. */
+  .resume-content:has(.resume-header) { font-size: 9.3pt; line-height: 1.21; }
+  .resume-content:has(.resume-header) :is(p, ul, ol) { margin-bottom: 2.5pt; }
+  .resume-content:has(.resume-header) h2 { margin: 5pt 0 2.5pt; }
+  .resume-content:has(.resume-header) h3 { margin-top: 4pt; }
+  .resume-content:has(.resume-header) .job-subrole { margin-top: 3pt; }
+  .resume-content:has(.resume-header) hr { margin: 2.5pt 0; }
 
   /* Appendix: Projects + Skills sections appended to job-resume PDFs by
      pdf-export.js so the file is self-contained. Each section starts on a
