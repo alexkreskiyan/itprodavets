@@ -542,35 +542,38 @@ body {
   box-shadow: 0 6px 20px -10px rgba(199, 71, 45, 0.18);
   transform: translateY(-1px);
 }
+.project-card h4 {
+  border-top: 1px solid var(--border-soft);
+  margin: 20px 0 8px;
+  padding-top: 12px;
+}
 .project-card h3 {
   margin-top: 0;
   margin-bottom: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border-soft);
 }
-.project-card > ul {
+.resume-content ul.project-meta {
   list-style: none;
   padding-left: 0;
 }
-.project-card > ul > li {
+.resume-content ul.project-meta > li {
   padding: 4px 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: 8.25rem minmax(0, 1fr);
   gap: 14px;
   align-items: baseline;
-  flex-wrap: wrap;
 }
 .project-card .meta-label {
   display: inline-block;
-  flex: 0 0 auto;
   font-family: var(--font-display);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--text-faint);
-  min-width: 92px;
 }
-.project-card .meta-value { flex: 1 1 280px; min-width: 0; color: var(--text); }
+.project-card .meta-value { min-width: 0; color: var(--text); overflow-wrap: anywhere; }
 .project-card .meta-value strong { color: var(--text-strong); }
 .project-card .meta-row.role .meta-value,
 .project-card .meta-row.duration .meta-value {
@@ -584,7 +587,7 @@ body {
 }
 
 /* Tech chips */
-.tech-chips {
+.resume-content ul.tech-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -592,7 +595,8 @@ body {
   padding: 0;
   margin: 0;
 }
-.tech-chip {
+.resume-content li.tech-chip {
+  margin: 0;
   display: inline-block;
   padding: 3px 9px;
   font-family: var(--font-mono);
@@ -603,7 +607,8 @@ body {
   border-radius: 999px;
   color: var(--chip-text);
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: background 0.15s, transform 0.15s;
 }
 .tech-chip:hover { background: var(--accent-soft); transform: translateY(-1px); }
@@ -944,9 +949,9 @@ body {
     border-radius: 10px;
   }
   .project-card h3 { font-size: 15.5px; margin-bottom: 10px; }
-  .project-card > ul > li {
-    flex-direction: column;
-    align-items: flex-start;
+  .resume-content ul.project-meta > li {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 3px;
     padding: 6px 0;
   }
@@ -955,9 +960,8 @@ body {
     font-size: 9.5px;
     letter-spacing: 0.14em;
   }
-  .project-card .meta-value { flex: 0 1 auto; width: 100%; }
 
-  .tech-chip { font-size: 11px; padding: 2px 8px; }
+  .resume-content li.tech-chip { font-size: 11px; padding: 2px 8px; }
 
   /* Skills bars — tighter columns on phones */
   .resume-content .skill-bar {
@@ -1013,7 +1017,7 @@ body {
 */
 @media print {
   /* Page setup: A4 portrait with compact but print-safe margins */
-  @page { size: A4; margin: 11mm 9mm 11mm 9mm; }
+  @page { size: A4; margin: 11mm 9mm; }
 
   /* Force light palette regardless of system theme — the dark-mode CSS-var
      overrides in @media (prefers-color-scheme: dark) would otherwise win
@@ -1109,17 +1113,17 @@ body {
   /* Inline links — accent color, no underline (printed text feels heavy) */
   .resume-content a { color: #c7472d !important; text-decoration: none; }
 
-  /* Project cards on /projects — keep whole */
-  .project-card { background: #ffffff; border: 1px solid #e6e1d6; border-radius: 6pt; padding: 8pt 10pt; margin: 6pt 0 10pt; page-break-inside: avoid; break-inside: avoid; box-shadow: none; transform: none; }
+  /* Project cards can span multiple pages for longer case studies. */
+  .project-card { background: #ffffff; border: 1px solid #e6e1d6; border-radius: 6pt; padding: 8pt 10pt; margin: 6pt 0 10pt; box-decoration-break: clone; -webkit-box-decoration-break: clone; box-shadow: none; transform: none; }
   .project-card h3 { font-size: 11pt; margin: 0 0 5pt; padding-bottom: 4pt; border-bottom: 1px solid #f0ece4; }
-  .project-card > ul { list-style: none; padding: 0; margin: 0; }
-  .project-card > ul > li { display: block; padding: 2pt 0; }
+  .resume-content ul.project-meta { list-style: none; padding: 0; margin: 0; }
+  .resume-content ul.project-meta > li { display: block; padding: 2pt 0; break-inside: avoid; }
   .project-card .meta-label { display: inline-block; min-width: 70pt; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #888; font-weight: 700; vertical-align: top; }
   .project-card .meta-value { display: inline; }
 
   /* Tech chips inline — flat, no fancy gradients */
-  .tech-chips { display: inline; padding: 0; margin: 0; list-style: none; }
-  .tech-chips li, .tech-chip { display: inline-block; background: #fef8f5; border: 1px solid #f0d6cb; color: #8a3922; padding: 1pt 5pt; border-radius: 999pt; font-size: 8.5pt; margin: 1pt 2pt 1pt 0; }
+  .resume-content ul.tech-chips { display: inline; padding: 0; margin: 0; list-style: none; }
+  .resume-content li.tech-chip { display: inline-block; background: #fef8f5; border: 1px solid #f0d6cb; color: #8a3922; padding: 1pt 5pt; border-radius: 999pt; font-size: 8.5pt; margin: 1pt 2pt 1pt 0; }
 
   /* Skills tier matrix — expand all collapsed panels so their projects print */
   .skill-projects[hidden] { display: block !important; }
@@ -1139,7 +1143,15 @@ body {
   .skill-chip-row { display: inline; margin: 0; padding: 0; }
 
   /* HR between job entries */
-  hr { margin: 8pt 0; border: none; border-top: 1px solid #ccc; }
+  .resume-content hr { margin: 8pt 0; border: none; border-top: 1px solid #ccc; }
+
+  /* Keep the full résumé compact while preserving the project and skills print layouts. */
+  .resume-content:has(.resume-header) { font-size: 9.3pt; line-height: 1.21; }
+  .resume-content:has(.resume-header) :is(p, ul, ol) { margin-bottom: 2.5pt; }
+  .resume-content:has(.resume-header) h2 { margin: 5pt 0 2.5pt; }
+  .resume-content:has(.resume-header) h3 { margin-top: 4pt; }
+  .resume-content:has(.resume-header) .job-subrole { margin-top: 3pt; }
+  .resume-content:has(.resume-header) hr { margin: 2.5pt 0; }
 
   /* Appendix: Projects + Skills sections appended to job-resume PDFs by
      pdf-export.js so the file is self-contained. Each section starts on a

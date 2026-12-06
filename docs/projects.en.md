@@ -7,7 +7,7 @@
 ### Xnata — Multi-tenant Commerce/Content Platform
 - Role: Founder and sole engineer
 - Site: [xnata.com](https://xnata.com)
-- Description: Xnata is a multi-tenant SaaS platform for commerce and content storefronts where storefronts, back-office, AI access, and operations apps evolve as one product platform. The platform covers storefront lifecycle, themes and content, catalog and merchandising, checkout/orders, customers, reviews, notifications, Telegram commerce, semantic search/RAG/MCP, logistics/delivery/warehouse/customs, printing, and staff operations. Live public storefronts today: [tea.community](https://tea.community) — a tea wiki; [tea.express](https://tea.express) — a China-local store shipping worldwide. Built by hand from the ground up and still growing — now developed largely through AI-assisted engineering. Two B2B clients run paid pilots: a tea business (tea.community and tea.express, about 1,000 items) and a fabrics and tailoring business (10,000+ items, in testing). I use the MCP gateway with agents to fill catalogs and set up storefronts; the customer-facing chat is in test operation. The platform runs in Docker; Kubernetes infrastructure is prepared for when client load justifies it.
+- Description: Xnata is a multi-tenant SaaS platform for commerce and content storefronts where storefronts, back-office, AI access, and operations apps evolve as one product platform. The platform covers storefront lifecycle, themes and content, catalog and merchandising, checkout/orders, customers, reviews, notifications, Telegram commerce, semantic search/RAG/MCP, logistics/delivery/warehouse/customs, printing, and staff operations. Live public storefronts today: [tea.community](https://tea.community) — a tea wiki; [tea.express](https://tea.express) — a China-local store shipping worldwide. Built by hand from the ground up and still growing — now developed largely through AI-assisted engineering. Two B2B clients run paid pilots: a tea business (tea.community and tea.express) and a fabrics and tailoring business (in testing). I use the MCP gateway with agents to fill catalogs and set up storefronts; the buyer-facing chat is still in testing, with no live model connected. The platform runs in Docker; Kubernetes infrastructure is prepared for when client load justifies it.
 
 <a id="xnata-storefront-performance"></a>
 
@@ -33,9 +33,15 @@ I used Codex to trace code paths across repositories and prepare code changes an
 
 For the catalog and renderer rollout, I scoped the work in a specification, split it into separate GitLab merge requests and reviewed the diffs and test results. I checked the main-branch pipelines after merge and verified the change on the live storefronts.
 
-### Xnata platform components
+<a id="xnata-ai-evaluation"></a>
 
-- **Repository layout** — 29 backend service repositories, 3 gateways, 3 UI projects, 6 worker and tooling projects, 4 plugins for payments and AI, and a separate CLI for themes. Shared .NET libraries, identity configuration and deployment infrastructure live in separate repositories.
+#### Evaluating catalog search and assistant responses
+
+During Xnata development, I used OpenEvals to evaluate the relevance of semantic catalog search results and the quality of `AssistantService` responses. When investigating assistant responses, I inspected `AssistantService` traces in Langfuse.
+
+#### Xnata platform components
+
+- **Repository layout** — backend services, gateways, UIs, workers, payment and AI plugins, and a separate CLI for themes. Shared .NET libraries, identity configuration and deployment infrastructure live in separate repositories.
 - **Platform core** — bounded-context services on .NET 10/C# 14 with shared platform libraries, gRPC contracts, PostgreSQL/Redis/RabbitMQ, outbox/inbox, Keycloak/OIDC, and observability through Serilog/OpenTelemetry/Prometheus/Grafana/Seq.
 - **Gateways & AI access** — AdminGateway, StorefrontGateway, and McpGateway. The MCP gateway translates AI-client requests into platform gRPC calls, uses API keys/scopes, and gives agents controlled access to catalogs, storefronts, orders, search, and semantic retrieval.
 - **Storefront runtime** — StorefrontService owns the Shopify-format theme aggregate, Live/Draft/Backup themes, Liquid rendering, domains/SSL, menus, homepage sections, blog posts, metaobjects, section/block definitions, app-block registration, card templates, ratings, and workspace access control.
@@ -43,8 +49,9 @@ For the catalog and renderer rollout, I scoped the work in a specification, spli
 - **Web/UI** — Admin Web UI on Next.js 16/React 19/TypeScript 5.9/Tailwind CSS 4/DaisyUI 5/FSD, typed API clients through Orval/Zod, TanStack Query, React Hook Form, Lexical rich text, Monaco editor, and SignalR; Storefront Web UI/PWA/Telegram Mini App on top of the shared storefront runtime.
 - **Data, search & AI** — ClickHouse analytics, Qdrant/vector search, EmbeddingWorker (Ollama primary, OpenAI fallback), SearchService/AssistantService, RAG/semantic retrieval, and recommendations context.
 - **Operations & fulfillment** — Cart/Order/Inventory/Logistics/Delivery/Warehouse/Customs, MediaService with S3/MinIO, Notification/Broadcast/Telegram services, API management, and a provider-agnostic PaymentService/plugin host.
-- **Staff apps & devices** — Avalonia desktop/Android Apps Suite for Warehouse/Inspector/POS, Keycloak OIDC PKCE, barcode workflows, ESC/POS receipts, ZPL labels, and a print-agent path for TCP/USB/BLE printers.
-- Technologies: C# 14, .NET 10, Python, Claude API, OpenEvals, Langfuse, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
+- **Staff apps & devices** — Avalonia desktop/Android Apps Suite for Warehouse/Inspector/POS, Keycloak OIDC PKCE, barcode workflows, ESC/POS receipts, ZPL labels, and a print-agent path for TCP/USB/BLE printers. The apps and printing integration are still in development.
+
+* Technologies: C# 14, .NET 10, Python, Claude API, ASP.NET Core, gRPC/Protocol Buffers, REST/BFF, GraphQL, MediatR, FluentValidation, EF Core, Dapper, PostgreSQL, MongoDB, Redis, RabbitMQ, ClickHouse, Qdrant, Ollama, OpenAI, Next.js 16, React 19, TypeScript 5.9, Tailwind CSS 4, DaisyUI 5, TanStack Query, React Hook Form, Zod, Orval, Lexical, Monaco Editor, Liquid, Shopify-style themes, `dkh-theme` CLI, Telegram Mini App SDK, Telegram.Bot, MTProto, Avalonia, ESC/POS, ZPL, Keycloak/OIDC/PKCE, S3/MinIO, Cloudflare Tunnel/Workers, Serilog, OpenTelemetry, Prometheus/Grafana/Seq, Docker, GitLab CI/CD, GitHub Actions, Playwright, Vitest, Jest, Testcontainers, DDD, CQRS, Outbox/Inbox, MCP (Model Context Protocol), Telegram
 
 ### XNATA Tea — tea.community and tea.express
 - Role: Technical co-founder of the tea venture. My partner brings 20+ years of tea industry experience across plantations, supply chains, tea travel and direct sourcing in China.
@@ -70,14 +77,14 @@ I am running a pilot to get web-grounded AI answers to link to specific Tea Comm
 
 ### Smart Tax Solution
 - Role: Technical Lead
-- Duration: May 2018 – September 2019
+- Period: May 2018 – September 2019
 - Description: Led development of a web service for tax workflows and compliance, owned its architecture and ran code reviews. Migrated the codebase from .NET Framework to .NET Core.
 - Technologies: C#, .NET Core, ASP.NET, Web API, EF Core, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular 8, D3.js, Material Design, DevExpress
 
 
 ### BEPS Automation Tool
 - Role: Senior Full-Stack Engineer
-- Duration: May 2017 – May 2018
+- Period: May 2017 – May 2018
 - Description: Designed workflows and API contracts for a service that automated tax notifications and reporting under BEPS (Base Erosion and Profit Shifting) requirements.
 - Technologies: C#, .NET Framework, ASP.NET, Web API, EF, LINQ, OData, CQRS, DDD, MS SQL, TypeScript, AngularJS, Angular, D3.js, Material Design, DevExpress
 
@@ -90,35 +97,35 @@ I am running a pilot to get web-grounded AI answers to link to specific Tea Comm
 
 ### Blood Donation Regulatory Data System
 - Role: Team Lead
-- Duration: May 2016 – April 2017
+- Period: May 2016 – April 2017
 - Description: Information analysis and regulatory reference data management system for Russian blood donation services (Ministry of Health). Team Lead — designed data architecture, built REST API and analytical dashboards, managed regulatory compliance integration.
 - Technologies: C#, .NET Framework, ASP.NET Web API, EF, LINQ, MS SQL, jQuery, Bootstrap, Telerik, DevExpress, TeamCity, SVN, IIS
 
 
 ### National Social & Political Metrics Dashboard
 - Role: Full-Stack Developer
-- Duration: September 2016 – March 2017
+- Period: September 2016 – March 2017
 - Description: Analytical system for monitoring social, economic, and political metrics across Russia. Built interactive dashboards with D3.js visualization, systematized metric passports, tracked target indicators for decision support of government officials.
 - Technologies: C#, .NET Framework, ASP.NET Web API, Dapper, MS SQL, jQuery, D3.js, SVN, IIS
 
 
 ### Energy Balancing Market Portal
 - Role: Full-Stack Developer
-- Duration: September 2015 – September 2016
+- Period: September 2015 – September 2016
 - Description: Portal for energy market participants — operational data display, news feed, request submission interfaces, and market statistics. Integrated CryptoPro digital signatures for regulated document workflows in Russian energy sector (Ministry of Energy).
 - Technologies: C#, .NET Framework, ASP.NET Web Forms, EF, MS SQL, jQuery, Telerik, Bootstrap, CryptoPro, SVN, IIS
 
 
 ### Energy Market Planning Automation
 - Role: Full-Stack Developer
-- Duration: September 2015 – September 2016
+- Period: September 2015 – September 2016
 - Description: Automation of calculated model preparation for auctions on the balancing market of Russian Energy System (first sync zone). Speeds up operational planning workflow by automating model generation from raw market data.
 - Technologies: C#, .NET Framework, ASP.NET Web API, Dapper, MS SQL, AngularJS, jQuery, Bootstrap, CryptoPro, SVN, IIS
 
 
 ### Federal Exam Processing System
 - Role: Full-Stack Developer
-- Duration: April 2015 – April 2016
+- Period: April 2015 – April 2016
 - Description: Federal Information System for processing Unified State Exam results and university/college attestation. Integration with Ministry of Education infrastructure, web API for exam data ingestion, results processing pipeline, and reporting interfaces.
 - Technologies: C#, .NET Framework, ASP.NET Web API, ADO.NET, MS SQL, Transact-SQL, LINQ, JavaScript, jQuery, Knockout JS, Bootstrap, SVN, IIS
 
@@ -142,11 +149,35 @@ Forward Deployed engineering for enterprise clients across IoT, e-commerce, mark
 
 ### Empire of Bloom — Smart Grow Containers (2022 – 2025)
 
-[Empire of Bloom](https://www.empireofbloom.com/) builds smart containers for growing plants, delivered for a cloud and IoT platform partner. I built the fleet tracking backend and the diagnostics service in 2022–2023. The project was then paused, and in 2025 I returned to build AI agents for the operators.
+[Empire of Bloom](https://www.empireofbloom.com/) builds smart containers for growing plants, delivered for a cloud and IoT platform partner. I built the fleet tracking backend and led the team building the diagnostics service in 2022–2023. The project was then paused, and in 2025 I returned to build AI agents for the operators.
 
-- **Fleet Tracking Platform · Senior Full-Stack Engineer (2022–2023).** I built the Go backend that collected and stored real-time container telemetry, including GPS, temperature, humidity and door status. Operators used the platform to view routes and generate fleet reports. Stack — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
-- **Container Diagnostics Service · Senior Full-Stack Engineer (2022–2023).** I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field. Stack — C#, .NET, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI agents · Lead Forward Deployed AI Engineer (2025).** Two agents for operators: one turns growing hypotheses into device settings, the other diagnoses failures and drafts incident reports. Stack — C#, .NET, Semantic Kernel, Azure OpenAI, Claude API, AWS Bedrock, locally hosted open-weight models, Qdrant, OpenEvals, Langfuse, Terraform, PostgreSQL, MQTT, Modbus RS-485, Kubernetes, gRPC, Redis, RabbitMQ, TypeScript, React, Next.js.
+#### Fleet Tracking Platform
+
+- Role: Senior Full-Stack Engineer
+- Period: 2022–2023
+
+I built the Go backend that collected and stored real-time container telemetry, including GPS, temperature, humidity and door status. Operators used the platform to view routes and generate fleet reports.
+
+* Technologies: Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js
+
+#### Container Diagnostics Service
+
+- Role: Senior Full-Stack Engineer
+- Period: 2022–2023
+
+I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field.
+
+* Technologies: C#, .NET, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana
+
+#### AI agents pilot
+
+- Role: Lead Forward Deployed AI Engineer
+- Period: 2025
+
+Two agents for operators: one turns growing hypotheses into device settings, the other diagnoses failures and drafts incident reports.
+
+* Technologies: C#, .NET, Semantic Kernel, Azure OpenAI, locally hosted open-weight models, Qdrant, Terraform, PostgreSQL, MQTT, Modbus RS-485, Kubernetes, gRPC, Redis, RabbitMQ, TypeScript, React, Next.js
+
 
 <a id="empire-of-bloom-technical-lead"></a>
 
@@ -172,7 +203,7 @@ I kept telemetry collection and reporting in the Go backend and put remote diagn
 
 **Device control over mobile networks.** Containers connect over mobile networks with unstable coverage. After trying several device options, I settled on an on-board MQTT client that converts commands to Modbus over RS-485 to drive the devices. The MQTT broker receives device data and syncs it to the database.
 
-**Testing.** I built a dataset of device and connectivity failures from issues we hit while refining the containers and from incident reports provided by the client, and tested the agents against it. Specialists with agronomy training tested the agents' answers.
+**Testing.** I built a dataset of device and connectivity failures from issues we hit while refining the containers and from incident reports provided by the client, and used it for a one-off evaluation of the agents. Specialists with agronomy training reviewed the answers.
 
 **Status.** The agents were piloted on experimental containers at the client's test site, where operators could control devices through the assistant. The client did not share crop results. After the pilot I returned to the e-commerce project.
 
@@ -180,52 +211,93 @@ I kept telemetry collection and reporting in the Go backend and put remote diagn
 
 ### eCommerce — cross-border marketplace (2019 – present)
 
-A marketplace where Chinese sellers sell goods worldwide; client details are under NDA. I have worked on it since joining GZ DKH, moving between teams: catalog, channel integrations and the marketing department.
+A cross-border marketplace. I have worked on it since joining GZ DKH, moving between teams: catalog, channel integrations and the marketing department.
 
-- **Catalog · Senior Full-Stack Engineer (2019–2023).** Extended the product catalog with SKU variants and bundles across materials and other attributes. Split packaging into a separate service so another team could build a packaging generator on it.
+<a id="gz-dkh-ecommerce-catalog"></a>
+
+#### Catalog
+
+- Role: Senior Full-Stack Engineer
+- Period: 2019–2023
+
+Extended the product catalog with SKU variants and bundles across materials and other attributes. Split packaging into a separate service so another team could build a packaging generator on it.
 
 <a id="gz-dkh-ecommerce-integrations"></a>
 
-#### Channel integrations · Technical Lead (2023–2024)
+#### Channel integrations
 
-I led a team of 6 developers, 2 analysts and 4 QA engineers connecting the marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify, so new products could be advertised and sold there. We synced catalog feeds, ads, orders and stock through each platform's SDK.
+- Role: Technical Lead
+- Period: 2023–2024
+
+I led the team connecting the marketplace to global marketplaces and social networks, including Facebook, Instagram and Shopify, so new products could be advertised and sold there. We synced catalog feeds, ads, orders and stock through each platform's SDK.
 
 Each channel had its own catalog format, API limits and authorization, and stock drifted between systems. I designed a unified catalog model with an adapter per channel and API version, put outgoing requests in a RabbitMQ queue that respected each API's limits and added scheduled stock reconciliation.
 
-**Stack:** C#, .NET, PostgreSQL, RabbitMQ, Redis, Facebook/Instagram Graph and Marketing APIs, Shopify Admin API, Docker, Kubernetes, GitLab CI.
+* Technologies: C#, .NET, PostgreSQL, RabbitMQ, Redis, Facebook/Instagram Graph and Marketing APIs, Shopify Admin API, Docker, Kubernetes, GitLab CI
 
 <a id="gz-dkh-ecommerce-assistant"></a>
 
-#### AI customer assistant · Lead Forward Deployed AI Engineer (2024 – present)
+#### AI customer assistant
 
-Chat and messenger bots answer customer questions about products, orders, delivery and promotions. For free-text questions, the assistant retrieves relevant catalog and reference material through RAG and uses it as context. It resolves about 70% of inquiries; when it cannot help, the conversation is handed to a human operator. A dedicated team tested the quality of its answers.
+- Role: Lead Forward Deployed AI Engineer
+- Period: 2024 – present
+
+Chat and messenger bots answer customer questions about products, orders, delivery and promotions. For free-text questions, the assistant retrieves relevant catalog and reference material through RAG and uses it as context. The bot hands off to an operator when it cannot help. A dedicated team tested the quality of its answers.
 
 To keep inference costs down, the assistant runs on locally hosted open-weight models. We used Qwen, DeepSeek and Llama and replaced them as stronger models came out. The AI work used Python and its LLM libraries.
 
-I linked incoming inquiries to their processing records in ClickHouse. The analytics show what shoppers asked, how much of the volume the assistant handled, how much the local model processed and the actual token usage. Marketers, management and the company's clients receive the results as web reports, with an email notification linking to each report.
+I linked incoming inquiries to their processing records in ClickHouse. The analytics show what shoppers asked, which inquiries the assistant handled, how many the local model processed and the actual token usage. Marketers, management and the company's clients receive the results as web reports, with an email notification linking to each report.
 
 <a id="gz-dkh-marketing-platform"></a>
 
-#### Marketing platform · Lead Forward Deployed AI Engineer (2024 – present)
+#### Marketing platform
 
-In the marketing department I work on the platform brands use to reach their customers: segments, automated workflows, SMS, email and push.
+- Role: Lead Forward Deployed AI Engineer
+- Period: 2024 – present
+
+I joined an existing marketing department and work on the platform brands use to reach customers through automated workflows, SMS, email and push. I added email verification at the lead-capture step and built tools to define audiences for campaigns.
 
 - **AI in segments.** Added an AI chat and voice input for building segments, shadow-tested the recommender and added a separate ML batch endpoint.
 - **Segments service.** Moved segments from the retail database into a dedicated store and Segments service and decoupled financial calculations, promotions, carousels and banners from it. Introduced shadow dynamic segments and replaced full recalculations with incremental jobs. Added new segment keys, rule validation, preset templates and read-only segments for standard workflows.
-- **Onboarding.** Set up about 100 SMS site records, some covering several brands, and about 50 push notification configurations for iOS and Android apps.
-- **Peak readiness.** Sped up workflow triggering and statistics, fixed deadlocks and out-of-memory failures, added batching and buffers for ClickHouse and tuned autoscaling (HPA). Load tests ran at 5–20× normal volume; real peaks reached 4×.
+- **Onboarding.** Set up SMS site records, some covering several brands, and push notification configurations for iOS and Android apps.
+- **Peak readiness.** Sped up workflow triggering and statistics, fixed deadlocks and out-of-memory failures, added batching and buffers for ClickHouse and tuned autoscaling (HPA). Load-tested message delivery for peak traffic.
 - **Monitoring.** Built Grafana dashboards for marketing performance and alerts for low send volume per channel, push retries and a watchdog, and cut false alerts.
 - **Messaging delivery.** Moved SMS configurations to 10DLC campaigns, added double opt-in and an extended stop-word list. Added Resend as a backup email provider with automatic failover from SendGrid, plus sender-domain health checks.
 - **Platform upkeep.** Moved services to .NET 10, secrets to Vault and Redis to Sentinel, put notifications on a separate RabbitMQ cluster, consolidated RDS databases, started moving to CloudNativePG and partitioned the outgoing-message tables.
-- **Also:** workflow presets and A/B tests, an upselling engine, surveys across channels, UTM settings, email verification in lead capture, frontend moves to shared table and template-editor components, about 60 features tested manually and E2E segment tests moved to the server API.
+- **Also:** workflow presets and A/B tests, an upselling engine, surveys across channels, UTM settings, frontend moves to shared table and template-editor components, manual feature testing and E2E segment tests moved to the server API.
 
-**Stack:** C#, .NET 10, Python, PostgreSQL, ClickHouse, Redis, RabbitMQ, Vault, AWS RDS, CloudNativePG, Kubernetes (HPA), Grafana, Telnyx, SendGrid, Resend.
+* Technologies: C#, .NET 10, Python, PostgreSQL, ClickHouse, Redis, RabbitMQ, Vault, AWS RDS, CloudNativePG, Kubernetes (HPA), Grafana, Telnyx, SendGrid, Resend
+
+<a id="gz-dkh-telecom-2019-2022"></a>
 
 ### Client engagement 2019 – 2022 (global telecom / electronics multinational)
-Three rotating deliveries over 2.5 years:
-- **Marketing Campaign Manager** (2021-2022) — Campaign planning, audience segmentation, real-time conversion tracking. Stack: C#, .NET Core, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, SignalR, TypeScript, Vue 3, Chart.js.
-- **Dealer Portal** (2020-2021) — Order management, shipment tracking, marketing materials, ERP integration. Stack: C#, .NET Core, EF Core, PostgreSQL, RabbitMQ, MQTT, TypeScript, Vue 3, Vite.
-- **Production Line Monitor** (2019-2020) — Real-time IoT line monitoring, OEE / downtime / yield. Stack: C#, .NET Core, SignalR, PostgreSQL, TypeScript, Vue, D3.js, Docker.
+Three projects over two and a half years.
+
+#### Marketing Campaign Manager
+
+- Period: 2021-2022
+
+Campaign planning, audience segmentation, real-time conversion tracking.
+
+* Technologies: C#, .NET Core, EF Core, CQRS, DDD, PostgreSQL, RabbitMQ, SignalR, TypeScript, Vue 3, Chart.js
+
+
+#### Dealer Portal
+
+- Period: 2020-2021
+
+Order management, shipment tracking, marketing materials, ERP integration.
+
+* Technologies: C#, .NET Core, EF Core, PostgreSQL, RabbitMQ, MQTT, TypeScript, Vue 3, Vite
+
+
+#### Production Line Monitor
+
+- Period: 2019-2020
+
+Real-time IoT line monitoring, OEE / downtime / yield.
+
+* Technologies: C#, .NET Core, SignalR, PostgreSQL, TypeScript, Vue, D3.js, Docker
 
 
 ---
@@ -256,8 +328,8 @@ Short-term contract alongside primary employment — performance-focused enginee
 
 ### PPC Entourage — Amazon Ads & Seller API Platform
 - Role: Software Engineer (Contract)
-- Duration: September 2021 – December 2021
-- Description: The product came to our team of two in poor shape: no logging and heavy code duplication. Dashboards loaded slowly, data sync with the Amazon Ads API lagged, PostgreSQL queries were slow and the AWS bill was high. We found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. We added caching, batched requests to the Amazon API, rewrote duplicated modules and optimized the code, cut unnecessary React re-renders and bundle size, and downsized instances.
+- Period: September 2021 – December 2021
+- Description: Our two-person team took over slow dashboards, lagging Amazon Ads API sync, slow PostgreSQL queries and high AWS costs. We found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. We added caching, batched requests to the Amazon API, rewrote duplicated modules and optimized the code, cut unnecessary React re-renders and bundle size, and downsized instances.
 - Technologies: React, Node.js, PostgreSQL, AWS (EC2, RDS, Lambda, S3), Amazon Advertising API
 
 ---
@@ -268,21 +340,21 @@ Short-term contract alongside primary employment — performance-focused enginee
 
 ### Corporate Budget Planning System (Web Expenses)
 - Role: Full-Stack Developer
-- Duration: August 2013 – April 2015
+- Period: August 2013 – April 2015
 - Description: Built Web Expenses on ASP.NET Web Forms. Staff could use it to allocate budgets across projects, tasks and employee requests.
 - Technologies: C#, .NET Framework, ASP.NET Web Forms, ADO.NET, MS SQL, Transact-SQL, LINQ, JavaScript, jQuery, Bootstrap, TFS, IIS
 
 
 ### Knowledge Base Search Platform (ITpedia)
 - Role: Developer
-- Duration: May 2014 – September 2014
+- Period: May 2014 – September 2014
 - Description: Knowledge base search system — smart solution lookup based on a curated knowledge base and user's situation definition. Helped internal users find solutions faster.
 - Technologies: C#, .NET Framework, WinForms, Telerik, ADO.NET, MS SQL, Transact-SQL, TFS
 
 
 ### Internal Support & Request Platform (HelpDesk + AddInn)
 - Role: Developer
-- Duration: July 2013 – July 2014
+- Period: July 2013 – July 2014
 - Description: Internal helpdesk and request-serving system. Ticket management, request workflows, integration with internal directories.
 - Technologies: C#, .NET Framework, WinForms, Telerik, ADO.NET, MS SQL, Transact-SQL, TFS
 
@@ -295,7 +367,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 
 ### Business Process Automation System
 - Role: Developer
-- Duration: January 2010 – February 2013
+- Period: January 2010 – February 2013
 - Description: Moved from systems administration into development and built HiM, an internal application that automated business operations using C#, WinForms and SQL Server.
 - Technologies: C#, .NET Framework, WinForms, ADO.NET, MS SQL, Transact-SQL
 
@@ -306,4 +378,11 @@ Short-term contract alongside primary employment — performance-focused enginee
 
 ## Earlier roles
 
-- **DEPO Computers** (March 2013 – June 2013) — Engineer. Optimized stored procedures and T-SQL queries for OLAP cube statistics processing. Stack: Transact-SQL, MS SQL.
+### DEPO Computers
+
+- Role: Engineer
+- Period: March 2013 – June 2013
+
+Optimized stored procedures and T-SQL queries for OLAP cube statistics processing.
+
+* Technologies: Transact-SQL, MS SQL

@@ -7,7 +7,7 @@ Stack organized by how I use it today — not by self-rated proficiency. **"Sinc
 Only clouds with production backing are listed.
 
 - **AWS — production exposure:** PPC Entourage (EC2, RDS, Lambda, S3); RDS on the eCommerce marketing platform
-- **Microsoft Azure — production:** Azure OpenAI in the Empire of Bloom AI agents
+- **Microsoft Azure — pilot:** Azure OpenAI in the Empire of Bloom AI agents
 - **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); production-backed Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; portable IAM, networking, secrets, observability, and CI/CD patterns
 
 ## Primary
@@ -18,7 +18,7 @@ Daily drivers. I lead architectural decisions on these.
 - **.NET (Framework 3.5 → .NET 10)** · since 2009 · Xnata, tea.community, tea.express, Empire of Bloom, KPMG, Dom PK, EMG, Himoil, Blueberry
 - **ASP.NET (WebForms → MVC → Web API → Core → Minimal API)** · since 2013 · Xnata, tea.community, tea.express, KPMG, Dom PK, EMG, Blueberry
 - **TypeScript** · since 2018 · Xnata (admin + storefront UIs), tea.community, tea.express, GZ DKH client engagements, KPMG, Blueberry GEMS
-- **Microservices / DDD / CQRS** · since 2019 · Xnata (29 backend services, 3 gateways, 3 UIs, 6 workers/tools, 4 plugins), tea.community, tea.express, Empire of Bloom, KPMG
+- **Microservices / DDD / CQRS** · since 2019 · Xnata, tea.community, tea.express, Empire of Bloom, KPMG
 - **MediatR / FluentValidation** · since 2023 · Xnata platform services, tea.community, tea.express
 - **PostgreSQL** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, GZ DKH client engagements, PPC Entourage
 - **REST API** · since 2015 · every backend role since Dom PK
@@ -35,7 +35,6 @@ Daily drivers. I lead architectural decisions on these.
 
 Regular production use, ship features end-to-end.
 
-- **Avalonia (desktop / Android)** · since 2025 · Xnata Apps Suite — POS, Warehouse, Inspector
 - **Tailwind CSS (3 → 4) / DaisyUI (5)** · since 2023 · Xnata UIs, tea.community, tea.express
 - **TanStack Query / React Hook Form / Zod** · since 2024 · Xnata Admin Web UI and Storefront Web UI
 - **Lexical rich text / Monaco Editor** · since 2025 · Xnata storefront editor and notification/template tooling
@@ -51,17 +50,14 @@ Regular production use, ship features end-to-end.
 - **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Dealer Portal
 - **TimescaleDB** · since 2022 · Empire of Bloom telemetry, Fleet Tracking
 - **Prometheus / Grafana** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics
-- **OpenAI / Azure OpenAI** · since 2023 · Xnata, Empire of Bloom AI agents
+- **OpenAI** · since 2023 · Xnata
 - **Ollama** · since 2025 · Xnata EmbeddingWorker local/primary embedding path
 - **RAG (Retrieval-Augmented Generation)** · since 2023 · Xnata, Empire of Bloom AI agents, eCommerce AI assistant
-- **Semantic Kernel** · since 2024 · Empire of Bloom AI agents
 - **Qdrant** · since 2024 · Xnata, Empire of Bloom AI agents
 - **MCP (Model Context Protocol)** · since 2025 · Xnata MCP gateway
 - **Python (3)** · since 2023 · eCommerce AI assistant, Xnata, LLM tooling
-- **Claude API / AWS Bedrock** · since 2024 · Xnata, Empire of Bloom AI agents
+- **Claude API** · Xnata agent-assisted development
 - **Open-weight LLMs (Qwen, DeepSeek, Llama)** · since 2024 · eCommerce AI assistant, Empire of Bloom AI agents
-- **OpenEvals** · since 2024 · Xnata, Empire of Bloom AI agents
-- **Langfuse (LLM observability)** · since 2024 · Xnata, Empire of Bloom AI agents
 - **Terraform** · since 2022 · Empire of Bloom
 - **Facebook/Instagram Graph & Marketing APIs, Shopify Admin API** · since 2023 · eCommerce channel integrations
 - **Telnyx / SendGrid / Resend** · since 2024 · eCommerce marketing platform
@@ -69,11 +65,15 @@ Regular production use, ship features end-to-end.
 - **S3 / MinIO-compatible storage** · since 2025 · Xnata MediaService and storefront assets
 - **Testcontainers** · since 2025 · Xnata integration testing
 - **Telegram.Bot / MTProto / Telegram Mini App SDK** · since 2025 · Xnata Telegram services, storefront mini-app shell, tea.community, tea.express
-- **ESC/POS / ZPL printing** · since 2025 · Xnata Apps Suite and PrintAgent
 - **GitLab CI** · since 2021 · Xnata, tea.community, tea.express, GZ DKH client engagements
 - **GitHub Actions** · since 2022 · Xnata (mirror sync), itprodavets sites
 - **Serilog** · since 2020 · Xnata, tea.community, tea.express, KPMG
 - **OpenTelemetry** · since 2023 · Xnata, tea.community, tea.express
+
+## Pilot and test work
+
+- **Azure OpenAI / Semantic Kernel** · Empire of Bloom operator agents pilot
+- **Avalonia / ESC/POS / ZPL** · Xnata staff apps and printing in development
 
 ## Familiar
 

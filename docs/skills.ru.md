@@ -7,7 +7,7 @@
 Указаны только облака, подтверждённые production-проектами.
 
 - **AWS — production exposure:** PPC Entourage (EC2, RDS, Lambda, S3); RDS в маркетинговой платформе eCommerce
-- **Microsoft Azure — production:** Azure OpenAI в AI-агентах Empire of Bloom
+- **Microsoft Azure — пилот:** Azure OpenAI в AI-агентах Empire of Bloom
 - **Cross-cloud foundation:** Terraform/IaC (Empire of Bloom); подтверждённые production-стеком Docker, Kubernetes, Cloudflare Tunnel/Workers, GitLab CI, GitHub Actions, OpenTelemetry, Prometheus/Grafana; переносимые паттерны IAM, networking, secrets, observability и CI/CD
 
 ## Primary
@@ -18,7 +18,7 @@
 - **.NET (Framework 3.5 → .NET 10)** · since 2009 · Xnata, tea.community, tea.express, Empire of Bloom, KPMG, Дом ПК, ЕМГ, Химоил, Blueberry
 - **ASP.NET (WebForms → MVC → Web API → Core → Minimal API)** · since 2013 · Xnata, tea.community, tea.express, KPMG, Дом ПК, ЕМГ, Blueberry
 - **TypeScript** · since 2018 · Xnata (admin + storefront UI), tea.community, tea.express, клиентские проекты GZ DKH, KPMG, Blueberry GEMS
-- **Микросервисы / DDD / CQRS** · since 2019 · Xnata (29 backend-сервисов, 3 gateway, 3 UI, 6 workers/tools, 4 plugins), tea.community, tea.express, Empire of Bloom, KPMG
+- **Микросервисы / DDD / CQRS** · since 2019 · Xnata, tea.community, tea.express, Empire of Bloom, KPMG
 - **MediatR / FluentValidation** · since 2023 · Xnata platform services, tea.community, tea.express
 - **PostgreSQL** · since 2020 · Xnata, tea.community, tea.express, Empire of Bloom, клиентские проекты GZ DKH, PPC Entourage
 - **REST API** · since 2015 · каждая backend-роль начиная с Дом ПК
@@ -35,7 +35,6 @@
 
 Регулярная production-разработка, поставляю фичи end-to-end.
 
-- **Avalonia (desktop / Android)** · since 2025 · Xnata Apps Suite — POS, Warehouse, Inspector
 - **Tailwind CSS (3 → 4) / DaisyUI (5)** · since 2023 · Xnata UI, tea.community, tea.express
 - **TanStack Query / React Hook Form / Zod** · since 2024 · Xnata Admin Web UI и Storefront Web UI
 - **Lexical rich text / Monaco Editor** · since 2025 · Xnata storefront editor and notification/template tooling
@@ -51,17 +50,14 @@
 - **MQTT** · since 2021 · Empire of Bloom, Fleet Tracking, Dealer Portal
 - **TimescaleDB** · since 2022 · телеметрия Empire of Bloom, Fleet Tracking
 - **Prometheus / Grafana** · since 2021 · Xnata, tea.community, tea.express, Empire of Bloom, Container Diagnostics
-- **OpenAI / Azure OpenAI** · since 2023 · Xnata, AI-агенты Empire of Bloom
+- **OpenAI** · since 2023 · Xnata
 - **Ollama** · since 2025 · Xnata EmbeddingWorker local/primary embedding path
 - **RAG (Retrieval-Augmented Generation)** · since 2023 · Xnata, AI-агенты Empire of Bloom, AI-ассистент eCommerce
-- **Semantic Kernel** · since 2024 · AI-агенты Empire of Bloom
 - **Qdrant** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **MCP (Model Context Protocol)** · since 2025 · Xnata MCP-гейтвей
 - **Python (3)** · since 2023 · AI-ассистент eCommerce, Xnata, инструменты LLM
-- **Claude API / AWS Bedrock** · since 2024 · Xnata, AI-агенты Empire of Bloom
+- **Claude API** · разработка Xnata с AI-агентами
 - **Open-weight LLM (Qwen, DeepSeek, Llama)** · since 2024 · AI-ассистент eCommerce, AI-агенты Empire of Bloom
-- **OpenEvals** · since 2024 · Xnata, AI-агенты Empire of Bloom
-- **Langfuse (наблюдаемость LLM)** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **Terraform** · since 2022 · Empire of Bloom
 - **Facebook/Instagram Graph и Marketing API, Shopify Admin API** · since 2023 · интеграции eCommerce с каналами
 - **Telnyx / SendGrid / Resend** · since 2024 · маркетинговая платформа eCommerce
@@ -69,11 +65,15 @@
 - **S3 / MinIO-compatible storage** · since 2025 · Xnata MediaService and storefront assets
 - **Testcontainers** · since 2025 · Xnata integration testing
 - **Telegram.Bot / MTProto / Telegram Mini App SDK** · since 2025 · Xnata Telegram services, storefront mini-app shell, tea.community, tea.express
-- **ESC/POS / ZPL printing** · since 2025 · Xnata Apps Suite and PrintAgent
 - **GitLab CI** · since 2021 · Xnata, tea.community, tea.express, клиентские проекты GZ DKH
 - **GitHub Actions** · since 2022 · Xnata (зеркало), сайты itprodavets
 - **Serilog** · since 2020 · Xnata, tea.community, tea.express, KPMG
 - **OpenTelemetry** · since 2023 · Xnata, tea.community, tea.express
+
+## Пилоты и тестирование
+
+- **Azure OpenAI / Semantic Kernel** · пилот AI-агентов Empire of Bloom
+- **Avalonia / ESC/POS / ZPL** · операционные приложения и печать в разработке в Xnata
 
 ## Familiar
 

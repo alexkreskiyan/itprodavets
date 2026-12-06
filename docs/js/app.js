@@ -112,7 +112,7 @@ window.renderSection = async function (resumeKey, lang, sections) {
    browser cache — bump it together with the ?v= on index.html's script/style
    tags on every content deploy. */
 const RAW_BASE = '';
-const ASSET_VERSION = '84';
+const ASSET_VERSION = '87';
 const GITHUB_BASE = 'https://github.com/itprodavets/itprodavets/blob/main/docs/';
 
 /* ===== DOM Helpers ===== */
@@ -377,66 +377,66 @@ function postProcessResume(container) {
 }
 
 /* ===== Post-processing: enhance projects + "detailed projects" links ===== */
-const META_LABELS = {
-  'role': true, 'роль': true,
-  'duration': true, 'продолжительность': true,
-  'description': true, 'описание': true,
-  'technologies': true, 'технологии': true, 'стек': true,
-  'url': true
-};
+const PROJECT_META = new Map([
+  ['role', 'role'], ['роль', 'role'],
+  ['duration', 'duration'], ['продолжительность', 'duration'],
+  ['period', 'duration'], ['период', 'duration'],
+  ['description', 'description'], ['описание', 'description'],
+  ['technologies', 'tech'], ['технологии', 'tech'], ['stack', 'tech'], ['стек', 'tech'],
+  ['site', 'site'], ['сайт', 'site'], ['url', 'site']
+]);
 
-function enhanceContent(container) {
-  // 1. Wrap each H3 + following UL into .project-card on projects page
-  if (state.currentResume === 'projects') {
-    const h3s = Array.from(container.querySelectorAll('h3'));
-    for (const h3 of h3s) {
-      const ul = h3.nextElementSibling;
-      if (!ul || ul.tagName !== 'UL') continue;
+function getProjectField(entry) {
+  const text = entry.textContent;
+  const colon = text.indexOf(':');
+  if (colon < 1) return null;
+  const label = text.slice(0, colon).trim();
+  const type = PROJECT_META.get(label.toLowerCase());
+  return type && { label, type, value: text.slice(colon + 1).trim() };
+}
 
-      const card = document.createElement('div');
-      card.className = 'project-card';
-      h3.before(card);
-      card.appendChild(h3);
-      card.appendChild(ul);
+function renderProjectField(entry, { label, type, value }) {
+  const html = entry.innerHTML;
+  const valueHTML = type === 'tech'
+    ? `<ul class="tech-chips">${value.split(',').map(t => t.trim()).filter(Boolean)
+        .map(t => `<li class="tech-chip">${escapeHtml(t)}</li>`).join('')}</ul>`
+    : `<div class="meta-value">${html.slice(html.indexOf(':') + 1).trimStart()}</div>`;
 
-      // Transform "Role: value", "Technologies: a, b, c" into labelled rows + chips
-      for (const li of Array.from(ul.children)) {
-        if (li.tagName !== 'LI') continue;
-        const raw = li.textContent;
-        const colonIdx = raw.indexOf(':');
-        if (colonIdx < 1) continue;
-        const labelText = raw.slice(0, colonIdx).trim();
-        const valueText = raw.slice(colonIdx + 1).trim();
-        const labelKey = labelText.toLowerCase();
-        if (!META_LABELS[labelKey]) continue;
+  entry.classList.add('meta-row', type);
+  entry.innerHTML = `<span class="meta-label">${escapeHtml(label)}</span>${valueHTML}`;
+}
 
-        const isTech = /^technologies$|^технологии$|^стек$/i.test(labelText);
-        const isRole = /^role$|^роль$/i.test(labelText);
-        const isDuration = /^duration$|^продолжительность$/i.test(labelText);
+// H3 starts a project. H4 and the intervening content belong to that project.
+function enhanceProjects(container) {
+  const boundary = 'h2, h3, hr';
+  for (const heading of container.querySelectorAll(':scope > h3')) {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+    heading.before(card);
 
-        li.classList.add('meta-row');
-        if (isRole) li.classList.add('role');
-        if (isDuration) li.classList.add('duration');
+    let element = heading;
+    while (element) {
+      const next = element.nextElementSibling;
+      card.append(element);
+      if (!next || next.matches(boundary)) break;
+      // Keep the next project's anchor in front of its own card.
+      const isAnchor = next.matches('a[id], p:has(> a[id]:only-child)') && !next.textContent.trim();
+      if (isAnchor && next.nextElementSibling?.matches(boundary)) break;
+      element = next;
+    }
 
-        // Build innerHTML: label + value (preserving any links/strong inside)
-        // Original HTML may contain links — strip the leading "Label: " text but keep tail markup
-        const originalHTML = li.innerHTML;
-        const labelEnd = originalHTML.indexOf(':');
-        const tailHTML = labelEnd >= 0 ? originalHTML.slice(labelEnd + 1).replace(/^\s+/, '') : '';
-
-        let valueHTML;
-        if (isTech) {
-          const chips = valueText.split(',').map(t => t.trim()).filter(Boolean);
-          valueHTML = `<ul class="tech-chips">${chips.map(c =>
-            `<li class="tech-chip">${escapeHtml(c)}</li>`
-          ).join('')}</ul>`;
-        } else {
-          valueHTML = `<div class="meta-value">${tailHTML}</div>`;
-        }
-        li.innerHTML = `<span class="meta-label">${labelText}</span>${valueHTML}`;
-      }
+    for (const list of card.querySelectorAll(':scope > ul')) {
+      const entries = Array.from(list.children);
+      const fields = entries.map(getProjectField);
+      if (!fields.every(Boolean)) continue;
+      list.classList.add('project-meta');
+      entries.forEach((entry, index) => renderProjectField(entry, fields[index]));
     }
   }
+}
+
+function enhanceContent(container) {
+  if (state.currentResume === 'projects') enhanceProjects(container);
 
   // 2. Style "*Detailed projects → ...*" lines as accent blocks
   // These come from markdown emphasis (P > EM > ...) right after job header
@@ -600,12 +600,15 @@ async function renderResume() {
         // <a id="..."></a> markers have height 0 — scroll to the next real
         // element (usually the H2 right after) for visible results.
         let scrollTarget = target;
-        if (target.tagName === 'A' && target.offsetHeight === 0) {
+        if (target.matches('a:empty')) {
           let next = target.nextElementSibling || target.parentElement?.nextElementSibling;
           while (next && next.offsetHeight === 0) next = next.nextElementSibling;
           if (next) scrollTarget = next;
         }
-        setTimeout(() => scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+        // Wait for text to settle before jumping to a case inside a long card.
+        document.fonts.ready.then(() => {
+          if (scrollTarget.isConnected) scrollTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
       } else {
         window.scrollTo({ top: 0 });
       }
