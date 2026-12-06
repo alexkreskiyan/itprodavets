@@ -146,7 +146,7 @@ Forward Deployed engineering for enterprise clients across IoT, e-commerce, mark
 
 - **Fleet Tracking Platform · Senior Full-Stack Engineer (2022–2023).** I built the Go backend that collected and stored real-time container telemetry, including GPS, temperature, humidity and door status. Operators used the platform to view routes and generate fleet reports. Stack — Go, PostgreSQL, TimescaleDB, MQTT, RabbitMQ, gRPC, Docker, Kubernetes, TypeScript, Vue 3, Leaflet.js.
 - **Container Diagnostics Service · Senior Full-Stack Engineer (2022–2023).** I led the engineering team and owned the architecture connecting FreeRTOS firmware, backend services and fleet telemetry. We shipped remote diagnostics, critical failure alerts and over-the-air firmware updates so operators could manage containers in the field. Stack — C#, .NET, FreeRTOS (C/C++), gRPC, SignalR, PostgreSQL, Redis, RabbitMQ, Docker, Prometheus, Grafana.
-- **AI agents · Lead Forward Deployed AI Engineer (2025).** Two agents for operators: one turns growing hypotheses into device settings, the other diagnoses failures and drafts incident reports. Stack — C#, .NET, Semantic Kernel, Azure OpenAI, Claude API, locally hosted open-weight models, Qdrant, OpenEvals, Langfuse, Terraform, PostgreSQL, MQTT, Modbus RS-485, Kubernetes, gRPC, Redis, RabbitMQ, TypeScript, React, Next.js.
+- **AI agents · Lead Forward Deployed AI Engineer (2025).** Two agents for operators: one turns growing hypotheses into device settings, the other diagnoses failures and drafts incident reports. Stack — C#, .NET, Semantic Kernel, Azure OpenAI, Claude API, AWS Bedrock, locally hosted open-weight models, Qdrant, OpenEvals, Langfuse, Terraform, PostgreSQL, MQTT, Modbus RS-485, Kubernetes, gRPC, Redis, RabbitMQ, TypeScript, React, Next.js.
 
 <a id="empire-of-bloom-technical-lead"></a>
 
@@ -172,7 +172,7 @@ I kept telemetry collection and reporting in the Go backend and put remote diagn
 
 **Device control over mobile networks.** Containers connect over mobile networks with unstable coverage. After trying several device options, I settled on an on-board MQTT client that converts commands to Modbus over RS-485 to drive the devices. The MQTT broker receives device data and syncs it to the database.
 
-**Testing.** I built a dataset of device and connectivity failures from issues we hit while refining the containers and from incident reports provided by the client, and ran a one-off evaluation of the agents against it. Specialists with agronomy training tested the agents' answers.
+**Testing.** I built a dataset of device and connectivity failures from issues we hit while refining the containers and from incident reports provided by the client, and tested the agents against it. Specialists with agronomy training tested the agents' answers.
 
 **Status.** The agents were piloted on experimental containers at the client's test site, where operators could control devices through the assistant. The client did not share crop results. After the pilot I returned to the e-commerce project.
 
@@ -198,7 +198,7 @@ Each channel had its own catalog format, API limits and authorization, and stock
 
 #### AI customer assistant · Lead Forward Deployed AI Engineer (2024 – present)
 
-Chat and messenger bots answer customer questions about products, orders, delivery and promotions. For free-text questions, the assistant retrieves relevant catalog and reference material through RAG and uses it as context. It handles about 70% of inquiries without handoff. When it cannot help, the conversation goes to a human operator. A dedicated team tested the quality of its answers.
+Chat and messenger bots answer customer questions about products, orders, delivery and promotions. For free-text questions, the assistant retrieves relevant catalog and reference material through RAG and uses it as context. It resolves about 70% of inquiries; when it cannot help, the conversation is handed to a human operator. A dedicated team tested the quality of its answers.
 
 To keep inference costs down, the assistant runs on locally hosted open-weight models. We used Qwen, DeepSeek and Llama and replaced them as stronger models came out. The AI work used Python and its LLM libraries.
 
@@ -257,7 +257,7 @@ Short-term contract alongside primary employment — performance-focused enginee
 ### PPC Entourage — Amazon Ads & Seller API Platform
 - Role: Software Engineer (Contract)
 - Duration: September 2021 – December 2021
-- Description: I worked in a two-person team on slow dashboards, delays in Amazon Ads API sync, slow PostgreSQL queries and high AWS costs. We found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. We added caching, batched requests to the Amazon API, rewrote duplicated modules and optimized the code, cut unnecessary React re-renders and bundle size, and downsized instances.
+- Description: The product came to our team of two in poor shape: no logging and heavy code duplication. Dashboards loaded slowly, data sync with the Amazon Ads API lagged, PostgreSQL queries were slow and the AWS bill was high. We found the causes through Node.js profiling, PostgreSQL slow-query logs, CloudWatch metrics and customer feedback. We added caching, batched requests to the Amazon API, rewrote duplicated modules and optimized the code, cut unnecessary React re-renders and bundle size, and downsized instances.
 - Technologies: React, Node.js, PostgreSQL, AWS (EC2, RDS, Lambda, S3), Amazon Advertising API
 
 ---

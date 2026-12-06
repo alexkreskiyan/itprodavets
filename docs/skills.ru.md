@@ -58,7 +58,7 @@
 - **Qdrant** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **MCP (Model Context Protocol)** · since 2025 · Xnata MCP-гейтвей
 - **Python (3)** · since 2023 · AI-ассистент eCommerce, Xnata, инструменты LLM
-- **Claude API** · since 2024 · Xnata, AI-агенты Empire of Bloom
+- **Claude API / AWS Bedrock** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **Open-weight LLM (Qwen, DeepSeek, Llama)** · since 2024 · AI-ассистент eCommerce, AI-агенты Empire of Bloom
 - **OpenEvals** · since 2024 · Xnata, AI-агенты Empire of Bloom
 - **Langfuse (наблюдаемость LLM)** · since 2024 · Xnata, AI-агенты Empire of Bloom

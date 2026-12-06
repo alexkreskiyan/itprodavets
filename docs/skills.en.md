@@ -58,7 +58,7 @@ Regular production use, ship features end-to-end.
 - **Qdrant** · since 2024 · Xnata, Empire of Bloom AI agents
 - **MCP (Model Context Protocol)** · since 2025 · Xnata MCP gateway
 - **Python (3)** · since 2023 · eCommerce AI assistant, Xnata, LLM tooling
-- **Claude API** · since 2024 · Xnata, Empire of Bloom AI agents
+- **Claude API / AWS Bedrock** · since 2024 · Xnata, Empire of Bloom AI agents
 - **Open-weight LLMs (Qwen, DeepSeek, Llama)** · since 2024 · eCommerce AI assistant, Empire of Bloom AI agents
 - **OpenEvals** · since 2024 · Xnata, Empire of Bloom AI agents
 - **Langfuse (LLM observability)** · since 2024 · Xnata, Empire of Bloom AI agents
