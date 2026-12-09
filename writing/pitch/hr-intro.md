@@ -1,6 +1,8 @@
 # Рассказ о себе: короткий звонок с HR
 
-Около полутора минут вслух (≈210 слов EN). Задача: быстро дать HR понять, кто ты, чем занимаешься сейчас, чем ты ценен для FDE-роли и в каком формате готов работать. Детали проектов здесь не нужны: на технических этапах их спросят отдельно.
+Около полутора минут вслух (≈220 слов EN). Задача: быстро дать HR понять, кто ты, чем занимаешься сейчас, чем ты ценен для FDE-роли и в каком формате готов работать. Детали проектов здесь не нужны: на технических этапах их спросят отдельно.
+
+Главная линия — e-commerce: с 2019 года ты на одной трансграничной площадке и прошёл путь от каталога через интеграции, где был техлидом, до маркетинга и AI. Остальной опыт идёт короче, после неё.
 
 Опирается только на то, что есть в резюме. Цифры, которые Денис убрал из резюме (70 %, размер команды и т. д.), здесь не используются.
 
@@ -8,25 +10,25 @@
 
 Hi, I'm Denis. I'm a hands-on forward deployed AI engineer with over 15 years in enterprise software, and for the last six-plus years I've worked embedded in client teams.
 
-Right now I'm a Lead Forward Deployed AI Engineer at GZ DKH Innovation Technology, which builds systems for enterprise clients. Most of my time goes to a cross-border e-commerce marketplace: I built the analytics for its AI customer assistant, and I work on the marketing platform brands use to reach their customers. In 2025 I also built and piloted two AI agents for operators of smart grow containers. They propose device settings and help diagnose failures, and an operator approves every change.
+Most of that time has been e-commerce. Since 2019 I've worked on one cross-border marketplace through GZ DKH Innovation Technology, and I've moved through its key areas. I started on the product catalog. Then, as technical lead, I ran the integrations with Facebook, Instagram and Shopify, so the marketplace's products could be advertised and sold there. Now, as Lead Forward Deployed AI Engineer, I work with the marketing department: I built the analytics for the AI customer assistant, and I develop the marketing platform brands use to reach their customers through SMS, email and push.
 
-In parallel I'm building my own product, Xnata. It's a multi-tenant commerce platform with an MCP gateway for AI agents. I'm its only engineer, and two B2B clients are running paid pilots on it.
+Alongside that, I built and piloted two AI agents for operators of smart grow containers. I'm also building my own commerce platform, Xnata. I'm its only engineer, and two B2B clients are running paid pilots on it.
 
 Before that I was a technical lead at KPMG on tax software, and earlier I built government information systems.
 
-I work in English, Russian is my native language, and I also speak Chinese at HSK 4. I'm looking for a role where I work directly with clients and take AI systems from the problem to production. Remote suits me, and I'm open to travel and relocation.
+I work in English, Russian is my native language, and I also speak Chinese at HSK 4. I'm looking for a role where I work directly with clients and take AI systems from the problem to production, and e-commerce is where I know the domain best. Remote suits me, and I'm open to travel and relocation.
 
 ## RU
 
 Здравствуйте, я Денис. Hands-on Forward Deployed AI Engineer: больше 15 лет в enterprise-разработке, из них последние шесть с лишним — внутри клиентских команд.
 
-Сейчас я Lead Forward Deployed AI Engineer в GZ DKH Innovation Technology, компания делает системы для корпоративных клиентов. Основное время уходит на трансграничную e-commerce площадку: я сделал аналитику для её AI-ассистента для покупателей и работаю над маркетинговой платформой, через которую бренды общаются со своими клиентами. В 2025 году я также сделал и запустил в пилот двух AI-агентов для операторов умных контейнерных ферм. Они предлагают настройки устройств и помогают разбирать сбои, а каждое изменение подтверждает оператор.
+Большая часть этого времени — e-commerce. С 2019 года я через GZ DKH Innovation Technology работаю на одной трансграничной торговой площадке и прошёл через ключевые её направления. Начинал с каталога товаров. Потом техлидом вёл интеграции с Facebook, Instagram и Shopify, чтобы товары площадки можно было рекламировать и продавать там. Сейчас как Lead Forward Deployed AI Engineer работаю с маркетинговым отделом: сделал аналитику для AI-ассистента покупателей и развиваю маркетинговую платформу, через которую бренды общаются со своими клиентами по SMS, email и push.
 
-Параллельно развиваю свой продукт — Xnata. Это мультитенантная commerce-платформа с MCP-шлюзом для AI-агентов. Я её единственный инженер, на ней идут платные пилоты с двумя B2B-клиентами.
+Параллельно сделал и запустил в пилот двух AI-агентов для операторов умных контейнерных ферм. А ещё развиваю свою commerce-платформу Xnata. Я её единственный инженер, на ней идут платные пилоты с двумя B2B-клиентами.
 
 До этого был техлидом в KPMG на налоговом ПО, а ещё раньше разрабатывал государственные информационные системы.
 
-Работаю на английском, русский родной, китайский на уровне HSK 4. Ищу роль, где работаю напрямую с клиентами и довожу AI-системы от задачи до продакшена. Удалёнка подходит, открыт к командировкам и релокации.
+Работаю на английском, русский родной, китайский на уровне HSK 4. Ищу роль, где работаю напрямую с клиентами и довожу AI-системы от задачи до продакшена, и лучше всего знаю домен e-commerce. Удалёнка подходит, открыт к командировкам и релокации.
 
 ## Подготовь сам до звонка
 

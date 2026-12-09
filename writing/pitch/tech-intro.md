@@ -2,64 +2,95 @@
 
 ## Какая нужна глубина
 
-Сам рассказ занимает 3–4 минуты (≈530 слов EN). На каждый проект приходится задача, ключевое решение и как проверяли результат. Названия технологий звучат только там, где из них видно решение. Остальное раскрывается, если спросят: ниже есть подсказки, что можно уверенно рассказать на втором уровне, а где честно сказать «не помню» или «не знаю».
+Сам рассказ занимает 3–4 минуты (≈550 слов EN). На каждый проект приходится задача, ключевое решение и как проверяли результат. Названия технологий звучат только там, где из них видно решение. Остальное раскрывается, если спросят: ниже есть подсказки, что можно уверенно рассказать на втором уровне, а где честно сказать «не помню» или «не знаю».
 
 Почему такой порядок:
 
-1. **Empire of Bloom** — самый «FDE-шный» кейс: пришли к проблеме клиента, предложили решение, сделали руками, человек контролирует изменения, ответы проверяли эксперты.
-2. **eCommerce** показывает работу внутри клиентского продукта и техлидство.
-3. **Xnata** — MCP и evals плюс осознанный компромисс с инфраструктурой.
+1. **eCommerce** — основной блок, примерно половина рассказа. Одна площадка с 2019 года, три этапа: каталог, интеграции (техлид), маркетинг и AI. Это показывает, что ты знаешь домен изнутри и вырос на нём до лида.
+2. **Empire of Bloom** — коротко, как пример FDE-цикла с AI-агентами: проблема клиента, решение, человек контролирует изменения, ответы проверяли эксперты.
+3. **Xnata** — тоже commerce: MCP и evals на своей платформе с платными пилотами.
 
 Цифр, которые Денис убрал из резюме, в тексте нет. Если готов называть их вслух, вставить можно так: «about 70% of inquiries» в абзац про ассистента и «a team of twelve» в абзац про интеграции.
 
 ## EN
 
-I'm a hands-on engineer, mostly .NET and Python, and for the last few years my work has been building AI systems inside client operations. Let me go through three projects.
+I'm a hands-on engineer, mostly .NET and Python. Most of my recent work is e-commerce, and over the last couple of years it has shifted towards AI systems inside the client's operations.
 
-**AI agents for grow containers.** The client builds smart containers for growing plants. Operators configured every device by hand: light, watering, climate. So testing an idea like "extend the light day by 20%" meant reconfiguring every lamp. We proposed agents, and I built two of them over six months in 2025. The first turns a growing hypothesis into proposed device settings, using the client's plant-growth data, the operations docs and the container's current state. Nothing is applied until an operator confirms it, and hard limits block dangerous values: you can't pour more water than the tank holds. The second agent does RAG over documentation and maintenance logs, pulls the container's readings as structured data, and returns an explanation with sources plus a draft incident report. It runs on Semantic Kernel with Azure OpenAI and locally hosted open-weight models, Qdrant refreshed by a scheduled indexing job, and Kubernetes on the company's own hardware. A big part of the work was outside the model: containers sit on unstable mobile networks, so after trying several devices I settled on an on-board MQTT client that translates commands to Modbus over RS-485. For quality, I built a dataset of real device and connectivity failures and ran an evaluation against it, and agronomists reviewed the answers. It was piloted on experimental containers at the client's test site.
+**Cross-border marketplace, since 2019.** I've worked on one marketplace for about seven years, moving between teams, so I've seen it from the catalog to the customer.
 
-**Cross-border marketplace.** I've been on this marketplace since 2019, moving between teams. As technical lead I ran the channel integrations with Facebook, Instagram and Shopify: catalog feeds, ads, orders and stock. Every channel had its own format, rate limits and auth, and stock drifted between systems. I designed a shared catalog model with an adapter per channel and API version, a RabbitMQ queue that respects each API's limits, and scheduled stock reconciliation. Now I'm in the marketing department. The company runs an AI assistant in chat and messenger bots on local open-weight models, chosen for cost. My part was the analytics: I linked every inquiry to its processing record in ClickHouse, so marketing and management see what shoppers ask, what the assistant handled and the real token usage. On the marketing platform I added chat and voice input for building audience segments, moved segments to a dedicated service with incremental recalculation, and prepared messaging for peak traffic.
+I started on the catalog. I added SKU variants and bundles across materials and other attributes, and split packaging into its own service so another team could build a packaging generator on it.
 
-**Xnata.** This is my own multi-tenant commerce platform: .NET microservices, and two B2B clients on paid pilots. The AI part is an MCP gateway. It turns agent tool calls into platform gRPC calls, with API keys and scopes, so an agent sees only what the caller is allowed to see within one tenant. I use it with agents to fill catalogs and set up storefronts. I evaluated semantic search and assistant answers with OpenEvals and traced them in Langfuse. It runs on Docker. Kubernetes is prepared, but at the current load it doesn't pay off yet.
+Then, as technical lead, I ran the channel integrations: global marketplaces and social networks, including Facebook, Instagram and Shopify, so new products could be advertised and sold there. We synced catalog feeds, ads, orders and stock. Every channel had its own catalog format, rate limits and auth, and stock drifted between systems. I designed a shared catalog model with an adapter per channel and API version, a RabbitMQ queue that respects each API's limits, and scheduled stock reconciliation.
 
-The common thread: I work inside the client's process, build the system myself, and keep a human in control where a mistake is expensive.
+Now I'm with the marketing department. The marketplace runs an AI assistant in chat and messenger bots: it answers questions about products, orders, delivery and promotions, and hands off to an operator when it can't help. It runs on locally hosted open-weight models, chosen for cost. My part was the analytics: I linked every inquiry to its processing record in ClickHouse, so marketing, management and the company's clients see what shoppers ask, which inquiries the assistant handled and the real token usage.
+
+On the marketing platform, brands reach their customers through automated workflows, SMS, email and push. I added chat and voice input for building audience segments and shadow-tested a recommender. I moved segments out of the retail database into a dedicated service and replaced full recalculations with incremental ones. I also prepared messaging for peak traffic: fixed deadlocks and out-of-memory failures, added batching for ClickHouse, tuned autoscaling and load-tested delivery. For deliverability, I set up a backup email provider with automatic failover from SendGrid.
+
+**AI agents for grow containers.** In 2025 I spent six months on a separate client. Operators configured every device in a container by hand, so testing an idea like "extend the light day by 20%" meant reconfiguring every lamp. I built two agents: one turns a growing hypothesis into proposed device settings, and the other explains failures from documentation and the container's readings and drafts an incident report. Nothing is applied until an operator confirms it, and hard limits block dangerous values. Agronomists reviewed the answers, and it was piloted on experimental containers.
+
+**Xnata.** This is my own multi-tenant commerce platform, with two B2B clients on paid pilots. The AI part is an MCP gateway: agents call platform tools with API keys and scopes, and see only what the caller is allowed to see within one tenant. I use it with agents to fill catalogs and set up storefronts, and I evaluated search and assistant answers with OpenEvals.
+
+The common thread: I work inside the client's process, I know how commerce works from catalog to marketing, and I build the systems myself.
 
 ## RU
 
-Я hands-on инженер, в основном .NET и Python. Последние годы строю AI-системы внутри процессов клиента. Расскажу про три проекта.
+Я hands-on инженер, в основном .NET и Python. Большая часть моей недавней работы — e-commerce, и последние пару лет она сместилась в сторону AI-систем внутри процессов клиента.
 
-**AI-агенты для контейнерных ферм.** Клиент делает умные контейнеры для выращивания растений. Операторы настраивали каждое устройство вручную: свет, полив, климат. Поэтому проверить идею вроде «продлить световой день на 20 %» значило перенастроить каждую лампу. Мы предложили агентов, и за полгода в 2025 году я сделал двух. Первый превращает гипотезу о выращивании в предлагаемые настройки устройств, опираясь на данные клиента о росте растений, эксплуатационную документацию и текущее состояние контейнера. Ничего не применяется без подтверждения оператора, а жёсткие пределы блокируют опасные значения: нельзя залить воды больше объёма бака. Второй агент делает RAG по документации и журналам обслуживания, берёт показания контейнера как структурированные данные и выдаёт объяснение со ссылками на источники и черновик отчёта об инциденте. Под капотом Semantic Kernel с Azure OpenAI и локально развёрнутыми open-weight моделями, Qdrant, который обновляет индексация по расписанию, и Kubernetes на собственном железе компании. Большая часть работы была вне модели: контейнеры работают через нестабильную мобильную связь, и после нескольких вариантов устройств я остановился на MQTT-клиенте на плате, который переводит команды в Modbus по RS-485. Для проверки качества я собрал датасет реальных сбоев устройств и связи, прогнал по нему агентов, а ответы проверили агрономы. Пилот прошёл на экспериментальных контейнерах на полигоне клиента.
+**Трансграничная торговая площадка, с 2019 года.** Я работаю на одной площадке около семи лет и переходил между командами, так что видел её от каталога до покупателя.
 
-**Трансграничная торговая площадка.** На этой площадке я с 2019 года, переходил между командами. Техлидом вёл интеграции с Facebook, Instagram и Shopify: фиды каталога, реклама, заказы и остатки. У каждого канала свой формат, лимиты и авторизация, а остатки расходились между системами. Я спроектировал единую модель каталога с адаптером под каждый канал и версию API, очередь в RabbitMQ с учётом лимитов каждого API и сверку остатков по расписанию. Сейчас я в маркетинговом отделе. У компании есть AI-ассистент в чат- и мессенджер-ботах на локальных open-weight моделях, выбранных ради стоимости. Моя часть — аналитика: я связал каждое обращение с записью о его обработке в ClickHouse, и маркетинг с руководством видят, о чём спрашивают покупатели, что закрыл ассистент и реальный расход токенов. В маркетинговой платформе добавил чат и голосовой ввод для построения сегментов аудитории, вынес сегменты в отдельный сервис с инкрементальным пересчётом и подготовил рассылки к пиковым нагрузкам.
+Начинал с каталога. Добавил SKU-варианты и комплекты по материалам и другим атрибутам и вынес упаковки в отдельный сервис, чтобы другая команда строила на нём генератор упаковок.
 
-**Xnata.** Это моя мультитенантная commerce-платформа: микросервисы на .NET и два B2B-клиента на платных пилотах. AI-часть — MCP-шлюз. Он превращает вызовы инструментов агентом в gRPC-вызовы платформы с API-ключами и scope'ами, так что агент видит только то, что разрешено вызывающему, в пределах одного клиента. Я использую его с агентами для заполнения каталогов и настройки витрин. Семантический поиск и ответы ассистента оценивал в OpenEvals и трассировал в Langfuse. Платформа работает в Docker. Kubernetes подготовлен, но при текущей нагрузке пока не окупается.
+Потом техлидом вёл интеграции с каналами: мировыми маркетплейсами и соцсетями, включая Facebook, Instagram и Shopify, чтобы новые товары можно было рекламировать и продавать там. Синхронизировали фиды каталога, рекламу, заказы и остатки. У каждого канала свой формат каталога, лимиты и авторизация, а остатки расходились между системами. Я спроектировал единую модель каталога с адаптером под каждый канал и версию API, очередь в RabbitMQ с учётом лимитов каждого API и сверку остатков по расписанию.
 
-Общее у этих проектов: я работаю внутри процесса клиента, строю систему сам и оставляю контроль за человеком там, где ошибка стоит дорого.
+Сейчас я в маркетинговом отделе. У площадки есть AI-ассистент в чат- и мессенджер-ботах: он отвечает на вопросы о товарах, заказах, доставке и акциях и передаёт разговор оператору, когда не может помочь. Работает на локально развёрнутых open-weight моделях, выбранных ради стоимости. Моя часть — аналитика: я связал каждое обращение с записью о его обработке в ClickHouse, и маркетинг, руководство и клиенты компании видят, о чём спрашивают покупатели, какие обращения закрыл ассистент и реальный расход токенов.
+
+Через маркетинговую платформу бренды общаются со своими клиентами: автоматические сценарии, SMS, email и push. Я добавил чат и голосовой ввод для построения сегментов аудитории и прогнал рекомендер в shadow-режиме. Вынес сегменты из розничной базы в отдельный сервис и заменил полные пересчёты инкрементальными. Подготовил рассылки к пиковым нагрузкам: убрал deadlock'и и падения по памяти, добавил батчинг для ClickHouse, настроил автомасштабирование и провёл нагрузочные тесты доставки. Для доставляемости подключил резервного email-провайдера с автопереключением с SendGrid.
+
+**AI-агенты для контейнерных ферм.** В 2025 году я полгода работал на отдельного клиента. Операторы настраивали каждое устройство в контейнере вручную, поэтому проверить идею вроде «продлить световой день на 20 %» значило перенастроить каждую лампу. Я сделал двух агентов: первый превращает гипотезу о выращивании в предлагаемые настройки устройств, второй объясняет сбои по документации и показаниям контейнера и готовит черновик отчёта об инциденте. Ничего не применяется без подтверждения оператора, а жёсткие пределы блокируют опасные значения. Ответы проверили агрономы, пилот прошёл на экспериментальных контейнерах.
+
+**Xnata.** Это моя мультитенантная commerce-платформа, на ней два B2B-клиента на платных пилотах. AI-часть — MCP-шлюз: агенты вызывают инструменты платформы с API-ключами и scope'ами и видят только то, что разрешено вызывающему, в пределах одного клиента. Я использую его с агентами для заполнения каталогов и настройки витрин, а поиск и ответы ассистента оценивал в OpenEvals.
+
+Общее у этих проектов: я работаю внутри процесса клиента, знаю, как устроена коммерция от каталога до маркетинга, и строю системы сам.
 
 ## Если спросят глубже
 
 Тут то, что подтверждено и что можно уверенно раскрыть на втором уровне. Ответы короткие, по 2–3 фразы.
 
+### eCommerce
+
+| Вопрос | О чём рассказать |
+|---|---|
+| Зачем отдельный сервис упаковок? | Чтобы другая команда могла построить на нём генератор упаковок, не завязываясь на каталог |
+| Как не упереться в лимиты API каналов? | Все исходящие запросы идут через очередь в RabbitMQ, которая соблюдает лимиты каждого API. Адаптер под каждый канал и версию API поверх единой модели каталога |
+| Как боролись с расхождением остатков? | Сверка остатков по расписанию между площадкой и каналами |
+| Что в аналитике ассистента? | Каждое обращение связано с записью о его обработке: о чём спрашивали, что закрыл ассистент, что обработала локальная модель, фактический расход токенов. Отчёты — веб-страницы, на почту приходит уведомление со ссылкой. Читатели: маркетологи, руководство, клиенты компании |
+| Почему локальные модели? | Стоимость инференса; ресурсы у компании были. Использовали Qwen, DeepSeek, Llama и меняли их по мере выхода более сильных. Качество ответов проверяла отдельная команда |
+| Что дал отдельный сервис сегментов? | Сегменты вынесены из розничной базы в своё хранилище; от них отвязаны финансовые расчёты, акции, карусели и баннеры. Теневые динамические сегменты, инкрементальные пересчёты вместо полных, проверка правил, пресеты, read-only сегменты для стандартных сценариев |
+| AI в маркетинговой платформе | Чат и голосовой ввод для построения сегментов, shadow-тесты рекомендера, отдельный ML batch endpoint |
+| Подготовка к пикам | Ускорил запуск сценариев и статистику, убрал deadlock'и и OOM, батчинг и буферы для ClickHouse, HPA, нагрузочные тесты доставки |
+| Доставляемость сообщений | SMS переведены на кампании 10DLC, двойной opt-in, расширенный список стоп-слов. Resend как резервный email-провайдер с автопереключением с SendGrid, проверки здоровья домена отправителя |
+| Мониторинг | Grafana-дашборды по эффективности маркетинга, алерты на низкий объём отправок по каналу, повторы push и watchdog, сокращение ложных алертов |
+| Инфраструктура платформы | Переход на .NET 10, секреты в Vault, Redis Sentinel, отдельный кластер RabbitMQ для уведомлений, консолидация RDS, начат переезд на CloudNativePG, партиционирование таблиц исходящих сообщений |
+
+### Empire of Bloom и Xnata
+
 | Вопрос | О чём рассказать |
 |---|---|
 | Почему человек подтверждает каждое изменение? | Агент управляет физическими устройствами. Ошибка стоит урожая или оборудования, поэтому модель только предлагает, а применение — после подтверждения и в жёстких пределах, которые модель не может обойти |
-| Откуда знания у агентов? | PDF, wiki, тикеты, база растений. Данные о растениях собрали специалисты клиента. Индексация по расписанию: документы → текст → фрагменты → эмбеддинги → Qdrant. Состояние контейнеров — из PostgreSQL |
-| Почему локальные модели? | Стоимость инференса; ресурсы у компании были. На площадке использовали Qwen, DeepSeek, Llama и меняли их по мере выхода более сильных |
-| Как устроена связь с контейнерами? | Нестабильная мобильная сеть. MQTT-клиент на плате переводит команды в Modbus по RS-485, брокер принимает данные устройств и синхронизирует их с базой |
-| Fleet tracking и диагностика (2022–23) | Телеметрию и отчёты оставил в Go-бэкенде, а удалённую диагностику, оповещения о сбоях и OTA-обновления прошивок вынес в отдельный .NET-сервис. Вёл команду до релиза |
-| Как защищён MCP-шлюз? | API-ключи и scope'ы; шлюз ходит в платформу через gRPC, агент видит только права вызывающего и данные своего клиента |
+| Архитектура агентов | Semantic Kernel с Azure OpenAI и локальными open-weight моделями. Индексация по расписанию: документы → текст → фрагменты → эмбеддинги → Qdrant. Состояние контейнеров из PostgreSQL. Kubernetes на собственной инфраструктуре компании |
+| Связь с контейнерами | Нестабильная мобильная сеть. MQTT-клиент на плате переводит команды в Modbus по RS-485, брокер принимает данные устройств и синхронизирует их с базой |
+| Как защищён MCP-шлюз Xnata? | API-ключи и scope'ы; шлюз ходит в платформу через gRPC, агент видит только права вызывающего и данные своего клиента |
 | Пример оптимизации в Xnata | Рендерер витрины отдельно запрашивал детали товаров, уже пришедших в листинге, потому что в ответе не было галереи. Добавил галерею в ответ сервиса каталога, сначала выкатил сервис, потом переключил рендерер, проверил трейсы в проде |
-| Конкурентные правки | Сохранение темы проверяет ожидаемую ревизию и `xmin` в PostgreSQL; на `409 Conflict` редактор показывает диалог: загрузить серверную версию или сохранить свои правки отдельным черновиком. Интеграционные тесты на одновременную запись |
-| Как работаешь с AI-агентами в разработке? | Codex по нескольким репозиториям, общие правила и контекст в Git, хуки проверяют правила поставки; задача → спецификация → отдельные MR → ревью диффов и тестов → проверка пайплайна и витрин после merge |
-| Маркетинговая платформа: что было с нагрузкой? | Ускорил запуск сценариев и статистику, убрал deadlock'и и OOM, добавил батчинг и буферы для ClickHouse, настроил HPA, провёл нагрузочные тесты. Резервный email-провайдер Resend с автопереключением с SendGrid |
+| Как работаешь с AI-агентами в разработке? | Codex по нескольким репозиториям, общие правила и контекст в Git, хуки проверяют правила поставки; спецификация → отдельные MR → ревью диффов и тестов → проверка пайплайна и витрин после merge |
 
 ## Где честно сказать «не помню» или «не делал»
 
 Здесь лучше сразу обозначить границу, чем импровизировать:
 
 - **Устройство RAG ассистента площадки** (источники, переиндексация, векторная БД). Опирайся на резюме: твоя часть — аналитика. Про сам ассистент подтверждено только это: RAG по каталогу и справочным материалам, качество ответов проверяла отдельная команда.
+- **Метрики эффекта** интеграций, маркетинговой платформы, PPC Entourage и пилотов Xnata. Цифр нет или они под NDA, так и сказать.
+- **Название и детали клиента площадки** под NDA: «трансграничная торговая площадка».
 - **Какая модель эмбеддингов в Empire of Bloom.** Название сейчас не вспомнишь, так и скажи. Не стоит угадывать.
 - **Оценка агентов Empire of Bloom** была одним прогоном, регрессионного набора не было. Если спросят, как бы сделал сейчас: держал бы этот датасет как регрессионный набор и прогонял на каждом изменении промптов и моделей.
-- **Метрики эффекта** интеграций, PPC Entourage и пилотов Xnata. Цифр нет или они под NDA, так и сказать.
 - **Чат для покупателей в Xnata** в тестировании, живая модель к нему не подключена.
-- **Kubernetes и Terraform в Xnata** не используются. Kubernetes был в Empire of Bloom и на маркетинговой платформе, Terraform — в Empire of Bloom.
+- **Kubernetes и Terraform в Xnata** не используются. Kubernetes был в Empire of Bloom, интеграциях и маркетинговой платформе, Terraform — в Empire of Bloom.
